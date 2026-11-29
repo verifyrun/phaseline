@@ -2,8 +2,8 @@ import {readFileSync,writeFileSync} from "node:fs";
 import {join,resolve} from "node:path";
 import {createRequire} from "node:module";
 import assert from "node:assert/strict";
-const [work,tier]=process.argv.slice(2);
-const require=createRequire(join(resolve(work),"installed/package.json"));
+const [work,tier,consumer]=process.argv.slice(2);
+const require=createRequire(join(resolve(consumer??join(work,"installed")),"package.json"));
 const {compileRequestForms,withRequestedChange}=await import(require.resolve("@verifyrun/phaseline"));
 function decide(row){
   if(row.established===false)return ["hold",[]];
