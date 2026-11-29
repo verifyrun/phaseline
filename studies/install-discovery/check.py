@@ -20,5 +20,5 @@ with TemporaryDirectory() as directory:
     report={"title":"Cannot find module '"+name+"'","body":""}
     out=read(report,Absent(),[directory],sys.argv[1] if len(sys.argv)>1 else "node")
     assert out["action"]=="advance" and out["evidence"]["answer"] is False
-    assert out["evidence"]["observations"][0]["declarations"]=={"dependencies":{name:"1.0.0"}}
+    assert out["evidence"]["observations"][0]["declarations"]=={"dependencies":"1.0.0"}
     assert read(report,Absent())["field"]=="actual_install"

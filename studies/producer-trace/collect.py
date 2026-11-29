@@ -6,19 +6,27 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 
 def gh(*args):
-    return json.loads(subprocess.check_output(["gh","api",*args]))
+    for attempt in range(3):
+        run=subprocess.run(["gh","api",*args],capture_output=True,text=True)
+        if run.returncode==0: return json.loads(run.stdout)
+        if attempt==2 or not re.search(r"\b(?:502|503|504)\b",run.stderr):
+            raise subprocess.CalledProcessError(run.returncode,run.args,stderr=run.stderr)
+        time.sleep(2**attempt)
 
 def first_body(repo, number, before):
     owner,name = repo.split("/")
     query = '''query($owner:String!,$name:String!,$n:Int!){repository(owner:$owner,name:$name){issue(number:$n){
       title body createdAt lastEditedAt timelineItems(first:1,itemTypes:[RENAMED_TITLE_EVENT]){totalCount}
-      userContentEdits(first:100){nodes{editedAt diff} totalCount}}}}'''
+      }}}'''
     row=gh("graphql","-f","query="+query,"-f","owner="+owner,"-f","name="+name,"-F","n="+str(number))["data"]["repository"]["issue"]
     if row["timelineItems"]["totalCount"]: return None
     if row["lastEditedAt"] is None: return row["title"],row["body"],row["createdAt"]
-    edits=row["userContentEdits"]
+    query = """query($owner:String!,$name:String!,$n:Int!){repository(owner:$owner,name:$name){issue(number:$n){
+      userContentEdits(first:100){nodes{editedAt diff} totalCount}}}}"""
+    edits=gh("graphql","-f","query="+query,"-f","owner="+owner,"-f","name="+name,"-F","n="+str(number))["data"]["repository"]["issue"]["userContentEdits"]
     if edits["totalCount"]>len(edits["nodes"]): return None
     originals=[e for e in edits["nodes"] if e["diff"] and e["editedAt"]==row["createdAt"] and e["editedAt"]<before]
     if len(originals)!=1: return None
