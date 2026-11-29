@@ -22,3 +22,4 @@ export {inquireRunConfig} from "./run-config.mjs";
 export {nextEvidence, resolveRunEvidence} from "./evidence-choice.mjs";
 export {compileRequestForms,withRequestedChange} from "./requested-change.mjs";
 export {resolveSourceMeanings} from "./meaning-source.mjs";
+export {discoverGoverningEdition} from "./governing-edition.mjs";

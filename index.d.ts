@@ -150,3 +150,13 @@ export function resolveSourceMeanings(target:MeaningTarget,sources:readonly Mean
   eligible?:(value:string)=>boolean;
 }):({coverage:"complete"|"witness"}|{coverage:"unknown";reason:"missing_rule_edition"|"foreign_receipt"|"invalid_receipt"|"conflict"|"incomplete"}) &
    {values:string[];spent:number;reads:string[]};
+
+export interface EditionRequest extends ChangeTarget {input:string}
+export type AuthorityNode = {id:string; edition:string} | {id:string; links:readonly string[]};
+export type AuthorityReceipt = {source:string;version:string;target:EditionRequest} & (
+  {status:"unavailable"} | {status:"complete";root:string|null;nodes:readonly AuthorityNode[]});
+export function discoverGoverningEdition(target:EditionRequest, access:{
+  source:string;version:string;cost:number;budget:number;maxEntries:number;
+  read:(bound:Readonly<EditionRequest>)=>AuthorityReceipt;
+}): {status:"resolved";target:MeaningTarget;root:string;spent:number} |
+    {status:"hold"|"ask";reason:string;editions:string[];spent:number};
