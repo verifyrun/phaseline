@@ -1,6 +1,6 @@
 # Phaseline as a standalone language
 
-[Qualification and current decisions](https://github.com/verifyrun/phaseline/issues/3) · [Shipped RC54 source](https://github.com/verifyrun/phaseline/tree/v0.5.0-rc.54) · [Most recent installed-consumer trial](studies/requested-change/README.md)
+[Qualification and current decisions](https://github.com/verifyrun/phaseline/issues/3) · [Shipped RC54 source](https://github.com/verifyrun/phaseline/tree/v0.5.0-rc.54) · [Most recent installed-consumer trial](studies/independent-paraphrases/README.md)
 
 ## What we are trying to make possible
 
@@ -14,6 +14,8 @@ The practical milestone is a fresh maintainer safely changing a second product r
 - The source, examples and review branches are public. PRs [#1](https://github.com/verifyrun/phaseline/pull/1) and [#2](https://github.com/verifyrun/phaseline/pull/2) concern release and publication. The [#4](https://github.com/verifyrun/phaseline/pull/4), [#5](https://github.com/verifyrun/phaseline/pull/5), [#6](https://github.com/verifyrun/phaseline/pull/6) line exercises standalone applications, recipients and discovery. [#7](https://github.com/verifyrun/phaseline/pull/7) through [#12](https://github.com/verifyrun/phaseline/pull/12) cover installation, actual output, producer, installed dependency, effective config and source choice. The latest requested-edit repair builds on #12. A branch may pass its installed tests while the published package still lacks that interface.
 - General-purpose computation is available in the host. The strongest candidate for a dedicated language is the common contract across changing questions, sources, authorities, costs and destination behavior. For a fixed rule, compare against a direct implementation first. The last two project comparisons found parity with ordinary native code. [Source-choice comparison](studies/source-choice/README.md) · [Requested-change comparison](studies/requested-change/README.md)
 - Adjacent activity and actual adoption have different units. The repository screen counted 10,477 active, tagged public repositories. Six of twelve sampled established projects had two visible consequential rule changes. Independent repeated deployment, user count, business volume and a durable cost advantage are unmeasured. [Population, sample and exclusions](studies/run-config/usage.md)
+
+The independent paraphrase trial on [#18](https://github.com/verifyrun/phaseline/pull/18) builds on the original requested-edit repair. Compiled whole expressions resolve the original eight avoidable holds. Native HassIL and Phaseline also handled a 22-case change to floor targets equally well. Independent speech outside the contributed grammar exposed the same 42 misses on 46 light-control requests in both tools. A separate development cohort showed that “light up” has competing product meanings. When a host supplies both, the installed branch can ask which effect the speaker meant before acting. Discovering a missing meaning, maintaining fewer project-specific rules, and earning a repeatable advantage over native are the next qualification targets. [Independent results, first actions and engineering time](studies/independent-paraphrases/README.md) · [Cross-corpus counterexample](studies/independent-paraphrases/cross-corpus.md)
 
 ## Execution queue
 
