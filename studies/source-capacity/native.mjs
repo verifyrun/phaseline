@@ -7,7 +7,7 @@ export function native(target,offers,preference,budget,read,allowed){
   let exact=null;
   const seen=new Set();
   for(const s of rows){
-    if(s.cost>budget || (exact && s.coverage!=="complete"))continue;
+    if(s.cost>budget)continue;
     budget-=s.cost;
     const v=read(s,target);
     if(!v || v.version!==s.version || v.source!==s.id || Object.keys(target).some(k=>v.target[k]!==target[k]))return ["hold",[]];

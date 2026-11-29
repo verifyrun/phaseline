@@ -24,7 +24,7 @@ export function resolveSourceMeanings(target, sources, {budget, preference=[], r
   const seen=new Set(), reads=[];
   const unknown=reason=>({coverage:"unknown",reason,values:[],spent,reads});
   for (const s of offers) {
-    if (spent+s.cost>budget || (exact && s.coverage==="witness")) continue;
+    if (s.cost>budget-spent) continue;
     spent+=s.cost;reads.push(s.id);
     const receipt=read(s,bound);
     if (!receipt || receipt.source!==s.id || receipt.version!==s.version ||

@@ -11,7 +11,7 @@ const inputs=load("visible"),plans=readFileSync(join(work,tier+"-plans.jsonl"),"
 const old=await loadConsumer(join(work,"prior")),current=await loadConsumer(join(work,"current"));
 const out=[];
 for(const ed of ["v1","v2"]){
-  const supply=installed(work,ed);
+  const supply=installed(work,ed,tier==="followup");
   assert.equal(supply.filter(s=>s.capability==="complete").length,1);
   for(const row of inputs){
     const menu=offers(supply,row,ed),plan=plans.find(p=>p.ed===ed && p.id===row.id).plan;

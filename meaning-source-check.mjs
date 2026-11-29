@@ -10,7 +10,7 @@ function execute(sources,data,custom={}){
   return [result,logs];
 }
 let [r,reads]=execute([w,c],{A:{values:["first"]},B:{values:["first","second"]}});
-assert.deepEqual(reads,["B"]);assert.equal(r.coverage,"complete");assert.deepEqual(r.values,["first","second"]);
+assert.deepEqual(reads,["B","A"]);assert.equal(r.coverage,"complete");assert.deepEqual(r.values,["first","second"]);
 assert.equal(execute([w],{A:{values:["first"]}})[0].coverage,"unknown");
 assert.equal(execute([w,c],{B:{values:[]}})[0].coverage,"complete");
 assert.equal(execute([c],{B:{values:["first"],target:{...target,input:"old"}}})[0].reason,"foreign_receipt");
@@ -24,3 +24,32 @@ assert.equal(execute([{...w,coverage:"complete"},c],{A:{status:"unavailable"},B:
 assert.equal(execute([c],{B:{values:[null]}})[0].reason,"invalid_receipt");
 assert.throws(()=>execute([w,w],{}));
 assert.throws(()=>execute([c],{B:{values:["one"]}},{eligible:()=>Promise.resolve(false)}));
+
+// An empty or singleton answer is refuted by one additional, correctly bound witness.
+for(const initial of [[],["one"]]){
+  const contradicted=execute([c,w],{B:{values:initial},A:{values:["two"]}})[0];
+  assert.equal(contradicted.reason,"conflict");
+  assert.deepEqual(contradicted.reads,["B","A"]);
+}
+for(const field of Object.keys(target))
+  assert.equal(execute([c],{B:{target:{...target,[field]:"different"}}})[0].reason,"foreign_receipt");
+for(const changed of [{source:"foreign"},{version:"previous"}])
+  assert.equal(execute([c],{B:changed})[0].reason,"foreign_receipt");
+assert.equal(execute([{...c,cost:2},w],{B:{values:["one"]},A:{values:["two"]}})[0].spent,2);
+assert.throws(()=>execute([{...c,cost:-1}],{}));
+assert.equal(execute([c],{B:{status:"unavailable"}})[0].reason,"incomplete");
+const values=["x","y","z"];
+for(let mask=0;mask<8;mask++){
+  const expected=values.filter((_,i)=>mask & (1<<i));
+  for(let evidence=0;evidence<8;evidence++){
+    const observed=values.filter((_,i)=>evidence & (1<<i));
+    const answer=execute([c,w],{A:{values:observed},B:{values:expected}})[0];
+    if(observed.some(v=>!expected.includes(v)))assert.equal(answer.reason,"conflict");
+    else {assert.equal(answer.coverage,"complete");assert.deepEqual(answer.values,expected);}
+  }
+}
+// Worlds {x} and {x,y} can both expose only x. A false completeness claim is
+// undetectable when every accessible receipt has the same omission.
+const report=world=>execute([c,w],{B:{values:[world[0]]},A:{values:[world[0]]}})[0];
+assert.deepEqual(report(["x"]),report(["x","y"]));
+assert.equal(report(["x","y"]).coverage,"complete");
