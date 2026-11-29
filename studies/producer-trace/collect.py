@@ -39,6 +39,7 @@ if __name__=="__main__":
             return i["number"],opening,m,f,cs[j+1:]
     dates=sys.argv[2] if len(sys.argv)>2 else "2022-01-01..2023-12-31"
     qualifier=" commenter:ntotten" if dates=="2019-01-01..2019-12-31" else ""
+    if len(sys.argv)>4: qualifier=" commenter:"+sys.argv[4]
     groups=[0,0]; briefs={}; key={}; scanned=0
     for page in (1,2):
         items=gh("-X","GET","search/issues","-f","q=repo:"+repo+" is:issue is:closed comments:>=3 created:"+dates+qualifier,"-f","sort=created","-f","order=asc","-f","per_page=100","-f","page="+str(page))["items"]
