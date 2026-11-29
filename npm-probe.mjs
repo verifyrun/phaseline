@@ -14,9 +14,21 @@ function observe(root) {
     return JSON.parse(readFileSync(path,"utf8"));
   }
   try {
-    const project = manifest(join(root,"package.json"));
+    if (!statSync(root).isDirectory()) throw Error("not_a_workspace_directory");
+    let project = {};
+    try {
+      project = manifest(join(root,"package.json"));
+      row.hasManifest = true;
+    } catch (error) {
+      if (!missing(error)) throw error;
+      row.hasManifest = false;
+    }
     for (const section of ["dependencies","devDependencies","optionalDependencies","peerDependencies"]) {
-      if (project[section] && Object.hasOwn(project[section],name)) row.declarations[section] = project[section][name];
+      if (project[section] && Object.hasOwn(project[section],name)) {
+        const spec = project[section][name];
+        if (typeof spec !== "string") throw Error("invalid_declaration");
+        row.declarations[section] = spec;
+      }
     }
     const local = createRequire(join(root,"__phaseline_probe.cjs"));
     row.resolutionAttempts++;

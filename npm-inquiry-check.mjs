@@ -21,7 +21,12 @@ try {
     writeFileSync(join(pkg,"package.json"),JSON.stringify({name:"actual-alias-target",version,main:entry}));
     writeFileSync(join(pkg,"index.js"),'throw Error("inspection executed package code")');
   }
+  const bare = join(temp,"no-manifest");
+  mkdirSync(bare);
+  assert.equal(probe([bare]).answer,false);
   install(temp,"1.0.0");
+  assert.equal(probe([bare]).answer,true);
+  assert.equal(probe([bare]).observations[0].hasManifest,false);
   install(roots[1],"2.0.0");
   assert.equal(probe().answer,true);
   assert.equal(probe(roots,"version").field,"executing_workspace");

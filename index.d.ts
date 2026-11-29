@@ -94,7 +94,7 @@ export function traceProducer(event: RunBinding & {before: string; after: string
 /** Inspect the named root manifests and their actual local Node CommonJS installations on this invocation. */
 export interface DependencyObservation {
   root: string; declarations: Record<string,string>; installed: {name:string; version:string; path:string} | null;
-  manifestReads: number; resolutionAttempts: number; resolves?: boolean; resolutionError?: string; error?: string;
+  hasManifest?: boolean; manifestReads: number; resolutionAttempts: number; resolves?: boolean; resolutionError?: string; error?: string;
 }
 export function inquireDependency(roots:string[], name:string, demand:"resolves"|"version"):
   {status:"ask"; field:"executing_workspace"|"workspace_evidence"; roots:string[]; observations:DependencyObservation[]} |
