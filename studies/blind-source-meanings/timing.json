@@ -1,0 +1,13 @@
+{
+  "rawEventSeconds": {
+    "native-start": 1795971192.603464,
+    "native-finish": 1795971207.061344,
+    "phaseline-start": 1795971207.078399,
+    "phaseline-finish": 1795971224.49722,
+    "shared-repair-start": 1795971383.379533,
+    "shared-repair-finish": 1795971384.669187
+  },
+  "nativeAdapterSeconds": 14.457880020141602,
+  "phaselineAdapterSeconds": 17.418821096420288,
+  "warning": "The shared repair command was timed after preparing the edit. Its elapsed interval measures execution and excludes drafting. Independent maintainer time was not measured."
+}

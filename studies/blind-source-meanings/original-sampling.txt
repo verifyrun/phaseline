@@ -1,0 +1,5 @@
+eligible before text dedup 1 3 sampled 3
+eligible before text dedup 2 3 sampled 3
+first sealed key sha256 25ec2ad7bc8a6622501641670a06e682545ca8154ca90791f9471fa994a8d867
+follow sealed key sha256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+input rows 985 excluded {'not one full-span result': 359, 'skip flag or absent anchor': 602, 'not a set of concrete dates': 18}

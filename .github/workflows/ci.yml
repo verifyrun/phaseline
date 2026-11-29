@@ -34,6 +34,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP"/verifyrun-phaseline-*.tgz --strip-components=1 -C "$RUNNER_TEMP/consumer/node_modules/@verifyrun/phaseline"
           python3 studies/requested-change/check.py "$RUNNER_TEMP/consumer" node
           python3 studies/independent-paraphrases/check.py "$RUNNER_TEMP/consumer" node
+          python3 studies/blind-source-meanings/check.py "$RUNNER_TEMP/consumer" node
           cp tests/types.ts tests/tsconfig.json "$RUNNER_TEMP/consumer/"
           "$GITHUB_WORKSPACE/node_modules/.bin/tsc" -p "$RUNNER_TEMP/consumer/tsconfig.json"
   public-install:
