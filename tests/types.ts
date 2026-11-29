@@ -40,3 +40,9 @@ if (registered.status==="bound") {const bound:string=registered.result; void bou
 if (registered.status==="ask" && registered.reason==="ambiguous_text") {
   const choices:string[]=registered.candidates; void choices;
 }
+
+import {resolveSourceMeanings} from "@verifyrun/phaseline";
+const meanings=resolveSourceMeanings({...binding,actor:"editor",request:"r",input:"original",ruleEdition:"2025b"},
+  [{id:"archive",subject:binding.subject,release:binding.release,version:"1",ruleEdition:"2025b",permitted:true,cost:1,coverage:"complete"}],
+  {budget:1,read:(source,target)=>({source:source.id,version:source.version,ruleEdition:source.ruleEdition,target,status:"ok",coverage:"complete",values:["a","b"]})});
+if(meanings.coverage==="unknown")void meanings.reason;

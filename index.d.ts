@@ -139,3 +139,14 @@ export function withRequestedChange<T>(target:ChangeTarget, edits:Record<string,
 }): {status:"bound";change:string;basis:"operator_selection"|"registered_text"|"registered_expression";result:T} |
     {status:"ask";field:"requested_change";reason:"missing_original"|"conflicting_selection"|"unconfirmed_edit"} |
     {status:"ask";field:"requested_change";reason:"ambiguous_text";candidates:string[]};
+
+export interface MeaningTarget extends ChangeTarget {input:string;ruleEdition:string}
+export interface MeaningSource {id:string;ruleEdition:string; subject:string; release:string; version:string; permitted:boolean; cost:number; coverage:"complete"|"witness"}
+type SourceRead=Readonly<Omit<MeaningSource,"permitted">>;
+type MeaningReceipt={source:string;ruleEdition:string;version:string;target:MeaningTarget} & (
+  {status:"ok";coverage:"complete"|"witness";values:readonly string[]}|{status:"unavailable"});
+export function resolveSourceMeanings(target:MeaningTarget,sources:readonly MeaningSource[],access:{
+  budget:number;preference?:readonly string[];read:(source:SourceRead,target:Readonly<MeaningTarget>)=>MeaningReceipt;
+  eligible?:(value:string)=>boolean;
+}):({coverage:"complete"|"witness"}|{coverage:"unknown";reason:"missing_rule_edition"|"foreign_receipt"|"invalid_receipt"|"conflict"|"incomplete"}) &
+   {values:string[];spent:number;reads:string[]};
