@@ -36,6 +36,8 @@
     "*.d.ts",
     "*.phase",
     "*.json",
+    "docs/governing-edition.md",
+    "examples/governed-inbox",
     "CHANGELOG.md",
     "LICENSE",
     "NOTICE",

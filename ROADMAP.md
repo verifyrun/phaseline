@@ -1,6 +1,6 @@
 # Phaseline as a standalone language
 
-[Qualification and current decisions](https://github.com/verifyrun/phaseline/issues/3) · [Shipped RC54 source](https://github.com/verifyrun/phaseline/tree/v0.5.0-rc.54) · [Most recent installed-consumer trial](studies/source-capacity/README.md)
+[Qualification and current decisions](https://github.com/verifyrun/phaseline/issues/3) · [Shipped RC54 source](https://github.com/verifyrun/phaseline/tree/v0.5.0-rc.54) · [Most recent installed-consumer trial](studies/governing-edition/README.md)
 
 ## What we are trying to make possible
 

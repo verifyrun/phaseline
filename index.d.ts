@@ -150,3 +150,25 @@ export function resolveSourceMeanings(target:MeaningTarget,sources:readonly Mean
   eligible?:(value:string)=>boolean;
 }):({coverage:"complete"|"witness"}|{coverage:"unknown";reason:"missing_rule_edition"|"foreign_receipt"|"invalid_receipt"|"conflict"|"incomplete"}) &
    {values:string[];spent:number;reads:string[]};
+
+export interface EditionRequest extends ChangeTarget {input:string}
+export type AuthorityNode = {id:string; edition:string} | {id:string; links:readonly string[]};
+export type AuthorityReceipt = {source:string;version:string;target:EditionRequest} & (
+  {status:"unavailable"} | {status:"complete";root:string|null;nodes:readonly AuthorityNode[]});
+export function discoverGoverningEdition(target:EditionRequest, access:{
+  source:string;version:string;cost:number;budget:number;maxEntries:number;
+  read:(bound:Readonly<EditionRequest>)=>AuthorityReceipt;
+}): {status:"resolved";target:MeaningTarget;root:string;spent:number} |
+    {status:"hold"|"ask";reason:string;editions:string[];spent:number};
+
+export interface GovernedDatabase {
+  exec(sql:string):unknown;
+  prepare(sql:string):{get(...params:any[]):any;run(...params:any[]):unknown};
+}
+export function createGovernedReceiver<DB extends GovernedDatabase>(db:DB, host:{
+  source:string;version:string;maxEntries:number;maxBytes:number;
+  read:(db:DB,target:Readonly<EditionRequest>)=>AuthorityReceipt;
+  policy:(db:DB,target:Readonly<MeaningTarget>,root:string)=>{target:MeaningTarget;root:string;allowed:boolean}|null;
+  grant:(db:DB,target:Readonly<MeaningTarget>,root:string)=>{target:MeaningTarget;root:string;allowed:boolean}|null;
+  render:(db:DB,target:Readonly<MeaningTarget>,root:string)=>Uint8Array;
+}):(request:EditionRequest,budget:number)=>{status:"recorded"|"applied"|"declined"|"hold"|"ask";editions:string[];spent:number;root?:string;reason?:string;digest?:string};

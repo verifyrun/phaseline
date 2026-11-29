@@ -46,3 +46,18 @@ const meanings=resolveSourceMeanings({...binding,actor:"editor",request:"r",inpu
   [{id:"archive",subject:binding.subject,release:binding.release,version:"1",ruleEdition:"2025b",permitted:true,cost:1,coverage:"complete"}],
   {budget:1,read:(source,target)=>({source:source.id,version:source.version,ruleEdition:source.ruleEdition,target,status:"ok",coverage:"complete",values:["a","b"]})});
 if(meanings.coverage==="unknown")void meanings.reason;
+
+import {discoverGoverningEdition} from "@verifyrun/phaseline";
+const edition=discoverGoverningEdition({...binding,actor:"editor",request:"r",input:"original"},{
+  budget:2,cost:1,source:"receiver",version:"1",maxEntries:10,
+  read:target=>({target,source:"receiver",version:"1",status:"complete",root:"active",nodes:[{id:"active",edition:"old"}]})
+});
+if(edition.status==="resolved")void edition.target.ruleEdition;
+
+import {createGovernedReceiver, type GovernedDatabase} from "@verifyrun/phaseline";
+declare const receivingDB: GovernedDatabase;
+const submitChange=createGovernedReceiver(receivingDB,{source:"registry",version:"1",maxEntries:4,maxBytes:16,
+  read:(_,target)=>({source:"registry",version:"1",target,status:"complete",root:"a",nodes:[{id:"a",edition:"old"}]}),
+  policy:(_,target,root)=>({target,root,allowed:true}), grant:(_,target,root)=>({target,root,allowed:false}),render:()=>new Uint8Array([1])});
+const receipt=submitChange({...binding,run:"case",actor:"owner",request:"case",input:"file"},5);
+if(receipt.status==="applied")void receipt.digest;

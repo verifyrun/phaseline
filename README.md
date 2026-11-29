@@ -4,6 +4,8 @@ Phaseline checks what a product promises as its rules, observers and delivery sy
 
 On the development branch, `resolveSourceMeanings` chooses an affordable permitted reader for the governing rule edition, checks whether it covers every alternative and reports conflicting evidence before the application acts. The host supplies authenticated readers and the edition that governs the request. [Installed example, independent comparison and limits](studies/source-capacity/README.md)
 
+The review package can also [discover the governing edition](docs/governing-edition.md) from a receiver snapshot before reading its policy.
+
 ## Install on Node.js 22 or later
 
 Anyone can install Phaseline from the public npm registry and run it locally. For a new application, the Apache-2.0 release with both the CLI and JavaScript library is **0.5.0-rc.54**. Stable 0.4.1 is an earlier CLI package whose npm metadata lists no license. Use a new project directory for either example.
@@ -519,3 +521,7 @@ const decision = withRequestedChange(target, edits, host);
 ```
 
 Compile once per edition. Each expression allows up to 64 groups of at most 512 literal alternatives, and is matched against requests of up to 4,096 JavaScript string units. Matching splits expressions on whitespace. Plain string forms preserve spacing and punctuation. Case folding is opt-in. Host authentication, commit-time permission and delivery remain application obligations. [Independent paraphrase trial](studies/independent-paraphrases/)
+
+### Follow a governing edition through a release change
+
+In this review branch an application can submit a bound request without specifying the edition or where to find it. The receiver follows its operator's active records, checks permission when it writes, and can recover the resulting receipt after restart. The package includes a complete SQLite example. [Consumer instructions](docs/governing-edition.md) · [Blind comparison with native Git](studies/governing-edition/README.md) · [Fresh maintainer results and limits](studies/governing-edition/maintainer/README.md)
