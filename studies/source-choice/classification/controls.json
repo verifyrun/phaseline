@@ -1,0 +1,58 @@
+[
+  {
+    "change": "clarify",
+    "eval_count": 10,
+    "prompt_eval_count": 73,
+    "text": "Can the press run?",
+    "total_duration": 287063791
+  },
+  {
+    "change": "waiver",
+    "eval_count": 8,
+    "prompt_eval_count": 73,
+    "text": "What must we do?",
+    "total_duration": 249183000
+  },
+  {
+    "change": "clarify",
+    "eval_count": 10,
+    "prompt_eval_count": 73,
+    "text": "Who owns the release?",
+    "total_duration": 292283833
+  },
+  {
+    "change": "clarify",
+    "eval_count": 10,
+    "prompt_eval_count": 74,
+    "text": "How long will this take?",
+    "total_duration": 290525708
+  },
+  {
+    "change": "clarify",
+    "eval_count": 8,
+    "prompt_eval_count": 78,
+    "text": "The art was approved and the paper was allocated.",
+    "total_duration": 253340708
+  },
+  {
+    "change": "waiver",
+    "eval_count": 8,
+    "prompt_eval_count": 78,
+    "text": "The paper is reserved and we got an exception.",
+    "total_duration": 249605958
+  },
+  {
+    "change": "waiver",
+    "eval_count": 8,
+    "prompt_eval_count": 78,
+    "text": "The supervisor granted an exception and approved the artwork.",
+    "total_duration": 256174583
+  },
+  {
+    "change": "waiver",
+    "eval_count": 8,
+    "prompt_eval_count": 78,
+    "text": "We might approve the illustration or reserve some sheets.",
+    "total_duration": 257469750
+  }
+]
