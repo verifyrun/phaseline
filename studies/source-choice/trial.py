@@ -63,9 +63,13 @@ def main():
             catalog={tuple(r[k] for k in F):r["answer"] for r in table}
             order=list(itertools.product(range(len(packets)),("plain","phaseline","native")));random.Random(1203).shuffle(order)
             dest=folder/"sealed.jsonl"
-            with dest.open("x",buffering=1) as writer:
+            previous=[json.loads(l) for l in dest.read_text().splitlines()] if dest.exists() else []
+            completed={(r["run"],r["arm"]) for r in previous}
+            with dest.open("a",buffering=1) as writer:
                 for i,arm in order:
-                    p=packets[i];change=p["change"]; known=dict(p["known"]); missing=[];history=[];calls=[];tool_ms=0
+                    p=packets[i]
+                    if (p["run"],arm) in completed:continue
+                    change=p["change"]; known=dict(p["known"]); missing=[];history=[];calls=[];tool_ms=0
                     states=[{**dict(zip(F,key)),"retry":catalog[tuple(True if f==change else v for f,v in zip(F,key))]} for key,answer in catalog.items() if not answer]
                     start=time.monotonic();db=native_db(states) if arm=="native" else None
                     for turn in range(4):
@@ -86,7 +90,7 @@ YES or NO when every consistent possibility agrees. Otherwise READ the most info
                         else:v=matches[0] if matches else None
                         assert all(x==v for x in matches)
                         if v is None:
-                            if f not in missing:missing.append(f)
+                            if f not in missing and f not in known:missing.append(f)
                         else:known[f]=v
                         history.append({"read":f,"records":rows})
                     if db:db.close()
