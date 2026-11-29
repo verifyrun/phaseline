@@ -21,7 +21,7 @@ export function inquireDependency(roots, name, demand) {
   const unreadable = observations.filter(row => row.error);
   if (unreadable.length) return {status:"ask", field:"workspace_evidence", roots:unreadable.map(row => row.root), observations};
   const answers = observations.map(row => demand === "resolves" ? row.resolves :
-    (row.resolves ? {name:row.installed.name, version:row.installed.version} : null));
+    (row.installed ? {name:row.installed.name, version:row.installed.version} : null));
   if (answers.some(a => JSON.stringify(a) !== JSON.stringify(answers[0])))
     return {status:"ask", field:"executing_workspace", roots:candidates, observations};
   return {status:"decided", answer:answers[0], observations};

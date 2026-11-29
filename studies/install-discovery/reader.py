@@ -49,8 +49,8 @@ def read(report, src, roots=(), node="node"):
         if roots:
             scan=json.loads(subprocess.check_output([node,str(HERE/"installed.mjs")],input=json.dumps({"roots":list(roots),"name":name}),text=True))
             if scan["status"]=="decided":
-                step=(f"The actual workspace resolves {scan['answer']['name']} {scan['answer']['version']}. Inspect the caller of the failing import."
-                      if scan["answer"] else f"The workspace cannot resolve {name}. Check the recorded declaration and install or repair this workspace dependency.")
+                step=(f"The inspected workspace resolves {name}. Inspect the failing caller and its exact import or subpath."
+                      if scan["answer"] else f"The workspace cannot resolve {name} via CommonJS. Use the recorded install metadata to distinguish a missing dependency from an unavailable entry point.")
                 return act(step,scan)
             return {**ask(scan["field"],"Which workspace handled this invocation?" if scan["field"]=="executing_workspace" else "Can the affected project directory be inspected?"),"evidence":scan}
         return ask("actual_install",f"Does the affected project's installed tree contain {name}? Please show the installed dependency in that workspace.")
@@ -83,8 +83,30 @@ def read(report, src, roots=(), node="node"):
     else:
         # Use exact public switches or API names quoted by the report. Do not invent option semantics.
         docs=["bin/_mocha","lib/cli/run.js","lib/cli/run-option-metadata.js","docs/index.md","lib/mocha.js","README.md"]
-        opts=re.findall(r"(?<![\w-])--[a-z][a-z-]+",title) or re.findall(r"(?<![\w-])--[a-z][a-z-]+",body)
+        # Do not treat diagnostic boilerplate (e.g. "output of mocha --version") as the subject.
+        subject=re.split(r"(?im)^#{1,6}\s*(?:versions?|environment|additional information)\s*$",body)[0]
+        subject="\n".join(line for line in subject.splitlines() if not re.search(r"output of .*(?:version|--help)|\b(?:mocha|node|npm) --version",line,re.I))
+        if has(r"example|document|readme|guide",title):
+            for file in re.findall(r"https://github\.com/mochajs/mocha/blob/[^/\s]+/([\w./-]+)",subject):
+                if file not in src.paths: continue
+                anchor=re.search(re.escape(file)+r"#([\w-]+)",subject)
+                term=re.escape(anchor[1].replace("-"," ")) if anchor else r"^#"
+                e=src.find([file],term)
+                if e: return act("Inspect the linked example at "+file+" against the behavior described in the opening and correct the example there.",e)
+        checks=[
+          (r"watch",["bin/_mocha","lib/cli/run.js","lib/cli/run-option-metadata.js"],r"--watch-extensions|watch-files","Compare the watcher's default extensions with the file set requested in the report using this setting."),
+          (r"before all other|order.*files|files.*order",docs,r"--file[ ,<]|['\"]file['\"]\s*:","Use Mocha's file-loading option to load the bootstrap test before the other files."),
+          (r"convert to .*modules|migrate.*modules",["package.json"],r'"engines"|"main"',"Check the proposed module change against the declared package entry and supported runtimes before changing the distribution."),
+          (r"disable globals",["lib/interfaces/bdd.js","lib/interfaces/tdd.js"],r"context\.(describe|suite)\s*=","Inspect where the selected interface assigns its suite functions to the global context; that is the point the proposed opt-out would change."),
+          (r"diffs?|assertion errors",["lib/reporters/base.js"],r"err\.(showDiff|actual|expected)","Inspect the reporter's assertion-error fields and which differences the assertion library supplies; that determines where this display change belongs."),
+        ]
+        for selector,files,needle,step in checks:
+            if has(selector,title):
+                e=src.find(files,needle)
+                if e:return act(step,e)
+        opts=re.findall(r"(?<![\w-])--[a-z][a-z-]+",title) or re.findall(r"(?<![\w-])--[a-z][a-z-]+",subject)
         for opt in dict.fromkeys(opts):
+            if opt in ("--version","--help") and opt not in title: continue
             if not has(r"how|support|allow|add|document|option|when|ignore|why|flag|possible",title): continue
             term=re.escape(opt[2:])
             e=src.find(docs, rf"""(?<![\w-])--{term}(?![\w-])|['"]{term}['"]\s*:""")
@@ -94,8 +116,10 @@ def read(report, src, roots=(), node="node"):
                 if term.lower() in {"mocha","what","when","that","this","with","allow","feature","request","should","could","have","support","does","from","tests","test","using","would","there","options","possible"}: continue
                 e=src.find(docs,rf"(?:prototype\.{re.escape(term)}\b|--{re.escape(term)}\b|['\"]{re.escape(term)}['\"]\s*:)")
                 if e: return act(f"Check the published {term} entry against the requested behavior and exercise that API directly.",e)
+        if has(r"(?:should|could).*support|support (?:more|other)|feature request|^allow ",title) and not has(r"for example|use case|for instance|trying to",subject):
+            return ask("use_case","Which concrete use case needs this change, and what can the current API not express?")
     # A concrete test supplied by the reporter can be run by the owner without another round trip.
-    example=re.search(r"(?m)^\s*(?:describe|it|suite|test)\s*\(\s*['\"].{3,110}",body)
+    example=re.search(r"(?m)^\s*(?:describe|it|suite|test)(?:\.\w+)?\s*\(\s*['\"].{3,110}",body)
     if example and has(r"expected|actual|fails?|error|instead|should|output|passes",body):
         return act("Reproduce the supplied test and compare its observed result with the expected behavior.",{"opening":example[0].strip()[:120]})
     if has(r"hang|never (?:exit|finish)|timeout",title): return ask("reproduction","What is the smallest runnable test that reproduces the hang or timeout?")

@@ -40,5 +40,6 @@ try {
   const esm=probe([roots[1]]).observations[0];
   assert.equal(esm.resolves,false);
   assert.equal(esm.installed.name,"esm-only");
+  assert.deepEqual(probe([roots[1]],"version").answer,{name:"esm-only",version:"1.0.0"});
   assert.throws(()=>inquireDependency(roots,"../elsewhere","resolves"));
 } finally { rmSync(temp,{recursive:true,force:true}); }
