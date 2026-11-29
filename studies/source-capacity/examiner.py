@@ -7,7 +7,10 @@ def dump(path,value):
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
 def load_examples(path):
     # Load the three fixture classes, without importing or executing CPython's test runner.
-    body=ast.parse(path.read_bytes()).body
+    raw=path.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!='a798f4f33ec438efde9723928836ce826da1cdb921934c9da2e68350c1c440bb':
+        raise ValueError('CPython fixture differs from the frozen revision')
+    body=ast.parse(raw).body
     fixture=ast.Module(body=[x for x in body if isinstance(x,ast.ClassDef) and x.name in ('ZoneOffset','ZoneTransition','ZoneDumpData')],type_ignores=[])
     env=dict(dataclasses=dataclasses,datetime=dt.datetime,timezone=dt.timezone,timedelta=dt.timedelta,ZERO=dt.timedelta(0),ONE_H=dt.timedelta(hours=1))
     exec(compile(fixture,str(path),'exec'),env)

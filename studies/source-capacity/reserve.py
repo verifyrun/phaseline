@@ -2,11 +2,13 @@ import datetime as dt,hashlib,json,sys,zoneinfo
 from pathlib import Path
 import tzdata
 from examiner import digest,dump
-def main(work):
+def main(work,tier='extra'):
+    assert tier in ('extra','followup')
     assert tzdata.__version__=='2025.2'
     zoneinfo.reset_tzpath([str(Path(tzdata.__file__).parent/'zoneinfo')]);zoneinfo.ZoneInfo.clear_cache()
     groups={'fold':[],'gap':[],'ordinary':[]}
-    for name in ['Australia/Lord_Howe','America/St_Johns','Europe/Riga','Pacific/Chatham','Africa/Cairo','America/Detroit']:
+    zones=['Australia/Lord_Howe','America/St_Johns','Europe/Riga','Pacific/Chatham','Africa/Cairo','America/Detroit'] if tier=='extra' else ['Europe/Vilnius','Europe/Chisinau','Antarctica/Troll','America/Nuuk','America/Asuncion','America/Halifax']
+    for name in zones:
         zone=zoneinfo.ZoneInfo(name);t=dt.datetime(2024,1,1,tzinfo=dt.timezone.utc)
         while t.year<=2026:
             b=t+dt.timedelta(hours=12)
@@ -21,7 +23,7 @@ def main(work):
             t=b
     visible=[];key={}
     for kind,all_cases in groups.items():
-        for rank,name,wall,edge in sorted(all_cases)[:6]:
+        for rank,name,wall,edge in sorted(all_cases)[:6 if tier=='extra' else 3]:
             i=digest('request|'+rank)[:16];z=zoneinfo.ZoneInfo(name);instants=[]
             for minute in range(-26*60,26*60+1):
                 utc=(wall+dt.timedelta(minutes=minute)).replace(tzinfo=dt.timezone.utc)
@@ -30,6 +32,6 @@ def main(work):
             visible.append(dict(id=i,wall=wall.isoformat(timespec='seconds'),zone=name))
             key[i]=dict(instants=instants,kind=kind,transition=name+'|'+edge.isoformat())
     visible.sort(key=lambda r:digest('order'+r['id']))
-    dump(work/'extra-visible.json',visible);dump(work/'extra-key.json',key)
-    print(len(key),hashlib.sha256((work/'extra-key.json').read_bytes()).hexdigest())
-if __name__=='__main__':main(Path(sys.argv[1]))
+    dump(work/(tier+'-visible.json'),visible);dump(work/(tier+'-key.json'),key)
+    print(len(key),hashlib.sha256((work/(tier+'-key.json')).read_bytes()).hexdigest())
+if __name__=='__main__':main(Path(sys.argv[1]),*sys.argv[2:])
