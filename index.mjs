@@ -18,3 +18,4 @@ export function compare(oldRules, newRules) {
 export {inquireOutput} from "./output-inquiry.mjs";
 export {traceProducer} from "./producer-trace.mjs";
 export {inquireDependency} from "./npm-inquiry.mjs";
+export {inquireRunConfig} from "./run-config.mjs";
