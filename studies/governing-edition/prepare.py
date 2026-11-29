@@ -3,7 +3,7 @@ import gzip,hashlib,io,json,os,re,subprocess,sys,tarfile,time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-PINS={'git':['71ca53e8125e36efbda17293c50027d31681a41f','fbe8d3079d4a96aeb4e4529cc93cc0043b759a05'],
+PINS={'click':['934813e4d421071a1b3db3973c02fe2721359a6e','fd183b2ced1cb5857784fe7fb22f4982f671f098'],'git':['71ca53e8125e36efbda17293c50027d31681a41f','fbe8d3079d4a96aeb4e4529cc93cc0043b759a05'],
       'ripgrep':['af6b6c543b224d348a8876f0c06245d9ea7929c5','4649aa9700619f94cf9c66876e9549d83420e16c']}
 def sha(s):return hashlib.sha256(s.encode()).hexdigest()
 def put(p,x):p.write_text(json.dumps(x,sort_keys=True))
