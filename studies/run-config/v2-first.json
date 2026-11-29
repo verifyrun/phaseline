@@ -1,0 +1,226 @@
+{
+  "509cfb6a53774b51b950a6497116e424/complete": {
+    "config": "evening.ini",
+    "status": "decided",
+    "value": 2
+  },
+  "509cfb6a53774b51b950a6497116e424/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "509cfb6a53774b51b950a6497116e424/missingValue": {
+    "config": "evening.ini",
+    "field": "dispatch_limit",
+    "status": "ask"
+  },
+  "509cfb6a53774b51b950a6497116e424/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "509cfb6a53774b51b950a6497116e424/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "509cfb6a53774b51b950a6497116e424/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "509cfb6a53774b51b950a6497116e424/withNeighbor": {
+    "config": "evening.ini",
+    "status": "decided",
+    "value": 2
+  },
+  "541ec5f61b844fedb24136852b02e090/complete": {
+    "status": "no_failure"
+  },
+  "541ec5f61b844fedb24136852b02e090/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "541ec5f61b844fedb24136852b02e090/missingValue": {
+    "status": "no_failure"
+  },
+  "541ec5f61b844fedb24136852b02e090/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "541ec5f61b844fedb24136852b02e090/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "541ec5f61b844fedb24136852b02e090/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "541ec5f61b844fedb24136852b02e090/withNeighbor": {
+    "status": "no_failure"
+  },
+  "55a44c89ca164f6fa0a538d896a502c7/complete": {
+    "config": "pytest.ini",
+    "status": "decided",
+    "value": 5
+  },
+  "55a44c89ca164f6fa0a538d896a502c7/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "55a44c89ca164f6fa0a538d896a502c7/missingValue": {
+    "config": "pytest.ini",
+    "field": "dispatch_limit",
+    "status": "ask"
+  },
+  "55a44c89ca164f6fa0a538d896a502c7/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "55a44c89ca164f6fa0a538d896a502c7/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "55a44c89ca164f6fa0a538d896a502c7/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "55a44c89ca164f6fa0a538d896a502c7/withNeighbor": {
+    "config": "pytest.ini",
+    "status": "decided",
+    "value": 5
+  },
+  "5dab1c116c514c80983675af39d5d2bc/complete": {
+    "config": "pytest.ini",
+    "status": "decided",
+    "value": 3
+  },
+  "5dab1c116c514c80983675af39d5d2bc/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "5dab1c116c514c80983675af39d5d2bc/missingValue": {
+    "config": "pytest.ini",
+    "field": "dispatch_limit",
+    "status": "ask"
+  },
+  "5dab1c116c514c80983675af39d5d2bc/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "5dab1c116c514c80983675af39d5d2bc/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "5dab1c116c514c80983675af39d5d2bc/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "5dab1c116c514c80983675af39d5d2bc/withNeighbor": {
+    "config": "pytest.ini",
+    "status": "decided",
+    "value": 3
+  },
+  "711ed9275a6e460aafa3935c2ed1f956/complete": {
+    "status": "no_failure"
+  },
+  "711ed9275a6e460aafa3935c2ed1f956/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "711ed9275a6e460aafa3935c2ed1f956/missingValue": {
+    "status": "no_failure"
+  },
+  "711ed9275a6e460aafa3935c2ed1f956/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "711ed9275a6e460aafa3935c2ed1f956/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "711ed9275a6e460aafa3935c2ed1f956/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "711ed9275a6e460aafa3935c2ed1f956/withNeighbor": {
+    "status": "no_failure"
+  },
+  "73f72a9e2d014d24a9be6564e455de6e/complete": {
+    "config": "evening.ini",
+    "status": "decided",
+    "value": 4
+  },
+  "73f72a9e2d014d24a9be6564e455de6e/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "73f72a9e2d014d24a9be6564e455de6e/missingValue": {
+    "config": "evening.ini",
+    "field": "dispatch_limit",
+    "status": "ask"
+  },
+  "73f72a9e2d014d24a9be6564e455de6e/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "73f72a9e2d014d24a9be6564e455de6e/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "73f72a9e2d014d24a9be6564e455de6e/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "73f72a9e2d014d24a9be6564e455de6e/withNeighbor": {
+    "config": "evening.ini",
+    "status": "decided",
+    "value": 4
+  },
+  "9b61f12cef9d4c5a980ab66ec32bfffe/complete": {
+    "status": "no_failure"
+  },
+  "9b61f12cef9d4c5a980ab66ec32bfffe/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "9b61f12cef9d4c5a980ab66ec32bfffe/missingValue": {
+    "status": "no_failure"
+  },
+  "9b61f12cef9d4c5a980ab66ec32bfffe/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "9b61f12cef9d4c5a980ab66ec32bfffe/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "9b61f12cef9d4c5a980ab66ec32bfffe/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "9b61f12cef9d4c5a980ab66ec32bfffe/withNeighbor": {
+    "status": "no_failure"
+  },
+  "f17921b86cba4e1e83eca58ff7017631/complete": {
+    "status": "no_failure"
+  },
+  "f17921b86cba4e1e83eca58ff7017631/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "f17921b86cba4e1e83eca58ff7017631/missingValue": {
+    "status": "no_failure"
+  },
+  "f17921b86cba4e1e83eca58ff7017631/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "f17921b86cba4e1e83eca58ff7017631/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "f17921b86cba4e1e83eca58ff7017631/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "f17921b86cba4e1e83eca58ff7017631/withNeighbor": {
+    "status": "no_failure"
+  }
+}

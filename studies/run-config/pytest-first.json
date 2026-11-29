@@ -1,0 +1,353 @@
+{
+  "14edad0c2388a68f": {
+    "asOf": "2019-01-31T18:38:19Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "What is the smallest runnable test that reproduces the hang or timeout?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "What is the smallest runnable test that reproduces the hang or timeout?"
+    },
+    "sha": "7dcd9bf5add337686ec6f2ee81b24e8424319dba"
+  },
+  "18f0d5261c3be775": {
+    "asOf": "2023-03-18T04:14:00Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "431ec6d34ef99d80f90b330876ed6231144a3ce7"
+  },
+  "23b76c0cbc0fdde7": {
+    "asOf": "2023-04-04T17:34:54Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "observation": "TypeError",
+        "test": "def test_example_one("
+      },
+      "step": "Run the supplied test on the reported edition and compare its output with the expected result."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "error",
+      "step": "What exact error and stack did the failing invocation produce?"
+    },
+    "sha": "31d0b51039fc295dfb14bfc5d2baddebe11bb746"
+  },
+  "3487192a7a1a17fb": {
+    "asOf": "2019-01-09T22:18:05Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "f3b6425324c99875e52c057cd4bb5c3959fd1e53"
+  },
+  "4b6965c097521562": {
+    "asOf": "2019-01-12T21:36:11Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "observation": "failed",
+        "test": "def test_f("
+      },
+      "step": "Run the supplied test on the reported edition and compare its output with the expected result."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "e48f68953d1608370a6e349003ee2d89fdfb101b"
+  },
+  "5d070de26328f920": {
+    "asOf": "2019-01-21T23:04:50Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "f01f4343112edba3f529b87251d1715dd88ad213"
+  },
+  "5e02d16ff28a057b": {
+    "asOf": "2023-04-01T14:12:23Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "a3b39069bc44774206c7bd682e0ca253d5f74efc"
+  },
+  "67c8c7c8bfa4556d": {
+    "asOf": "2023-03-02T09:27:43Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "88c9e92258a15697c4f125ea1b930856ebe2975f"
+  },
+  "6ad2116a55e78563": {
+    "asOf": "2023-09-05T21:16:26Z",
+    "new": {
+      "action": "ask",
+      "field": "invocation",
+      "step": "What exact command and arguments produced this result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "invocation",
+      "step": "What exact command and arguments produced this result?"
+    },
+    "sha": "8032d212715108c5187e57b5fccdd2502e716410"
+  },
+  "72bff5c7cb7bd330": {
+    "asOf": "2023-05-15T21:41:40Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "612489e2bdf0c39818474e7c4e37b367646f79ae"
+  },
+  "7653a3b9bb87a7a8": {
+    "asOf": "2023-05-29T07:18:37Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "fbfd4b50050080413c8faca5368b9cb9b1ac9313"
+  },
+  "767f5e89402c334e": {
+    "asOf": "2019-01-14T14:29:22Z",
+    "new": {
+      "action": "ask",
+      "field": "error",
+      "step": "What exact error and stack did the failing invocation produce?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "error",
+      "step": "What exact error and stack did the failing invocation produce?"
+    },
+    "sha": "1bb463a98039f65a15f771ed71c282c14b11696e"
+  },
+  "80848f4e34eb3a0a": {
+    "asOf": "2023-08-24T01:29:16Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "7500fe44b2aed9fec71251b7826f726d9b403428"
+  },
+  "85589fa3782ac599": {
+    "asOf": "2019-01-11T17:15:32Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "3efb26ae7f3997aba1219b1c56fc6494edabf232"
+  },
+  "8f32ee5960df8b08": {
+    "asOf": "2023-04-24T21:52:39Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "fd6a4507ac047d7b356bb5f92cf33db66176b2b4"
+  },
+  "ab2c410106fad375": {
+    "asOf": "2023-03-12T17:11:20Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "7af1e4e4edf706c261a246b3a060cf7b906f617b"
+  },
+  "b06f546573a6fce7": {
+    "asOf": "2019-01-07T14:22:09Z",
+    "new": {
+      "action": "ask",
+      "field": "invocation",
+      "step": "What exact command and arguments produced this result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "invocation",
+      "step": "What exact command and arguments produced this result?"
+    },
+    "sha": "a4c426b1a891a22ae1b63d0a0fa2dcdf690e69db"
+  },
+  "cbe12746700de653": {
+    "asOf": "2019-01-22T22:21:52Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "observation": "failed",
+        "test": "def test_matrix("
+      },
+      "step": "Run the supplied test on the reported edition and compare its output with the expected result."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "ba452dbcf01f16f1bdad1950c91977298588712d"
+  },
+  "e0b85ba3bbbf3082": {
+    "asOf": "2023-07-29T00:52:50Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "What is the smallest runnable test that reproduces the hang or timeout?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "What is the smallest runnable test that reproduces the hang or timeout?"
+    },
+    "sha": "485c555812286003d9234b5818c9852c3256bccb"
+  },
+  "e8aff83f5ba8911b": {
+    "asOf": "2019-01-17T08:34:16Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "observation": "error",
+        "test": "def test_lists("
+      },
+      "step": "Run the supplied test on the reported edition and compare its output with the expected result."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "6154a5ac0241f258083053ca62d39695743013c3"
+  },
+  "e8b5c33e6d3e2eb9": {
+    "asOf": "2019-01-06T17:42:21Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "38adb23bd245329d26b36fd85a43aa9b3dd0406c"
+  },
+  "f008f373e02f5efc": {
+    "asOf": "2019-01-10T09:43:47Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "23596634372afb210b3c25dc3c76fdd7cce2a0bb"
+  },
+  "fbd87cdaa2b3845c": {
+    "asOf": "2019-01-21T13:50:24Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "observation": "failed",
+        "test": "def test_bad("
+      },
+      "step": "Run the supplied test on the reported edition and compare its output with the expected result."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "653c68566708b9473f264471c76d3acd5339f67f"
+  },
+  "fc69d5f3913f3f92": {
+    "asOf": "2023-04-06T18:29:28Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "3683722bcbc0facc8fe695c7ece286f26fc6234f"
+  }
+}

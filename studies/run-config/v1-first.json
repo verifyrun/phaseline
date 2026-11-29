@@ -1,0 +1,232 @@
+{
+  "67e4c88d3ae44b2aa1af42e2627046cb/complete": {
+    "config": "evening.ini",
+    "status": "decided",
+    "value": 2
+  },
+  "67e4c88d3ae44b2aa1af42e2627046cb/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "67e4c88d3ae44b2aa1af42e2627046cb/missingValue": {
+    "config": "evening.ini",
+    "field": "dispatch_limit",
+    "status": "ask"
+  },
+  "67e4c88d3ae44b2aa1af42e2627046cb/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "67e4c88d3ae44b2aa1af42e2627046cb/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "67e4c88d3ae44b2aa1af42e2627046cb/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "67e4c88d3ae44b2aa1af42e2627046cb/withNeighbor": {
+    "config": "evening.ini",
+    "status": "decided",
+    "value": 2
+  },
+  "8d070018bd954a5e9c4c1856969014d5/complete": {
+    "status": "no_failure"
+  },
+  "8d070018bd954a5e9c4c1856969014d5/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "8d070018bd954a5e9c4c1856969014d5/missingValue": {
+    "status": "no_failure"
+  },
+  "8d070018bd954a5e9c4c1856969014d5/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "8d070018bd954a5e9c4c1856969014d5/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "8d070018bd954a5e9c4c1856969014d5/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "8d070018bd954a5e9c4c1856969014d5/withNeighbor": {
+    "status": "no_failure"
+  },
+  "be1a2213f379443fa80e7b096f2e8bb2/complete": {
+    "status": "no_failure"
+  },
+  "be1a2213f379443fa80e7b096f2e8bb2/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "be1a2213f379443fa80e7b096f2e8bb2/missingValue": {
+    "status": "no_failure"
+  },
+  "be1a2213f379443fa80e7b096f2e8bb2/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "be1a2213f379443fa80e7b096f2e8bb2/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "be1a2213f379443fa80e7b096f2e8bb2/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "be1a2213f379443fa80e7b096f2e8bb2/withNeighbor": {
+    "status": "no_failure"
+  },
+  "c12f4e81bec74ba9982f007843f33a33/complete": {
+    "config": "pytest.ini",
+    "status": "decided",
+    "value": 5
+  },
+  "c12f4e81bec74ba9982f007843f33a33/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "c12f4e81bec74ba9982f007843f33a33/missingValue": {
+    "config": "pytest.ini",
+    "field": "dispatch_limit",
+    "status": "ask"
+  },
+  "c12f4e81bec74ba9982f007843f33a33/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "c12f4e81bec74ba9982f007843f33a33/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "c12f4e81bec74ba9982f007843f33a33/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "c12f4e81bec74ba9982f007843f33a33/withNeighbor": {
+    "config": "pytest.ini",
+    "status": "decided",
+    "value": 5
+  },
+  "c36181558c09429186fa7f4e1073ceb2/complete": {
+    "config": "pytest.ini",
+    "status": "decided",
+    "value": 6
+  },
+  "c36181558c09429186fa7f4e1073ceb2/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "c36181558c09429186fa7f4e1073ceb2/missingValue": {
+    "config": "pytest.ini",
+    "field": "dispatch_limit",
+    "status": "ask"
+  },
+  "c36181558c09429186fa7f4e1073ceb2/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "c36181558c09429186fa7f4e1073ceb2/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "c36181558c09429186fa7f4e1073ceb2/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "c36181558c09429186fa7f4e1073ceb2/withNeighbor": {
+    "config": "pytest.ini",
+    "status": "decided",
+    "value": 6
+  },
+  "d52ce2008cc040fba3e6a0ce77f39db8/complete": {
+    "config": "evening.ini",
+    "status": "decided",
+    "value": 4
+  },
+  "d52ce2008cc040fba3e6a0ce77f39db8/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "d52ce2008cc040fba3e6a0ce77f39db8/missingValue": {
+    "config": "evening.ini",
+    "field": "dispatch_limit",
+    "status": "ask"
+  },
+  "d52ce2008cc040fba3e6a0ce77f39db8/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "d52ce2008cc040fba3e6a0ce77f39db8/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "d52ce2008cc040fba3e6a0ce77f39db8/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "d52ce2008cc040fba3e6a0ce77f39db8/withNeighbor": {
+    "config": "evening.ini",
+    "status": "decided",
+    "value": 4
+  },
+  "d700d55395da4f9ea5ccec19f08c3ad6/complete": {
+    "status": "no_failure"
+  },
+  "d700d55395da4f9ea5ccec19f08c3ad6/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "d700d55395da4f9ea5ccec19f08c3ad6/missingValue": {
+    "status": "no_failure"
+  },
+  "d700d55395da4f9ea5ccec19f08c3ad6/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "d700d55395da4f9ea5ccec19f08c3ad6/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "d700d55395da4f9ea5ccec19f08c3ad6/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "d700d55395da4f9ea5ccec19f08c3ad6/withNeighbor": {
+    "status": "no_failure"
+  },
+  "daaa6bac4940466f802073f9f33893be/complete": {
+    "config": "pytest.ini",
+    "status": "decided",
+    "value": 3
+  },
+  "daaa6bac4940466f802073f9f33893be/missingRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "daaa6bac4940466f802073f9f33893be/missingValue": {
+    "config": "pytest.ini",
+    "field": "dispatch_limit",
+    "status": "ask"
+  },
+  "daaa6bac4940466f802073f9f33893be/otherEdition": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "daaa6bac4940466f802073f9f33893be/otherSubject": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "daaa6bac4940466f802073f9f33893be/priorRun": {
+    "field": "run_receipt",
+    "status": "ask"
+  },
+  "daaa6bac4940466f802073f9f33893be/withNeighbor": {
+    "config": "pytest.ini",
+    "status": "decided",
+    "value": 3
+  }
+}

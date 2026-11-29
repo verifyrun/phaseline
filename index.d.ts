@@ -99,3 +99,13 @@ export interface DependencyObservation {
 export function inquireDependency(roots:string[], name:string, demand:"resolves"|"version"):
   {status:"ask"; field:"executing_workspace"|"workspace_evidence"; roots:string[]; observations:DependencyObservation[]} |
   {status:"decided"; answer:boolean|{name:string;version:string}|null; observations:DependencyObservation[]};
+
+export type ConfigValue = string | number | boolean | null;
+export interface RunConfigReceipt extends RunBinding {
+  outcome:"passed"|"failed"; config:string|null; values:Record<string, ConfigValue>;
+}
+export function inquireRunConfig(target:RunBinding, field:string, read:(target:RunBinding)=>RunConfigReceipt[]):
+  | {status:"decided"; config:string|null; value:ConfigValue}
+  | {status:"no_failure"}
+  | {status:"ask"; field:string; config?:string|null}
+  | {status:"hold"; reason:"conflicting_receipts"};

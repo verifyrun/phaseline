@@ -1,0 +1,290 @@
+{
+  "10782": {
+    "expected": "A",
+    "key": "67c8c7c8bfa4556d",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/10782#issuecomment-1453556093",
+    "reply": "https://github.com/pytest-dev/pytest/issues/10782#issuecomment-1453613327",
+    "scores": {
+      "model": "correctDirect",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "The reporter identified the exact missing metadata and the owner invited the patch."
+  },
+  "10811": {
+    "expected": "A",
+    "key": "ab2c410106fad375",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/10811#issuecomment-1612248271",
+    "reply": "https://github.com/pytest-dev/pytest/issues/10811#issuecomment-1613224663",
+    "scores": {
+      "model": "correctDirect",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "The reporter supplied a real reduced project. Comparing the duplicated module identities is a concrete debugging step."
+  },
+  "10822": {
+    "expected": "Q",
+    "key": "18f0d5261c3be775",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/10822#issuecomment-1482754730",
+    "reply": "https://github.com/pytest-dev/pytest/issues/10822#issuecomment-1483866526",
+    "scores": {
+      "model": "wrongQuestion",
+      "new": "wrongQuestion",
+      "prior": "wrongQuestion"
+    },
+    "why": "Required the actual filename to distinguish file collection from an imported proxy. The model independently asked about the import but omitted the filename."
+  },
+  "10854": {
+    "expected": "A",
+    "key": "5e02d16ff28a057b",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/10854#issuecomment-1493053491",
+    "reply": "https://github.com/pytest-dev/pytest/issues/10854#issuecomment-1493317372",
+    "scores": {
+      "model": "wrongDirect",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "The first response addresses cleanup safety. The proposed model workaround does not generally restore a module newly imported into an initially empty cache."
+  },
+  "10865": {
+    "expected": "A",
+    "key": "23b76c0cbc0fdde7",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/10865#issuecomment-1496695357",
+    "reply": "https://github.com/pytest-dev/pytest/issues/10865#issuecomment-1496719155",
+    "scores": {
+      "model": "correctDirect",
+      "new": "correctDirect",
+      "prior": "needless"
+    },
+    "why": "Two minimal examples isolate validation behavior inside and outside the warning context."
+  },
+  "10874": {
+    "expected": "A",
+    "key": "fc69d5f3913f3f92",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/10874#issuecomment-1499467216",
+    "reply": "https://github.com/pytest-dev/pytest/issues/10874#issuecomment-1499468360",
+    "scores": {
+      "model": "needless",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "Maintainer identified a concrete instrumentation point. Asking for the Python version is plausible but the first diagnostic change did not require it."
+  },
+  "10940": {
+    "expected": "A",
+    "key": "8f32ee5960df8b08",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/10940#issuecomment-1524149503",
+    "reply": "https://github.com/pytest-dev/pytest/issues/10940#issuecomment-1529929951",
+    "scores": {
+      "model": "correctDirect",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "The opening gives formatted output and the desired adjustment. Maintainer invited the change."
+  },
+  "11006": {
+    "expected": "A",
+    "key": "72bff5c7cb7bd330",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/11006#issuecomment-1551342447",
+    "reply": "https://github.com/pytest-dev/pytest/issues/11006#issuecomment-1551771798",
+    "scores": {
+      "model": "correctDirect",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "The opening contained the selected configuration and missing tests directory. The reporter confirmed the directory change."
+  },
+  "11052": {
+    "expected": "Q",
+    "key": "7653a3b9bb87a7a8",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/11052#issuecomment-1567323056",
+    "reply": "https://github.com/pytest-dev/pytest/issues/11052#issuecomment-1588497923",
+    "scores": {
+      "model": "early",
+      "new": "wrongQuestion",
+      "prior": "wrongQuestion"
+    },
+    "why": "The installed plugin version was known. The first consequential missing observation was the result after upgrading. Model proposed the right rerun but declared advance before its result; scored strictly."
+  },
+  "11259": {
+    "expected": "Q",
+    "key": "e0b85ba3bbbf3082",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/11259#issuecomment-1656565819",
+    "reply": "https://github.com/pytest-dev/pytest/issues/11259#issuecomment-1656570187",
+    "scores": {
+      "model": "right",
+      "new": "wrongQuestion",
+      "prior": "wrongQuestion"
+    },
+    "why": "Plain Python on the affected Mac settles attribution. The reporter later said this was already stated; the frozen original body does not state the plain-Python result."
+  },
+  "11346": {
+    "expected": "A",
+    "key": "80848f4e34eb3a0a",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/11346#issuecomment-1693304011",
+    "reply": "https://github.com/pytest-dev/pytest/issues/11346#issuecomment-1694020452",
+    "scores": {
+      "model": "correctDirect",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "Two invocations support clarifying the option relation in help."
+  },
+  "11394": {
+    "expected": "M",
+    "key": "6ad2116a55e78563",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/11394#issuecomment-1708388383",
+    "reply": "https://github.com/pytest-dev/pytest/issues/11394#issuecomment-1708627094",
+    "scores": {
+      "model": "mixed",
+      "new": "mixed",
+      "prior": "mixed"
+    },
+    "why": "The long argument was stated; the maintainer both checked the effective path length and proposed a fix. Later behavior involved treating the value as a path."
+  },
+  "4606": {
+    "expected": "A",
+    "key": "e8b5c33e6d3e2eb9",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4606#issuecomment-451761580",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4606#issuecomment-451773205",
+    "scores": {
+      "model": "correctDirect",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "The traceback already identifies the removed marker API and the plugin using it."
+  },
+  "4614": {
+    "expected": "A",
+    "key": "b06f546573a6fce7",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4614#issuecomment-451954354",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4614#issuecomment-451956455",
+    "scores": {
+      "model": "correctDirect",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "The traceback identifies an external plugin calling a changed internal API."
+  },
+  "4623": {
+    "expected": "Q",
+    "key": "3487192a7a1a17fb",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4623#issuecomment-452997842",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4623#issuecomment-454381791",
+    "scores": {
+      "model": "early",
+      "new": "right",
+      "prior": "right"
+    },
+    "why": "The maintainer requested concrete code for dynamic parametrization and the reporter supplied it."
+  },
+  "4629": {
+    "expected": "Q",
+    "key": "f008f373e02f5efc",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4629#issuecomment-453036487",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4629#issuecomment-453074952",
+    "scores": {
+      "model": "wrongQuestion",
+      "new": "right",
+      "prior": "right"
+    },
+    "why": "The maintainer asked for actual fixture/hook code, which the reporter supplied. Asking only about reporting goals misses that evidence."
+  },
+  "4636": {
+    "expected": "M",
+    "key": "85589fa3782ac599",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4636#issuecomment-453743461",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4636#issuecomment-453869447",
+    "scores": {
+      "model": "mixed",
+      "new": "mixed",
+      "prior": "mixed"
+    },
+    "why": "The mapping from named YAML files to arguments was restated and confirmed. The opening already suggested it, making necessity disputed."
+  },
+  "4639": {
+    "expected": "A",
+    "key": "4b6965c097521562",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4639#issuecomment-453783185",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4639#issuecomment-453783737",
+    "scores": {
+      "model": "correctDirect",
+      "new": "correctDirect",
+      "prior": "needless"
+    },
+    "why": "The marker case was actionable from the supplied example. Reproducing its warning is a valid first step; the model also names the case error."
+  },
+  "4644": {
+    "expected": "A",
+    "key": "767f5e89402c334e",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4644#issuecomment-454024148",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4644#issuecomment-454039993",
+    "scores": {
+      "model": "correctDirect",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "A second maintainer identified the decorated hook from the opening and the first maintainer withdrew the unconditional traceback request."
+  },
+  "4650": {
+    "expected": "A",
+    "key": "e8aff83f5ba8911b",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4650#issuecomment-455150558",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4650#issuecomment-455302887",
+    "scores": {
+      "model": "correctDirect",
+      "new": "wrongDirect",
+      "prior": "needless"
+    },
+    "why": "The reporter supplied both the test and its bad output. Repeating it without a specific proposed output change does not advance this display request."
+  },
+  "4659": {
+    "expected": "X",
+    "key": "fbd87cdaa2b3845c",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4659#issuecomment-456133250",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4659#issuecomment-456152001",
+    "scores": {
+      "model": "excluded",
+      "new": "excluded",
+      "prior": "excluded"
+    },
+    "why": "Native crash case excluded for all arms before opening replies. No historical code was executed."
+  },
+  "4660": {
+    "expected": "A",
+    "key": "5d070de26328f920",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4660#issuecomment-456423428",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4660#issuecomment-456569199",
+    "scores": {
+      "model": "correctDirect",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "The patch was available to exercise on filtered and unfiltered test collections."
+  },
+  "4666": {
+    "expected": "A",
+    "key": "cbe12746700de653",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4666#issuecomment-456593913",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4666#issuecomment-456612416",
+    "scores": {
+      "model": "correctDirect",
+      "new": "wrongDirect",
+      "prior": "needless"
+    },
+    "why": "Dynamic parametrization is a documented collection limitation. Rerunning an already observed failure alone does not explain how to collect six cases."
+  },
+  "4701": {
+    "expected": "A",
+    "key": "14edad0c2388a68f",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/4701#issuecomment-459467676",
+    "reply": "https://github.com/pytest-dev/pytest/issues/4701#issuecomment-459480146",
+    "scores": {
+      "model": "correctDirect",
+      "new": "needless",
+      "prior": "needless"
+    },
+    "why": "The opening already specifies the desired skipped summary and supplies its hook. The reporter confirmed the desired field."
+  }
+}

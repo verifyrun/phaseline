@@ -1,0 +1,146 @@
+{
+  "8215": {
+    "expected": "A",
+    "key": "05dc74d585c492dd",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8215#issuecomment-753472815",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8215#issuecomment-762459033",
+    "scores": {
+      "new": "needless",
+      "prior": "needless",
+      "replay": "needless"
+    },
+    "why": "Maintainer specified dispatch by input type when writing files. A minimal reproduction was unnecessary."
+  },
+  "8252": {
+    "expected": "Q",
+    "key": "8806b4e23f94290b",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8252#issuecomment-762164331",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8252#issuecomment-766667185",
+    "scores": {
+      "new": "wrongQuestion",
+      "prior": "wrongQuestion",
+      "replay": "wrongQuestion"
+    },
+    "why": "Maintainer requested the intended change to the documentation; reporter explained the class versus instance misunderstanding. A generic invocation is different."
+  },
+  "8257": {
+    "expected": "A",
+    "key": "a1481502e4f885a9",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8257#issuecomment-763559136",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8257#issuecomment-763568122",
+    "scores": {
+      "new": "wrongDirect",
+      "prior": "needless",
+      "replay": "needless"
+    },
+    "why": "Nested in-process pytest calls are identified in the report. A dependency inventory line is not a command. Replay removes the false command but still holds needlessly."
+  },
+  "8310": {
+    "expected": "A",
+    "key": "d70351c7f08a9e51",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8310#issuecomment-771662152",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8310#issuecomment-771672861",
+    "scores": {
+      "new": "needless",
+      "prior": "needless",
+      "replay": "needless"
+    },
+    "why": "The default excluded directory list supplies the answer."
+  },
+  "8328": {
+    "expected": "A",
+    "key": "d9dac689572ca11f",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8328#issuecomment-775218300",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8328#issuecomment-775873921",
+    "scores": {
+      "new": "needless",
+      "prior": "needless",
+      "replay": "needless"
+    },
+    "why": "Parametrizing a session fixture explains repeat initialization; the first maintainer outlined a reusable unparameterized fixture."
+  },
+  "8330": {
+    "expected": "Q",
+    "key": "4548300050782056",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8330#issuecomment-775298979",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8330#issuecomment-775331904",
+    "scores": {
+      "new": "early",
+      "prior": "right",
+      "replay": "right"
+    },
+    "why": "The reporter supplied the omitted code when requested. Reading a package/version inventory row as an invocation advanced early; fixed on replay."
+  },
+  "8332": {
+    "expected": "A",
+    "key": "735b35dc88bf558a",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8332#issuecomment-776614273",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8332#issuecomment-797847245",
+    "scores": {
+      "new": "correctDirect",
+      "prior": "needless",
+      "replay": "correctDirect"
+    },
+    "why": "A minimized namespace-package project, exact test command and collection diagnostic were supplied."
+  },
+  "8335": {
+    "expected": "A",
+    "key": "fb0b249184305fc9",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8335#issuecomment-777258881",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8335#issuecomment-777345105",
+    "scores": {
+      "new": "wrongDirect",
+      "prior": "wrongDirect",
+      "replay": "wrongDirect"
+    },
+    "why": "The opening already demonstrates a mismatch and desired format. A generic rerun does not identify an output improvement or NumPy alternative."
+  },
+  "8435": {
+    "expected": "A",
+    "key": "84d68d265141619c",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8435#issuecomment-798566631",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8435#issuecomment-798631936",
+    "scores": {
+      "new": "needless",
+      "prior": "needless",
+      "replay": "needless"
+    },
+    "why": "The traceback identifies keyword forwarding in plugin constructors as a specific place to start."
+  },
+  "8464": {
+    "expected": "A",
+    "key": "9d15f2df3abec8b7",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8464#issuecomment-815805098",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8464#issuecomment-817140509",
+    "scores": {
+      "new": "needless",
+      "prior": "needless",
+      "replay": "correctDirect"
+    },
+    "why": "The opening names both commands, their different roots and selected files. The maintainer reproduced that comparison. Repaired after reveal."
+  },
+  "8488": {
+    "expected": "A",
+    "key": "c8c31c4b1b85300f",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8488#issuecomment-808743661",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8488#issuecomment-813058511",
+    "scores": {
+      "new": "needless",
+      "prior": "needless",
+      "replay": "needless"
+    },
+    "why": "The difference between unittest class collection and the pytest class-name filter answers the question."
+  },
+  "8569": {
+    "expected": "M",
+    "key": "d960bb6730ff57de",
+    "maintainer": "https://github.com/pytest-dev/pytest/issues/8569#issuecomment-823514902",
+    "reply": "https://github.com/pytest-dev/pytest/issues/8569#issuecomment-823817544",
+    "scores": {
+      "new": "mixed",
+      "prior": "mixed",
+      "replay": "mixed"
+    },
+    "why": "The two counters differ but the reporter reply did not identify their producer or supply a reproducer when asked for both."
+  }
+}
