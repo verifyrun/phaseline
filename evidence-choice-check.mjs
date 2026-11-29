@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {nextEvidence} from "./index.mjs";
+const source="fact a from ledger.a owner press\nfact b from ledger.b owner press\nguarantee ship when a and b";
+const model={histories:[false,true].flatMap(a=>[false,true].map(b=>({id:String(+a)+String(+b),facts:{a,b}})))};
+const choose=(known={},unavailable=[],budget=2)=>nextEvidence(source,"ship",model,{known,fields:["a","b"],unavailable,budget});
+assert.equal(choose().status,"read");
+assert.deepEqual(choose({a:false}),{status:"decided",answer:false});
+assert.deepEqual(choose({a:true,b:true}),{status:"decided",answer:true});
+assert.equal(choose({},["a"]).fact,"b");
+assert.equal(choose({},["a"]).status,"read");
+assert.equal(choose({b:true},["a"]).status,"ask");
+assert.equal(choose({b:true},["a"]).fact,"a");
+assert.equal(choose({a:true},[],0).reason,"budget");
+assert.throws(()=>choose({a:"true"}));
+assert.throws(()=>choose({},["bogus"]));

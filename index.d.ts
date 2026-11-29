@@ -109,3 +109,11 @@ export function inquireRunConfig(target:RunBinding, field:string, read:(target:R
   | {status:"no_failure"}
   | {status:"ask"; field:string; config?:string|null}
   | {status:"hold"; reason:"conflicting_receipts"};
+
+/** Choose the next authorized source or needed human question in the supplied finite model. */
+export function nextEvidence(source:string, question:string,
+  model:{histories:{id:string; facts:Record<string,boolean|number>}[]},
+  access:{fields:string[]; known?:Record<string,boolean|number>; unavailable?:string[]; budget:number}):
+  | {status:"read"|"ask"; fact:string; source:string; owner:string}
+  | {status:"decided"; answer:boolean}
+  | {status:"hold"; reason:"outside_model"|"budget"|"indistinguishable"};
