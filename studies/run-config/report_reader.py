@@ -48,7 +48,26 @@ def decide(report, src, lookup):
         if has(pattern,title):
             evidence=src.find(paths,needle)
             if evidence:return act(step,evidence)
+    # A dated rule or an actual caller can already answer a report that sounds like a config question.
     if src.repo.endswith("/pytest"):
+        evidence_checks = [
+            (has(r"makefile",title) and has(r"write_bytes|b['\"]",body), ["src/_pytest/pytester.py"],r"write_text\(source",
+             "The helper writes text. Dispatch bytes to a binary writer and check the exact file contents while preserving the text case."),
+            (has(r"pytest within pytest|nested.*pytest",title) and has(r"pytest\.main",body), ["doc/en/usage.rst","doc/en/how-to/usage.rst"], r"multiple calls to .*pytest.main.*same process|subsequent calls to .*pytest.main.*same process",
+             "The tool invokes pytest inside an existing pytest process. Run the inner invocation in a separate process and compare the handle error."),
+            (has(r"(?:ignor|collect)",title) and has(r"test/build/|named [\"]build[\"]",title+" "+body), ["src/_pytest/main.py"],r'^\s*"build",',
+             "The default list of directories pytest skips includes build. Override norecursedirs for this suite and check that the intended tests are collected."),
+            (has(r"session fixture|fixture.*session",title) and has(r"paramet",body), ["doc/en/fixture.rst","doc/en/how-to/fixtures.rst"],r"when using a parametrized fixture, pytest may invoke",
+             "A parameter change can initialize a session fixture again. Put the once-per-session setup in an unparameterized fixture and let the parameterized fixture depend on it."),
+            (has(r"unexpected keyword argument",title) and has(r"from_parent\(",body), ["src/_pytest/nodes.py"],r"def from_parent\(cls, parent:.*\*\*kw",
+             "The traceback reaches from_parent and names the rejected keyword. Check the plugin node constructor accepts and forwards that keyword to its parent."),
+            (has(r"unittest\.TestCase",title+" "+body) and has(r"python_classes|test_classes",body), ["src/_pytest/unittest.py"],r"issubclass\(obj, .*TestCase",
+             "unittest subclasses use the TestCase collector. Compare this path with ordinary class-name selection; changing python_classes alone cannot filter the subclass."),
+        ]
+        for matches,paths,needle,step in evidence_checks:
+            if matches:
+                evidence=src.find(paths,needle)
+                if evidence:return act(step,evidence)
         invocations=[]
         for line in body.splitlines():
             invocation=has(r'`((?:python -m )?pytest [^`]+)`',line)
@@ -81,4 +100,14 @@ def decide(report, src, lookup):
             return act("Install the documented example in editable mode using the quoted project metadata and check the first packaging error.",{"diagnostic":has(r'ValueError: [^\n]+',body)[0]})
         if has(r'pytest',body) and has(r'```',body) and has(r'\[tool\.pytest\.ini_options\]|\[pytest\]',body) and has(r'(?:ini|config)file:\s*[^\n]+',body):
             return act("Run the reported project layout with the same config selected and compare collection against its declared paths.",{"header":has(r'(?:ini|config)file:\s*[^\n]+',body)[0]})
+    if src.repo.endswith("/jest"):
+        flag=has(r"--[a-zA-Z][a-zA-Z-]+",title)
+        if flag and has(r"how|option|configure|documentation|support",title):
+            opt=flag[0]
+            evidence=src.find(["docs/CLI.md","website/versioned_docs/version-28.0/CLI.md"],r"^##+\s+.*"+re.escape(opt)+r"(?![a-zA-Z-])")
+            if evidence:return act(f"Compare the requested behavior with the documented {opt} invocation on the named runner edition.",evidence)
+        command=has(r"(?m)^[ $]*(?:(?:npx|yarn|pnpm) )?jest[ \t]+(?=--?\w|[^\s]+\.(?:test|spec)\.)[^\n`]{1,150}",body)
+        diagnostic=has(r"(?:TypeError|ReferenceError|SyntaxError|Error):[^\n]{4,160}",body)
+        if command and diagnostic:
+            return act("Replay the given Jest invocation at the reported version and compare the first emitted diagnostic.",{"command":command[0].strip(),"diagnostic":diagnostic[0].strip()})
     return prior(report,src)
