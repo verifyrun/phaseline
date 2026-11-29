@@ -56,6 +56,15 @@ def read(report, src, roots=(), node="node"):
         return ask("actual_install",f"Does the affected project's installed tree contain {name}? Please show the installed dependency in that workspace.")
     if src.repo.endswith("prettier-vscode"):
         docs=["README.md","package.json"]; provider=["src/PrettierEditProvider.ts","src/extension.ts"]
+        if has(r"version is used|version precedence",title):
+            e=src.find(["src/requirePrettier.ts","src/requirePkg.ts"],r"fileModule\.require|fallback to bundled")
+            if e: return act("The resolver checks from the file's project and has a bundled fallback. Use that resolution order to explain which dependency to change.",e)
+            e=src.find(["src/extension.ts"],r"(?:const|let|var) prettier = require\(['\"]prettier['\"]\)")
+            pin=src.find(["package.json"],r'"prettier"\s*:\s*"[0-9]')
+            if e and pin: return act("This edition imports Prettier from the extension module and pins its bundled version. Changing the project dependency does not change this import.",[e,pin])
+        if has(r"option to ignore|ignore files",title):
+            e=src.find(["src/PrettierEditProvider.ts"],r"format\(document\.|function format\(text: string, path: string")
+            if e: return act("For the requested exclusion, check the document path before constructing formatting edits. Test one matching path and one file that should still format.",e)
         checks=[
           (r"version is used|version precedence|bundled.*project", ["src/requirePkg.ts","src/PrettierEditProvider.ts","package.json"],r"fallback to bundled|from ['\"]prettier['\"]|['\"]prettier['\"]\s*:", "Check which formatter this edition loads. The linked resolver or bundled dependency identifies its version policy."),
           (r"format document option|doesn.t (?:have|show).*format document", ["src/extension.ts"],r"registerDocumentFormattingEditProvider","Inspect the language selector passed to formatter registration and add the missing language ID if it is intended to be supported."),
@@ -93,6 +102,8 @@ def read(report, src, roots=(), node="node"):
                 term=re.escape(anchor[1].replace("-"," ")) if anchor else r"^#"
                 e=src.find([file],term)
                 if e: return act("Inspect the linked example at "+file+" against the behavior described in the opening and correct the example there.",e)
+        if has(r"mocharc|config(?:uration)? file",title) and has(r"(?:not|doesn.t|fail|support|ignored)",text):
+            return ask("configuration","Can you show the effective Mocha configuration or a minimal project using it? A declared flag does not show what the failing invocation consumed.")
         checks=[
           (r"watch",["bin/_mocha","lib/cli/run.js","lib/cli/run-option-metadata.js"],r"--watch-extensions|watch-files","Compare the watcher's default extensions with the file set requested in the report using this setting."),
           (r"before all other|order.*files|files.*order",docs,r"--file[ ,<]|['\"]file['\"]\s*:","Use Mocha's file-loading option to load the bootstrap test before the other files."),

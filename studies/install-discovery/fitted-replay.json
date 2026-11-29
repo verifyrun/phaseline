@@ -1,0 +1,281 @@
+{
+  "33": {
+    "expected": "advance",
+    "first": {
+      "action": "advance",
+      "evidence": [
+        {
+          "line": "const prettier = require('prettier')",
+          "source": "https://github.com/prettier/prettier-vscode/blob/a0c92761ec52d2181f88f436b3669076bc982b4a/src/extension.ts#L4"
+        },
+        {
+          "line": "\"prettier\": \"0.11.0\"",
+          "source": "https://github.com/prettier/prettier-vscode/blob/a0c92761ec52d2181f88f436b3669076bc982b4a/package.json#L95"
+        }
+      ],
+      "step": "This edition imports Prettier from the extension module and pins its bundled version. Changing the project dependency does not change this import."
+    },
+    "grade": "actionable",
+    "previous": "needless hold"
+  },
+  "35": {
+    "expected": "advance",
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "#### bracketSpacing (default: true)",
+        "source": "https://github.com/prettier/prettier-vscode/blob/7a972e6b592fc2e49f7b91006073e609cc5068ca/README.md#L51"
+      },
+      "step": "Check the bracketSpacing contract for object literals. Test arrays separately from objects."
+    },
+    "grade": "actionable",
+    "previous": "needless hold"
+  },
+  "42": {
+    "expected": "ask:runtime_or_isolation",
+    "first": {
+      "action": "ask",
+      "field": "isolation",
+      "step": "Does the same operation still fail with other extensions disabled?"
+    },
+    "grade": "right",
+    "previous": "wrong question"
+  },
+  "509": {
+    "expected": "mixed",
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "grade": "mixed",
+    "previous": "mixed"
+  },
+  "51": {
+    "expected": "advance",
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "1. CMD + Shift + P -> Format Document",
+        "source": "https://github.com/prettier/prettier-vscode/blob/08a8b5b8189e2f64ff5fea41ecb216bfe1f7198e/README.md#L22"
+      },
+      "step": "Open the Command Palette and run Format Document on the active file."
+    },
+    "grade": "actionable",
+    "previous": "needless hold"
+  },
+  "510": {
+    "expected": "mixed",
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "grade": "mixed",
+    "previous": "mixed"
+  },
+  "512": {
+    "expected": "advance",
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "Respects `editor.formatOnSave` setting.",
+        "source": "https://github.com/prettier/prettier-vscode/blob/78b34af4d1372313ecb3b3aab8e02ac79f62bd08/README.md#L35"
+      },
+      "step": "Run Format Document explicitly on the same large file. If it finishes while save does not, check the editor's format-on-save time limit."
+    },
+    "grade": "actionable",
+    "previous": "needless hold"
+  },
+  "517": {
+    "expected": "mixed",
+    "first": {
+      "action": "ask",
+      "field": "error",
+      "step": "What exact diagnostic did the editor's developer console report?"
+    },
+    "grade": "mixed",
+    "previous": "mixed"
+  },
+  "519": {
+    "expected": "mixed",
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "grade": "mixed",
+    "previous": "mixed"
+  },
+  "524": {
+    "expected": "advance",
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "function selectorsCreator(wf: WorkspaceFolder) {",
+        "source": "https://github.com/prettier/prettier-vscode/blob/78b34af4d1372313ecb3b3aab8e02ac79f62bd08/src/extension.ts#L41"
+      },
+      "step": "Inspect workspace-scoped registration. Compare the file inside the open folder with the same file in user settings."
+    },
+    "grade": "actionable",
+    "previous": "needless hold"
+  },
+  "531": {
+    "expected": "ask:trigger",
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "grade": "wrong question",
+    "previous": "wrong question"
+  },
+  "537": {
+    "expected": "ask:installer",
+    "first": {
+      "action": "ask",
+      "field": "actual_install",
+      "step": "Does the affected project's installed tree contain prettier? Please show the installed dependency in that workspace."
+    },
+    "grade": "right",
+    "previous": "wrong question"
+  },
+  "54": {
+    "expected": "advance",
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "Controls the printing of trailing commas wherever possible. Valid options:",
+        "source": "https://github.com/prettier/prettier-vscode/blob/654a97050603be0b741af5c085f6e298e7aae350/README.md#L49"
+      },
+      "step": "Use the documented option and reproduce against the selected formatter edition, checking whether the project copy overrides the bundled copy."
+    },
+    "grade": "actionable",
+    "previous": "needless hold"
+  },
+  "540": {
+    "expected": "ask:reinstall",
+    "first": {
+      "action": "ask",
+      "field": "actual_install",
+      "step": "Does the affected project's installed tree contain core-js? Please show the installed dependency in that workspace."
+    },
+    "grade": "wrong question",
+    "previous": "wrong question"
+  },
+  "543": {
+    "expected": "advance",
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "if (vscodeConfig.eslintIntegration && doesParserSupportEslint) {",
+        "source": "https://github.com/prettier/prettier-vscode/blob/4c1bc443df81135ffe2fb024a11ce08f497a10ef/src/PrettierEditProvider.ts#L184"
+      },
+      "step": "Exercise the ESLint integration branch on the supplied configuration and compare its output with running Prettier alone."
+    },
+    "grade": "actionable",
+    "previous": "needless hold"
+  },
+  "548": {
+    "expected": "advance",
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "#### prettier.ignorePath (default: .prettierignore)",
+        "source": "https://github.com/prettier/prettier-vscode/blob/ed2d31c84242fa5a799aaf9f6fb0a5f26ac40576/README.md#L115"
+      },
+      "step": "Evaluate the requested exclusion against the extension's file-selection or formatting path. Use the linked ignore setting when supported."
+    },
+    "grade": "actionable",
+    "previous": "needless hold"
+  },
+  "56": {
+    "expected": "advance",
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "languages.registerDocumentFormattingEditProvider(VALID_LANG, editProvider)",
+        "source": "https://github.com/prettier/prettier-vscode/blob/654a97050603be0b741af5c085f6e298e7aae350/src/extension.ts#L29"
+      },
+      "step": "Inspect the language selector passed to formatter registration and add the missing language ID if it is intended to be supported."
+    },
+    "grade": "actionable",
+    "previous": "needless hold"
+  },
+  "563": {
+    "expected": "ask:reproduction",
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "grade": "right",
+    "previous": "wrong question"
+  },
+  "57": {
+    "expected": "advance",
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "function format(text: string, path: string): string {",
+        "source": "https://github.com/prettier/prettier-vscode/blob/44aa91a86894a0cac9a7c63cc9dfa07aa0079540/src/PrettierEditProvider.ts#L36"
+      },
+      "step": "For the requested exclusion, check the document path before constructing formatting edits. Test one matching path and one file that should still format."
+    },
+    "grade": "actionable",
+    "previous": "needless hold"
+  },
+  "58": {
+    "expected": "ask:output",
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "grade": "wrong question",
+    "previous": "wrong question"
+  },
+  "59": {
+    "expected": "ask:install_or_error",
+    "first": {
+      "action": "ask",
+      "field": "error",
+      "step": "What exact diagnostic did the editor's developer console report?"
+    },
+    "grade": "right",
+    "previous": "wrong question"
+  },
+  "60": {
+    "expected": "ask:install_or_isolation",
+    "first": {
+      "action": "ask",
+      "field": "actual_install",
+      "step": "Does the affected project's installed tree contain jest-validate? Please show the installed dependency in that workspace."
+    },
+    "grade": "wrong question",
+    "previous": "wrong question"
+  },
+  "64": {
+    "expected": "advance",
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "\"prettier.printWidth\": {",
+        "source": "https://github.com/prettier/prettier-vscode/blob/44aa91a86894a0cac9a7c63cc9dfa07aa0079540/package.json#L38"
+      },
+      "step": "Use the extension's prettier-prefixed keys in VS Code settings, as declared in the extension manifest."
+    },
+    "grade": "actionable",
+    "previous": "needless hold"
+  },
+  "65": {
+    "expected": "ask:install",
+    "first": {
+      "action": "ask",
+      "field": "actual_install",
+      "step": "Which local formatter and version did the editor resolve, compared with the CLI?"
+    },
+    "grade": "right",
+    "previous": "right question"
+  }
+}

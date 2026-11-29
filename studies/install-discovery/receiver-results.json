@@ -1,0 +1,932 @@
+{
+  "v1": {
+    "cases": {
+      "service-00": {
+        "actions": {
+          "one resolves": true,
+          "one version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          "one+two resolves": true,
+          "one+two version": "executing_workspace",
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "7.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-00/one/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          },
+          "two": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-00/two/node_modules/is-number",
+              "version": "6.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "one",
+          "one": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "6.0.0"
+            }
+          }
+        }
+      },
+      "service-01": {
+        "actions": {
+          "one resolves": true,
+          "one version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          },
+          "one+two resolves": true,
+          "one+two version": "executing_workspace",
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-01/one/node_modules/is-number",
+              "version": "6.0.0"
+            },
+            "resolves": true
+          },
+          "two": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-01/two/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "one",
+          "one": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "6.0.0"
+            }
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          }
+        }
+      },
+      "service-02": {
+        "actions": {
+          "one resolves": true,
+          "one version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          "one+two resolves": true,
+          "one+two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-02/one/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          },
+          "two": {
+            "declared": {
+              "dependencies": "7.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-02/two/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "two",
+          "one": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          }
+        }
+      },
+      "service-03": {
+        "actions": {
+          "one resolves": false,
+          "one version": null,
+          "one+two resolves": "executing_workspace",
+          "one+two version": "executing_workspace",
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "7.0.0"
+            },
+            "installed": null,
+            "resolves": false
+          },
+          "two": {
+            "declared": {
+              "dependencies": "7.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-03/two/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "one",
+          "one": {
+            "executed": false,
+            "resolves": false,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": null
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          }
+        }
+      },
+      "service-04": {
+        "actions": {
+          "one resolves": true,
+          "one version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          "one+two resolves": true,
+          "one+two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {},
+            "installed": {
+              "name": "is-number",
+              "path": "service-04/one/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          },
+          "two": {
+            "declared": {},
+            "installed": {
+              "name": "is-number",
+              "path": "service-04/two/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "one",
+          "one": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          }
+        }
+      },
+      "service-05": {
+        "actions": {
+          "one resolves": false,
+          "one version": null,
+          "one+two resolves": false,
+          "one+two version": null,
+          "two resolves": false,
+          "two version": null
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "7.0.0"
+            },
+            "installed": null,
+            "resolves": false
+          },
+          "two": {
+            "declared": {},
+            "installed": null,
+            "resolves": false
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "two",
+          "one": {
+            "executed": false,
+            "resolves": false,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": null
+          },
+          "two": {
+            "executed": false,
+            "resolves": false,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": null
+          }
+        }
+      },
+      "service-06": {
+        "actions": {
+          "one resolves": true,
+          "one version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          },
+          "one+two resolves": true,
+          "one+two version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          },
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-06/one/node_modules/is-number",
+              "version": "6.0.0"
+            },
+            "resolves": true
+          },
+          "two": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-06/two/node_modules/is-number",
+              "version": "6.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "two",
+          "one": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "6.0.0"
+            }
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "6.0.0"
+            }
+          }
+        }
+      },
+      "service-07": {
+        "actions": {
+          "one resolves": false,
+          "one version": null,
+          "one+two resolves": "executing_workspace",
+          "one+two version": "executing_workspace",
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {},
+            "installed": null,
+            "resolves": false
+          },
+          "two": {
+            "declared": {},
+            "installed": {
+              "name": "is-number",
+              "path": "service-07/two/node_modules/is-number",
+              "version": "6.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "two",
+          "one": {
+            "executed": false,
+            "resolves": false,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": null
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "76ef630b2d9e02bb0b60e46808884207df68bccf56332a33286e7f6e482e9f09",
+            "version": {
+              "name": "is-number",
+              "version": "6.0.0"
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "actionable": 42,
+      "correctDirect": 42,
+      "early": 0,
+      "manifestReads": 240,
+      "missingAtReceiver": 4,
+      "needless": 0,
+      "ranAtReceiver": 12,
+      "required": 6,
+      "resolutionAttempts": 64,
+      "right": 6,
+      "wrongDirect": 0
+    },
+    "sha256": "330cbf0b5840842a8001bd712de2cc6db2be4041fcf00defc906a36397a5b1d1"
+  },
+  "v2": {
+    "cases": {
+      "service-00": {
+        "actions": {
+          "one resolves": true,
+          "one version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          "one+two resolves": true,
+          "one+two version": "executing_workspace",
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-00/one/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          },
+          "two": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-00/two/node_modules/is-number",
+              "version": "6.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "two",
+          "one": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "6.0.0"
+            }
+          }
+        }
+      },
+      "service-01": {
+        "actions": {
+          "one resolves": true,
+          "one version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          },
+          "one+two resolves": true,
+          "one+two version": "executing_workspace",
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-01/one/node_modules/is-number",
+              "version": "6.0.0"
+            },
+            "resolves": true
+          },
+          "two": {
+            "declared": {
+              "dependencies": "7.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-01/two/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "two",
+          "one": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "6.0.0"
+            }
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          }
+        }
+      },
+      "service-02": {
+        "actions": {
+          "one resolves": true,
+          "one version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          "one+two resolves": true,
+          "one+two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-02/one/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          },
+          "two": {
+            "declared": {
+              "dependencies": "7.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-02/two/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "one",
+          "one": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          }
+        }
+      },
+      "service-03": {
+        "actions": {
+          "one resolves": true,
+          "one version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          },
+          "one+two resolves": true,
+          "one+two version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          },
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-03/one/node_modules/is-number",
+              "version": "6.0.0"
+            },
+            "resolves": true
+          },
+          "two": {
+            "declared": {
+              "dependencies": "6.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-03/two/node_modules/is-number",
+              "version": "6.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "one",
+          "one": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "6.0.0"
+            }
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "6.0.0"
+            }
+          }
+        }
+      },
+      "service-04": {
+        "actions": {
+          "one resolves": true,
+          "one version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          "one+two resolves": true,
+          "one+two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {},
+            "installed": {
+              "name": "is-number",
+              "path": "service-04/one/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          },
+          "two": {
+            "declared": {},
+            "installed": {
+              "name": "is-number",
+              "path": "service-04/two/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "one",
+          "one": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          }
+        }
+      },
+      "service-05": {
+        "actions": {
+          "one resolves": false,
+          "one version": null,
+          "one+two resolves": "executing_workspace",
+          "one+two version": "executing_workspace",
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "7.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "7.0.0"
+            },
+            "installed": null,
+            "resolves": false
+          },
+          "two": {
+            "declared": {
+              "dependencies": "7.0.0"
+            },
+            "installed": {
+              "name": "is-number",
+              "path": "service-05/two/node_modules/is-number",
+              "version": "7.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "two",
+          "one": {
+            "executed": false,
+            "resolves": false,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": null
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "7.0.0"
+            }
+          }
+        }
+      },
+      "service-06": {
+        "actions": {
+          "one resolves": false,
+          "one version": null,
+          "one+two resolves": false,
+          "one+two version": null,
+          "two resolves": false,
+          "two version": null
+        },
+        "inventory": {
+          "one": {
+            "declared": {
+              "dependencies": "7.0.0"
+            },
+            "installed": null,
+            "resolves": false
+          },
+          "two": {
+            "declared": {},
+            "installed": null,
+            "resolves": false
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "two",
+          "one": {
+            "executed": false,
+            "resolves": false,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": null
+          },
+          "two": {
+            "executed": false,
+            "resolves": false,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": null
+          }
+        }
+      },
+      "service-07": {
+        "actions": {
+          "one resolves": false,
+          "one version": null,
+          "one+two resolves": "executing_workspace",
+          "one+two version": "executing_workspace",
+          "two resolves": true,
+          "two version": {
+            "name": "is-number",
+            "version": "6.0.0"
+          }
+        },
+        "inventory": {
+          "one": {
+            "declared": {},
+            "installed": null,
+            "resolves": false
+          },
+          "two": {
+            "declared": {},
+            "installed": {
+              "name": "is-number",
+              "path": "service-07/two/node_modules/is-number",
+              "version": "6.0.0"
+            },
+            "resolves": true
+          }
+        },
+        "receiver": {
+          "executedWorkspace": "two",
+          "one": {
+            "executed": false,
+            "resolves": false,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": null
+          },
+          "two": {
+            "executed": true,
+            "resolves": true,
+            "source": "1a80cd9ba339485543c1a1f322f2861c78259b4438afa7958842b3823cca6616",
+            "version": {
+              "name": "is-number",
+              "version": "6.0.0"
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "actionable": 42,
+      "correctDirect": 42,
+      "early": 0,
+      "manifestReads": 240,
+      "missingAtReceiver": 4,
+      "needless": 0,
+      "ranAtReceiver": 12,
+      "required": 6,
+      "resolutionAttempts": 64,
+      "right": 6,
+      "wrongDirect": 0
+    },
+    "sha256": "edc937d8f98cd877f16d232183ed819affe6276431c8a506c8b083ac5caa1679"
+  }
+}

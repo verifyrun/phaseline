@@ -1,0 +1,182 @@
+{
+  "2765": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "duplicate",
+    "grade": "needless",
+    "key": "31426c5f6f231351",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2765#issuecomment-334659676",
+    "reporter": "https://github.com/mochajs/mocha/issues/2765#issuecomment-334745913",
+    "why": "The request already had an upstream issue. The maintainer provided the duplicate."
+  },
+  "2845": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "environment",
+    "grade": "needless",
+    "key": "71510a268d153975",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2845#issuecomment-305951210",
+    "reporter": "https://github.com/mochajs/mocha/issues/2845#issuecomment-306036127",
+    "why": "The comparison between the IDE runner and a terminal was actionable. The reporter traced the difference to TTY and color detection."
+  },
+  "2857": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "reproduce",
+    "grade": "actionable",
+    "key": "bf848eef466fd921",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2857#issuecomment-305955694",
+    "reporter": "https://github.com/mochajs/mocha/issues/2857#issuecomment-305960748",
+    "why": "The existing code was sufficient to reproduce the open-socket condition on Node 8."
+  },
+  "2919": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "objective",
+    "grade": "wrong question",
+    "key": "cd4dca69f9cbd408",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2919#issuecomment-327074276",
+    "reporter": "https://github.com/mochajs/mocha/issues/2919#issuecomment-334183368",
+    "why": "Clarify line-level differences versus overall coverage numbers. The reporter qualified the goal."
+  },
+  "3027": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "reproduction",
+    "grade": "right",
+    "key": "295454bafacd8b42",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3027#issuecomment-333210275",
+    "reporter": "https://github.com/mochajs/mocha/issues/3027#issuecomment-333778291",
+    "why": "Maintainer required the actual test file. The reporter supplied it."
+  },
+  "3193": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "assertions",
+    "grade": "unsupported",
+    "key": "eab1a15fccf47d9b",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3193#issuecomment-355846918",
+    "reporter": "https://github.com/mochajs/mocha/issues/3193#issuecomment-356346645",
+    "why": "The maintainer located the required change in the assertion library and gave an actionable prerequisite."
+  },
+  "3198": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "reproduce",
+    "grade": "needless",
+    "key": "f37aca639738151e",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3198#issuecomment-358163746",
+    "reporter": "https://github.com/mochajs/mocha/issues/3198#issuecomment-358213740",
+    "why": "The initial numbered test case could be run, and the maintainer ran it before raising a secondary version question."
+  },
+  "3211": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "reporter_contract",
+    "grade": "actionable",
+    "key": "5eda40cf9837c892",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3211#issuecomment-359329848",
+    "reporter": "https://github.com/mochajs/mocha/issues/3211#issuecomment-360731076",
+    "why": "The feature proposal could be evaluated against reporters expecting one error. The reporter disagreed with the tradeoff."
+  },
+  "3218": {
+    "baseline": "unsupported",
+    "expected": "advance",
+    "fact": "test_order",
+    "grade": "needless",
+    "key": "4c22cdb341c98ceb",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3218#issuecomment-361040174",
+    "reporter": "https://github.com/mochajs/mocha/issues/3218#issuecomment-361158370",
+    "why": "Maintainer identified file ordering and the --file option directly; later configuration is a follow-up."
+  },
+  "3259": {
+    "baseline": "mixed",
+    "expected": "mixed",
+    "fact": "disputed",
+    "grade": "mixed",
+    "key": "cddf2ca0f694d09a",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3259#issuecomment-370586498",
+    "reporter": "https://github.com/mochajs/mocha/issues/3259#issuecomment-371284656",
+    "why": "The reporter contradicted the maintainer's proposed Windows-console explanation. Neither reply establishes the root cause."
+  },
+  "3275": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "watch",
+    "grade": "needless",
+    "key": "3ebc73ac8a2ff271",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3275#issuecomment-373974721",
+    "reporter": "https://github.com/mochajs/mocha/issues/3275#issuecomment-385808191",
+    "why": "Review the current watch behavior versus the requested change. The reporter chose a different watcher."
+  },
+  "3284": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "use_case",
+    "grade": "early",
+    "key": "c093e96201966415",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3284#issuecomment-373975235",
+    "reporter": "https://github.com/mochajs/mocha/issues/3284#issuecomment-374211586",
+    "why": "The maintainer needed the actual use case for passing more than paths. The reporter needed to transform source via its syntax tree."
+  },
+  "3294": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "docs",
+    "grade": "needless",
+    "key": "23736c7f392caab2",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3294#issuecomment-376648298",
+    "reporter": "https://github.com/mochajs/mocha/issues/3294#issuecomment-376667638",
+    "why": "The reported help page and arrow function example were given. No clarification needed to inspect them."
+  },
+  "3320": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "use_case",
+    "grade": "wrong question",
+    "key": "0ed7f9b8fdade9d6",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3320#issuecomment-380866268",
+    "reporter": "https://github.com/mochajs/mocha/issues/3320#issuecomment-380938049",
+    "why": "Explain which additional case matters beyond unsupported thrown strings. The reporter distinguished sync and async behavior."
+  },
+  "3554": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "clone_example",
+    "grade": "wrong question",
+    "key": "c0ed085bdc9f0496",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3554#issuecomment-436088402",
+    "reporter": "https://github.com/mochajs/mocha/issues/3554#issuecomment-437374628",
+    "why": "The maintainer sought an example and the reporter proposed a concrete cloning library."
+  },
+  "3585": {
+    "baseline": "unsupported",
+    "expected": "advance",
+    "fact": "compatibility",
+    "grade": "needless",
+    "key": "2b7c0a6bb1ab4d62",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3585#issuecomment-445307141",
+    "reporter": "https://github.com/mochajs/mocha/issues/3585#issuecomment-445377458",
+    "why": "The proposal could be evaluated directly against distribution and supported runtime requirements."
+  },
+  "3641": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "env_semantics",
+    "grade": "wrong question",
+    "key": "31905ef526aeae3b",
+    "maintainer": "https://github.com/mochajs/mocha/issues/3641#issuecomment-450943313",
+    "reporter": "https://github.com/mochajs/mocha/issues/3641#issuecomment-451140544",
+    "why": "Determine how FORCE_COLOR values map to supportsColor.stdout; the reporter supplied the mapping."
+  },
+  "4553": {
+    "baseline": "excluded",
+    "expected": "excluded",
+    "fact": "scope",
+    "grade": "excluded",
+    "key": "a044b54517ac0088",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4553#issuecomment-759646176",
+    "reporter": "https://github.com/mochajs/mocha/issues/4553#issuecomment-806439992",
+    "why": "Outside the preregistered scope on inspection of the exchange."
+  }
+}
