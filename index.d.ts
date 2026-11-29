@@ -126,3 +126,11 @@ export function resolveRunEvidence(source:string, question:string,
   ({status:"ask";fact:string;source:string;owner:string} | {status:"decided";answer:boolean} |
    {status:"hold";reason:"budget"|"outside_model"|"indistinguishable"|"run_outcome_mismatch"|"conflicting_receipts"})
   & {reads:(EvidenceStep & {status:"ask"|"decided"|"hold"|"no_failure"})[]};
+
+export interface ChangeTarget extends RunBinding {request:string; actor:string}
+export function withRequestedChange<T>(target:ChangeTarget, edits:Record<string,readonly string[]>, host:{
+  readRequest:(target:ChangeTarget)=>(ChangeTarget & {text:string}) | null;
+  readSelections:(request:ChangeTarget & {text:string})=>readonly (ChangeTarget & {text:string;change:string|null})[];
+  decide:(verifiedChange:string)=>T;
+}): {status:"bound";change:string;basis:"operator_selection"|"registered_text";result:T} |
+    {status:"ask";field:"requested_change";reason:"missing_original"|"conflicting_selection"|"unconfirmed_edit"};
