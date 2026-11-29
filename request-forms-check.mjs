@@ -35,8 +35,8 @@ assert.equal(test("light up","brightness",competing).result,"brightness");
 const options=[["a"],["","a"],["a b","b"],["b","a"],["","b a"]];
 let replayed=0;
 for(const first of options)for(const middle of options)for(const last of [["b"],["a b"]]){
-  const groups=[first,middle,last], exact=new Set([""]);
-  let language=exact;
+  const groups=[first,middle,last];
+  let language=new Set([""]);
   for(const group of groups) language=new Set([...language].flatMap(prefix=>group.map(word=>[prefix,word].filter(Boolean).join(" "))));
   const catalog=compileRequestForms({edit:[{words:groups}]});
   for(const input of new Set([...language,"a","a b","b a","a a a a","a b b b",...[...language].map(s=>s+" except here")])){
