@@ -36,6 +36,7 @@
     "*.d.ts",
     "*.phase",
     "*.json",
+    "docs/governing-edition.md",
     "CHANGELOG.md",
     "LICENSE",
     "NOTICE",

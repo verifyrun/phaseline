@@ -14,3 +14,11 @@ Each candidate and native arm produced all 22 correct files and declined ten dir
 Both arms knew which read interface could speak for the receiver. The model-only control tested whether the model picked that interface from its description. The winning arms could resolve opaque evidence locations and the governing edition with that trust root. Inferring who can grant authority from unfamiliar natural-language documentation remains open. Reachable data supplied by a dishonest host cannot certify itself.
 
 [Study protocol](protocol.md) · [Actual inputs, choices, keys, timing and observed deliveries](sealed) · [Public API on the proposed branch](../../docs/governing-edition.md) · [Upstream Git source](https://github.com/git/git) · [Upstream ripgrep source](https://github.com/BurntSushi/ripgrep)
+
+### Repair of excess reads
+
+The original frozen cost above remains the blind result. The production example now requests the reachable Git objects by ID and then checks that every referenced child is present and the snapshot agrees with the receiver root. Replaying the identical inputs reduced Phaseline's Git output from 622,425 to 21,217 bytes (96.6% less). Native read 8,121. Decisions, rule origins, governing roots and delivered bytes were identical. This is a regression on inspected inputs, separate from an independent prediction.
+
+For a finite authenticated snapshot the target set is the distinct edition labels reachable from the active root. Traversing the rooted records constructs that set or identifies missing evidence or a cycle. Consider n leaves accessible only by individual reads, each capable of holding A or B, without an authenticated aggregate. An all-A answer cannot certify uniqueness before checking every leaf: any unread leaf could contain B. Reading all n suffices for that star and n are necessary in the worst case. Authenticated summaries or different access operations change this bound. This does not price discovery of the authoritative root, authenticate the host or prove a general maximum.
+
+Run `python3 studies/governing-edition/check.py <clean-installed-consumer> node` to rebuild both Git indices, regrade the original decisions and exercise the narrower adapter against the installed package. Each compressed policy fixture carries unmodified upstream ignore text. See the upstream license notices in `licenses/`.
