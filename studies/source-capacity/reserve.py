@@ -3,11 +3,13 @@ from pathlib import Path
 import tzdata
 from examiner import digest,dump
 def main(work,tier='extra'):
-    assert tier in ('extra','followup')
+    assert tier in ('extra','followup','edition')
     assert tzdata.__version__=='2025.2'
     zoneinfo.reset_tzpath([str(Path(tzdata.__file__).parent/'zoneinfo')]);zoneinfo.ZoneInfo.clear_cache()
     groups={'fold':[],'gap':[],'ordinary':[]}
     zones=['Australia/Lord_Howe','America/St_Johns','Europe/Riga','Pacific/Chatham','Africa/Cairo','America/Detroit'] if tier=='extra' else ['Europe/Vilnius','Europe/Chisinau','Antarctica/Troll','America/Nuuk','America/Asuncion','America/Halifax']
+    if tier=='edition':
+        zones=['America/Indiana/Indianapolis','Europe/Tirane','America/Adak','Australia/Broken_Hill','Atlantic/Faroe','America/Glace_Bay']
     for name in zones:
         zone=zoneinfo.ZoneInfo(name);t=dt.datetime(2024,1,1,tzinfo=dt.timezone.utc)
         while t.year<=2026:
