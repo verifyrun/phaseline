@@ -10,8 +10,14 @@ def main(root):
     assert next(x["digest"] for x in inventory["models"] if x["name"]==MODEL)==DIGEST
     cases=json.loads((root/"visible.json").read_text())
     catalogs={ed:json.loads((root/(ed+"-catalog.json")).read_text()) for ed in ("v1","v2")}
-    with (root/"agent.jsonl").open("x",buffering=1) as f:
+    # Preserve completed first decisions across interruption. A partial or duplicate record is an error.
+    path=root/"agent.jsonl"
+    saved=[json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+    done={row[0] for row in saved}
+    assert len(done)==len(saved) and done.issubset({c["target"]["run"] for c in cases})
+    with path.open("a",buffering=1) as f:
         for c in cases:
+            if c["target"]["run"] in done:continue
             ed=c["target"]["release"];cat=catalogs[ed];ids=tuple(sorted(cat["forms"]))
             grammar=json.dumps([cat["rules"],cat["templates"]],separators=(",",":"))
             orig=c["original"];target=c["target"];text=orig["text"]

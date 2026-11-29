@@ -1,14 +1,13 @@
 """Fresh transfer. A learned suggestion has no authority to dispatch a change."""
-import hashlib,json,re,sys,tarfile
+import hashlib,json,sys,tarfile
 from collections import Counter,defaultdict
 from pathlib import Path
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
-from hassil import Intents,recognize_all
-import yaml
-from cross_corpus import read,save
-from grammar import git,PINS,INTENTS
+from hassil import recognize_all
+from cross_corpus import read,save,light_intents
+from grammar import INTENTS
 LIGHT={'iot_hue_lighton':'on','iot_hue_lightoff':'off'}
 def normalize(s):return " ".join(s.casefold().split())
 def split(root,archive):
@@ -37,14 +36,7 @@ def advise(root):
     for sentence,intent in train:known[sentence.lower()].add(LIGHT.get(intent))
     save(root,'dev-aliases',{s:next(iter(v)) for s,v in known.items() if len(v)==1 and None not in v})
 def native(root,repo):
-    rules={}
-    for name in ('common','verbs','light'):
-        rules.update(yaml.safe_load(git(repo,PINS['v2'],'rules/en/'+name+'.yaml'))['expansion_rules'])
-    intents={}
-    for name in INTENTS:
-        d=yaml.safe_load(git(repo,PINS['v2'],'sentences/en/'+name+'/domain_only.yaml'))
-        intents[name]={'data':[{'sentences':g['sentences']} for g in d['data'] if g['inferred_domain']=='light' and not g.get('speech_to_phrase')]}
-    engine=Intents.from_dict(dict(language='en',intents=intents,expansion_rules=rules))
+    engine,_,_=light_intents(repo)
     aliases=read(root,'dev-aliases');suggestions=read(root,'dev-suggestions');decisions={}
     for i,s in read(root,'dev-texts').items():
         meanings={INTENTS[m.intent.name] for m in recognize_all(s,engine)}

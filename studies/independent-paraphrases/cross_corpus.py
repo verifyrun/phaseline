@@ -1,5 +1,5 @@
 """Independent MASSIVE routing diagnostic; labels are opened only by the scorer."""
-import gzip,hashlib,json,secrets,sys,tarfile
+import hashlib,json,sys,tarfile
 from pathlib import Path
 from collections import Counter
 import yaml
@@ -21,7 +21,7 @@ def prepare(root,archive):
             visible[i]=r['utt']
     assert visible and {'on','off',None}==set(key.values())
     save(root,'texts',visible);save(root,'key',key)
-def native(root,repo):
+def light_intents(repo):
     rules={}
     for name in ('common','verbs','light'):
         rules.update(yaml.safe_load(git(repo,PINS['v2'],'rules/en/'+name+'.yaml'))['expansion_rules'])
@@ -32,6 +32,10 @@ def native(root,repo):
         intents[name]={'data':[{'sentences':g['sentences']} for g in groups]}
         blocks.extend((op,'light',g['sentences']) for g in groups)
     engine=Intents.from_dict(dict(language='en',intents=intents,expansion_rules=rules))
+    return engine,blocks,rules
+
+def native(root,repo):
+    engine,blocks,rules=light_intents(repo)
     compiled=export(blocks,['here'],rules)
     save(root,'catalog',{k.split('.')[0]:v for k,v in compiled.items()})
     results={}
