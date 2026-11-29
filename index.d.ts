@@ -128,9 +128,13 @@ export function resolveRunEvidence(source:string, question:string,
   & {reads:(EvidenceStep & {status:"ask"|"decided"|"hold"|"no_failure"})[]};
 
 export interface ChangeTarget extends RunBinding {request:string; actor:string}
-export function withRequestedChange<T>(target:ChangeTarget, edits:Record<string,readonly string[]>, host:{
+declare const registeredRequests:unique symbol;
+export interface RequestForms { readonly [registeredRequests]:true }
+export type RequestForm=string|{words:readonly (readonly string[])[]};
+export function compileRequestForms(edits:Record<string,readonly RequestForm[]>,options?:{ignoreCase?:boolean}):RequestForms;
+export function withRequestedChange<T>(target:ChangeTarget, edits:Record<string,readonly RequestForm[]>|RequestForms, host:{
   readRequest:(target:ChangeTarget)=>(ChangeTarget & {text:string}) | null;
   readSelections:(request:ChangeTarget & {text:string})=>readonly (ChangeTarget & {text:string;change:string|null})[];
   decide:(verifiedChange:string)=>T;
-}): {status:"bound";change:string;basis:"operator_selection"|"registered_text";result:T} |
-    {status:"ask";field:"requested_change";reason:"missing_original"|"conflicting_selection"|"unconfirmed_edit"};
+}): {status:"bound";change:string;basis:"operator_selection"|"registered_text"|"registered_expression";result:T} |
+    {status:"ask";field:"requested_change";reason:"missing_original"|"conflicting_selection"|"ambiguous_text"|"unconfirmed_edit"};

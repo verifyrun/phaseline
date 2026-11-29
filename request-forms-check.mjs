@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import {compileRequestForms,withRequestedChange} from "./index.mjs";
+const target={run:"5",release:"v2",subject:"room",actor:"editor",request:"q"};
+const raw={on:[{words:[["turn","switch"],["","the"],["lamp","light"],["on"]]}],
+  off:["off",{words:[["turn","switch"],["","the"],["lamp","light"],["off"]]}]};
+const forms=compileRequestForms(raw,{ignoreCase:true});
+const test=(text,selection,book=forms)=>withRequestedChange(target,book,{
+  readRequest:()=>({...target,text}),readSelections:()=>selection===undefined?[]:[{...target,text,change:selection}],
+  decide:id=>id});
+assert.equal(test("Switch the lamp On").result,"on");
+assert.equal(test("turn light off").result,"off");
+for(const text of ["don't turn light on","turn lights on","turn lamp on and off","turn lamp on?","turn lampon","switch the lamp on except here"])assert.equal(test(text).status,"ask");
+assert.equal(test("Turn lamp on","off").status,"ask");
+assert.equal(test("off").basis,"registered_text");
+const ambiguous=compileRequestForms({a:[{words:[["one","two"]]}],b:["one"]});
+assert.equal(test("one",undefined,ambiguous).reason,"ambiguous_text");
+assert.equal(test("one","b",ambiguous).change,"b");
+assert.equal(test("off",null).status,"ask");
+raw.on[0].words[0][0]="remove";
+assert.equal(test("remove lamp on").status,"ask");
+assert.equal(test("turn lamp on").result,"on");
+assert.throws(()=>compileRequestForms({a:[{words:[[""]]}]}));
