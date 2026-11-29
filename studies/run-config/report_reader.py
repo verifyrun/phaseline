@@ -49,6 +49,15 @@ def decide(report, src, lookup):
             evidence=src.find(paths,needle)
             if evidence:return act(step,evidence)
     if src.repo.endswith("/pytest"):
+        invocations=[]
+        for line in body.splitlines():
+            invocation=has(r'`((?:python -m )?pytest [^`]+)`',line)
+            header=has(r'rootdir:\s*([^`,]+),\s*(?:configfile|inifile):\s*([^`,]+)',line)
+            outcome=has(r'\b(pass(?:ing|ed)?|fail(?:ing|ed)?)\b',line)
+            if invocation and header and outcome:
+                invocations.append({"command":invocation[1],"root":header[1].strip(),"config":header[2].strip(),"outcome":outcome[1].lower()})
+        if len({r["command"] for r in invocations})>1 and len({r["outcome"][:4] for r in invocations})>1:
+            return act("Compare the successful and failing invocation at root-directory selection. The opening already reports the config each process selected.",{"invocations":invocations})
         if has(r'not (?:read|load|recogniz)|ignor|not picked up|no effect',title) and has(r'pytest.ini|pyproject.toml|tox.ini|addopts',body):
             return effective("reported option")
         runnable=has(r'^\s*(?:async )?def test_\w+\(',body)
@@ -64,7 +73,7 @@ def decide(report, src, lookup):
             if name not in ("_pytest","pluggy","pytest"):
                 return ask("plugin_isolation",f"Does this same invocation still fail with {name} disabled in that environment?")
         # Capture runnable examples with their actual argument or signal, including fenced transcripts.
-        command=has(r'^[ $>]*(?:python -m pytest|pytest|py\.test) (?![-]{1,2}(?:version|help)\b)([^\n`]{1,160})',body)
+        command=has(r'^[ $>]*(?:python -m pytest|pytest|py\.test) [ \t]*(?![ \t]|v?\d+\.\d+|[-]{1,2}(?:version|help)\b)([^\s`][^\n`]{0,159})',body)
         signal=has(r'(?:AssertionError|ValueError|TypeError|AttributeError|ERROR|WARNING|FAILED)[^\n]{0,165}',body)
         if command and signal:
             return act(f"Replay {command[0].strip()} on the reported edition and compare its first diagnostic with the captured one.",{"command":command[0].strip(),"diagnostic":signal[0].strip()})

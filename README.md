@@ -471,3 +471,15 @@ const installedVersion = inquireDependency(roots, "is-number", "version");
 If both roots can resolve the package, availability returns true even when their versions differ. In that case the version inquiry asks which root handled the invocation. Each observation includes the declared specs, the resolved installation or candidate manifest, the version, and the number of manifest and resolution lookups. Missing or unreadable workspace evidence is reported explicitly. A directory without package.json can still resolve a hoisted dependency. An installed package with an import-only export can have a known version and no CommonJS entry.
 
 Supply authorized, stable workspace snapshots and all plausible caller roots. The check describes the installation at inspection time. Actual execution, custom loaders, ESM imports and package-manager-specific virtual filesystems need their own evidence. [Actual Mocha receiver and blind report results](studies/install-discovery/README.md)
+
+### Which configuration did the failing run use?
+
+On this development branch, a host can record the selected config and the value its process consumed. Give each attempt a unique ID and record the release, test or operation, and its outcome. Connect the following call to the authorized receipt store for that process.
+
+```js
+import {inquireRunConfig} from "@verifyrun/phaseline";
+const target = {run:"attempt-32", release:"v2", subject:"dispatch"};
+const result = inquireRunConfig(target, "limit", readRunReceipts);
+```
+
+A failed invocation with a complete observation returns the selected file and effective value. A passing operation returns `no_failure`. A different attempt or release cannot answer for this one. Missing observations identify the needed record or setting. Conflicting observations hold. The host authenticates the source and identifies a single consumption point. A command-line override can change the effective value while leaving the selected filename unchanged. [Installed example and blind study](studies/run-config/)

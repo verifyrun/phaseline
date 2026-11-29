@@ -15,3 +15,8 @@ if (attribution.status === "traced") void attribution.installation;
 import {inquireDependency} from "@verifyrun/phaseline";
 const inventory = inquireDependency(["/project"], "example-library", "version");
 if (inventory.status === "ask") void inventory.field;
+import {inquireRunConfig} from "@verifyrun/phaseline";
+const actual = inquireRunConfig(binding, "timeout", target => [
+  {...target, outcome:"failed", config:"runner.ini", values:{timeout:0}}
+]);
+if (actual.status === "decided") void actual.value;

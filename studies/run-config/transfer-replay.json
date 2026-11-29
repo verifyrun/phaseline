@@ -1,0 +1,194 @@
+{
+  "05dc74d585c492dd": {
+    "asOf": "2021-01-01T20:14:33Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "bbd22e1769e22ebd4af6c7959b3789914db87fa4"
+  },
+  "4548300050782056": {
+    "asOf": "2021-02-08T17:09:39Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "1003beaffa4e9139068a3e363ea3da42e6d90b26"
+  },
+  "735b35dc88bf558a": {
+    "asOf": "2021-02-09T01:57:05Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "command": "pytest --black",
+        "diagnostic": "error implicating namespace packages."
+      },
+      "step": "Replay pytest --black on the reported edition and compare its first diagnostic with the captured one."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "92959fe236e100b963a23570936c05136a3f75d2"
+  },
+  "84d68d265141619c": {
+    "asOf": "2021-03-13T02:09:55Z",
+    "new": {
+      "action": "ask",
+      "field": "invocation",
+      "step": "What exact command and arguments produced this result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "invocation",
+      "step": "What exact command and arguments produced this result?"
+    },
+    "sha": "32ad70dea8fe2978e5f6025070278cc3796f4e47"
+  },
+  "8806b4e23f94290b": {
+    "asOf": "2021-01-18T09:41:43Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "c9e9a599fe5231da90967b6f77c73e17c12740b7"
+  },
+  "9d15f2df3abec8b7": {
+    "asOf": "2021-03-18T22:23:08Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "invocations": [
+          {
+            "command": "pytest tests/",
+            "config": "pytest.ini",
+            "outcome": "passing",
+            "root": "D:\\pytest"
+          },
+          {
+            "command": "pytest tests/ -c pytest2.ini",
+            "config": "..\\pytest2.ini",
+            "outcome": "failing",
+            "root": "D:\\pytest\\tests"
+          }
+        ]
+      },
+      "step": "Compare the successful and failing invocation at root-directory selection. The opening already reports the config each process selected."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "invocation",
+      "step": "What exact command and arguments produced this result?"
+    },
+    "sha": "35df3e68d57fcd62a60b2a8568b09fa3674f36a8"
+  },
+  "a1481502e4f885a9": {
+    "asOf": "2021-01-20T09:29:51Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "eef2d1a8e268ef727eec8f1c38119ee76cdaebc2"
+  },
+  "c8c31c4b1b85300f": {
+    "asOf": "2021-03-25T19:12:38Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "f28421cc7068b13ba63c1f60cc21f898cccea36c"
+  },
+  "d70351c7f08a9e51": {
+    "asOf": "2021-02-02T13:56:52Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "275174e14795314f36b068ea757eaf032a3f8dc1"
+  },
+  "d960bb6730ff57de": {
+    "asOf": "2021-04-20T12:07:30Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "fbe66244b8b9e2aabe14a524565664eeca42dc90"
+  },
+  "d9dac689572ca11f": {
+    "asOf": "2021-02-08T11:26:21Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "f85427b92af14268c1c8e2adf83903e9bb604a98"
+  },
+  "fb0b249184305fc9": {
+    "asOf": "2021-02-10T21:28:23Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "observation": "error",
+        "test": "def test_bla("
+      },
+      "step": "Run the supplied test on the reported edition and compare its output with the expected result."
+    },
+    "prior": {
+      "action": "advance",
+      "evidence": {
+        "observation": "error",
+        "test": "def test_bla("
+      },
+      "step": "Run the supplied test on the reported edition and compare its output with the expected result."
+    },
+    "sha": "92959fe236e100b963a23570936c05136a3f75d2"
+  }
+}
