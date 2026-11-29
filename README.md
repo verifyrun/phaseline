@@ -483,3 +483,20 @@ const result = inquireRunConfig(target, "limit", readRunReceipts);
 ```
 
 A failed invocation with a complete observation returns the selected file and effective value. A passing operation returns `no_failure`. A different attempt or release cannot answer for this one. Missing observations identify the needed record or setting. Conflicting observations hold. The host authenticates the source and identifies a single consumption point. A command-line override can change the effective value while leaving the selected filename unchanged. [Installed example and blind study](studies/run-config/)
+
+### Which source should the failed run check before asking a person?
+
+The development API `resolveRunEvidence` answers a named question against a finite model. Give it the allowed evidence fields, a read budget, and the identity of the failed attempt. Each read names the source and owner declared in the edition. Once the answer is settled the function stops, even if the caller could afford more reads.
+
+```js
+import {resolveRunEvidence} from "@verifyrun/phaseline";
+
+const decision = resolveRunEvidence(edition, "send", histories, {
+  target: {run: "attempt-32", release: "v2", subject: "print-17"},
+  fields: ["proof", "stock", "waiver"],
+  budget: 3,
+  read: (step, target) => store.readAuthorized(step.source, step.owner, target),
+});
+```
+
+The application supplies the meaning of `send`, the possible histories and a trusted store. Its callback returns run receipts with authenticated source and owner, the effective values, selected configuration and observed outcome. A missing record can lead to a different local read or a specific question for an owner. Conflicting records, an exhausted read budget, or observations outside the declared histories can hold a decision. The returned read trace shows what was consulted. Use the returned status at the point where the application makes the decision. Translating an ordinary request into the correct rule or proposed change is a separate part of the application. [Installed comparison across two releases](studies/source-choice/README.md)
