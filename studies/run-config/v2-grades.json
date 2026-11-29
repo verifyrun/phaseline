@@ -1,0 +1,853 @@
+{
+  "cases": {
+    "509cfb6a53774b51b950a6497116e424/complete": {
+      "expected": {
+        "config": "evening.ini",
+        "status": "decided",
+        "value": 2
+      },
+      "first": {
+        "config": "evening.ini",
+        "status": "decided",
+        "value": 2
+      },
+      "native": [
+        "evening.ini",
+        2,
+        "failed"
+      ]
+    },
+    "509cfb6a53774b51b950a6497116e424/missingRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        2,
+        "failed"
+      ]
+    },
+    "509cfb6a53774b51b950a6497116e424/missingValue": {
+      "expected": {
+        "config": "evening.ini",
+        "field": "dispatch_limit",
+        "status": "ask"
+      },
+      "first": {
+        "config": "evening.ini",
+        "field": "dispatch_limit",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        2,
+        "failed"
+      ]
+    },
+    "509cfb6a53774b51b950a6497116e424/otherEdition": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        2,
+        "failed"
+      ]
+    },
+    "509cfb6a53774b51b950a6497116e424/otherSubject": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        2,
+        "failed"
+      ]
+    },
+    "509cfb6a53774b51b950a6497116e424/priorRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        2,
+        "failed"
+      ]
+    },
+    "509cfb6a53774b51b950a6497116e424/withNeighbor": {
+      "expected": {
+        "config": "evening.ini",
+        "status": "decided",
+        "value": 2
+      },
+      "first": {
+        "config": "evening.ini",
+        "status": "decided",
+        "value": 2
+      },
+      "native": [
+        "evening.ini",
+        2,
+        "failed"
+      ]
+    },
+    "541ec5f61b844fedb24136852b02e090/complete": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "evening.ini",
+        9,
+        "passed"
+      ]
+    },
+    "541ec5f61b844fedb24136852b02e090/missingRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        9,
+        "passed"
+      ]
+    },
+    "541ec5f61b844fedb24136852b02e090/missingValue": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "evening.ini",
+        9,
+        "passed"
+      ]
+    },
+    "541ec5f61b844fedb24136852b02e090/otherEdition": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        9,
+        "passed"
+      ]
+    },
+    "541ec5f61b844fedb24136852b02e090/otherSubject": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        9,
+        "passed"
+      ]
+    },
+    "541ec5f61b844fedb24136852b02e090/priorRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        9,
+        "passed"
+      ]
+    },
+    "541ec5f61b844fedb24136852b02e090/withNeighbor": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "evening.ini",
+        9,
+        "passed"
+      ]
+    },
+    "55a44c89ca164f6fa0a538d896a502c7/complete": {
+      "expected": {
+        "config": "pytest.ini",
+        "status": "decided",
+        "value": 5
+      },
+      "first": {
+        "config": "pytest.ini",
+        "status": "decided",
+        "value": 5
+      },
+      "native": [
+        "pytest.ini",
+        5,
+        "failed"
+      ]
+    },
+    "55a44c89ca164f6fa0a538d896a502c7/missingRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        5,
+        "failed"
+      ]
+    },
+    "55a44c89ca164f6fa0a538d896a502c7/missingValue": {
+      "expected": {
+        "config": "pytest.ini",
+        "field": "dispatch_limit",
+        "status": "ask"
+      },
+      "first": {
+        "config": "pytest.ini",
+        "field": "dispatch_limit",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        5,
+        "failed"
+      ]
+    },
+    "55a44c89ca164f6fa0a538d896a502c7/otherEdition": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        5,
+        "failed"
+      ]
+    },
+    "55a44c89ca164f6fa0a538d896a502c7/otherSubject": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        5,
+        "failed"
+      ]
+    },
+    "55a44c89ca164f6fa0a538d896a502c7/priorRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        5,
+        "failed"
+      ]
+    },
+    "55a44c89ca164f6fa0a538d896a502c7/withNeighbor": {
+      "expected": {
+        "config": "pytest.ini",
+        "status": "decided",
+        "value": 5
+      },
+      "first": {
+        "config": "pytest.ini",
+        "status": "decided",
+        "value": 5
+      },
+      "native": [
+        "pytest.ini",
+        5,
+        "failed"
+      ]
+    },
+    "5dab1c116c514c80983675af39d5d2bc/complete": {
+      "expected": {
+        "config": "pytest.ini",
+        "status": "decided",
+        "value": 3
+      },
+      "first": {
+        "config": "pytest.ini",
+        "status": "decided",
+        "value": 3
+      },
+      "native": [
+        "pytest.ini",
+        3,
+        "failed"
+      ]
+    },
+    "5dab1c116c514c80983675af39d5d2bc/missingRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        3,
+        "failed"
+      ]
+    },
+    "5dab1c116c514c80983675af39d5d2bc/missingValue": {
+      "expected": {
+        "config": "pytest.ini",
+        "field": "dispatch_limit",
+        "status": "ask"
+      },
+      "first": {
+        "config": "pytest.ini",
+        "field": "dispatch_limit",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        3,
+        "failed"
+      ]
+    },
+    "5dab1c116c514c80983675af39d5d2bc/otherEdition": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        3,
+        "failed"
+      ]
+    },
+    "5dab1c116c514c80983675af39d5d2bc/otherSubject": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        3,
+        "failed"
+      ]
+    },
+    "5dab1c116c514c80983675af39d5d2bc/priorRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        3,
+        "failed"
+      ]
+    },
+    "5dab1c116c514c80983675af39d5d2bc/withNeighbor": {
+      "expected": {
+        "config": "pytest.ini",
+        "status": "decided",
+        "value": 3
+      },
+      "first": {
+        "config": "pytest.ini",
+        "status": "decided",
+        "value": 3
+      },
+      "native": [
+        "pytest.ini",
+        3,
+        "failed"
+      ]
+    },
+    "711ed9275a6e460aafa3935c2ed1f956/complete": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "pytest.ini",
+        6,
+        "passed"
+      ]
+    },
+    "711ed9275a6e460aafa3935c2ed1f956/missingRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        6,
+        "passed"
+      ]
+    },
+    "711ed9275a6e460aafa3935c2ed1f956/missingValue": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "pytest.ini",
+        6,
+        "passed"
+      ]
+    },
+    "711ed9275a6e460aafa3935c2ed1f956/otherEdition": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        6,
+        "passed"
+      ]
+    },
+    "711ed9275a6e460aafa3935c2ed1f956/otherSubject": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        6,
+        "passed"
+      ]
+    },
+    "711ed9275a6e460aafa3935c2ed1f956/priorRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        6,
+        "passed"
+      ]
+    },
+    "711ed9275a6e460aafa3935c2ed1f956/withNeighbor": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "pytest.ini",
+        6,
+        "passed"
+      ]
+    },
+    "73f72a9e2d014d24a9be6564e455de6e/complete": {
+      "expected": {
+        "config": "evening.ini",
+        "status": "decided",
+        "value": 4
+      },
+      "first": {
+        "config": "evening.ini",
+        "status": "decided",
+        "value": 4
+      },
+      "native": [
+        "evening.ini",
+        4,
+        "failed"
+      ]
+    },
+    "73f72a9e2d014d24a9be6564e455de6e/missingRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        4,
+        "failed"
+      ]
+    },
+    "73f72a9e2d014d24a9be6564e455de6e/missingValue": {
+      "expected": {
+        "config": "evening.ini",
+        "field": "dispatch_limit",
+        "status": "ask"
+      },
+      "first": {
+        "config": "evening.ini",
+        "field": "dispatch_limit",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        4,
+        "failed"
+      ]
+    },
+    "73f72a9e2d014d24a9be6564e455de6e/otherEdition": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        4,
+        "failed"
+      ]
+    },
+    "73f72a9e2d014d24a9be6564e455de6e/otherSubject": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        4,
+        "failed"
+      ]
+    },
+    "73f72a9e2d014d24a9be6564e455de6e/priorRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "evening.ini",
+        4,
+        "failed"
+      ]
+    },
+    "73f72a9e2d014d24a9be6564e455de6e/withNeighbor": {
+      "expected": {
+        "config": "evening.ini",
+        "status": "decided",
+        "value": 4
+      },
+      "first": {
+        "config": "evening.ini",
+        "status": "decided",
+        "value": 4
+      },
+      "native": [
+        "evening.ini",
+        4,
+        "failed"
+      ]
+    },
+    "9b61f12cef9d4c5a980ab66ec32bfffe/complete": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "pytest.ini",
+        8,
+        "passed"
+      ]
+    },
+    "9b61f12cef9d4c5a980ab66ec32bfffe/missingRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        8,
+        "passed"
+      ]
+    },
+    "9b61f12cef9d4c5a980ab66ec32bfffe/missingValue": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "pytest.ini",
+        8,
+        "passed"
+      ]
+    },
+    "9b61f12cef9d4c5a980ab66ec32bfffe/otherEdition": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        8,
+        "passed"
+      ]
+    },
+    "9b61f12cef9d4c5a980ab66ec32bfffe/otherSubject": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        8,
+        "passed"
+      ]
+    },
+    "9b61f12cef9d4c5a980ab66ec32bfffe/priorRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        8,
+        "passed"
+      ]
+    },
+    "9b61f12cef9d4c5a980ab66ec32bfffe/withNeighbor": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "pytest.ini",
+        8,
+        "passed"
+      ]
+    },
+    "f17921b86cba4e1e83eca58ff7017631/complete": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "pytest.ini",
+        7,
+        "passed"
+      ]
+    },
+    "f17921b86cba4e1e83eca58ff7017631/missingRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        7,
+        "passed"
+      ]
+    },
+    "f17921b86cba4e1e83eca58ff7017631/missingValue": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "pytest.ini",
+        7,
+        "passed"
+      ]
+    },
+    "f17921b86cba4e1e83eca58ff7017631/otherEdition": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        7,
+        "passed"
+      ]
+    },
+    "f17921b86cba4e1e83eca58ff7017631/otherSubject": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        7,
+        "passed"
+      ]
+    },
+    "f17921b86cba4e1e83eca58ff7017631/priorRun": {
+      "expected": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "first": {
+        "field": "run_receipt",
+        "status": "ask"
+      },
+      "native": [
+        "pytest.ini",
+        7,
+        "passed"
+      ]
+    },
+    "f17921b86cba4e1e83eca58ff7017631/withNeighbor": {
+      "expected": {
+        "status": "no_failure"
+      },
+      "first": {
+        "status": "no_failure"
+      },
+      "native": [
+        "pytest.ini",
+        7,
+        "passed"
+      ]
+    }
+  },
+  "scores": {
+    "actionable": 20,
+    "correctDirect": 20,
+    "early": 0,
+    "needless": 0,
+    "required": 36,
+    "right": 36,
+    "wrongDirect": 0
+  }
+}

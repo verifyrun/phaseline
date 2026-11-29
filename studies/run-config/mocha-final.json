@@ -1,0 +1,381 @@
+{
+  "0aaeee3f6bb5f0ec": {
+    "asOf": "2020-09-24T22:28:27Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "28f970e37211a37da665e86c1af18d1f9b4af241"
+  },
+  "15091cde6d219be1": {
+    "asOf": "2016-03-08T21:20:35Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "opening": "test('test', function() {"
+      },
+      "step": "Reproduce the supplied test and compare its observed result with the expected behavior."
+    },
+    "prior": {
+      "action": "advance",
+      "evidence": {
+        "opening": "test('test', function() {"
+      },
+      "step": "Reproduce the supplied test and compare its observed result with the expected behavior."
+    },
+    "sha": "9c410513530754042f7ff66220504e34a4f4d98e"
+  },
+  "1e81201e83c453e7": {
+    "asOf": "2016-02-06T05:16:00Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "2a8594424c73ffeca41ef1668446372160528b4a"
+  },
+  "25a5cd9a68939739": {
+    "asOf": "2020-10-28T18:19:44Z",
+    "new": {
+      "action": "ask",
+      "field": "options",
+      "step": "Which configuration file and effective options did the failing process actually use, including overrides?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "f23035d070229e8f45d6fec2ff35e82b9ed7dcbc"
+  },
+  "32660f51df6b300c": {
+    "asOf": "2020-07-04T14:27:39Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "line": "var EVENT_TEST_FAIL = constants.EVENT_TEST_FAIL;",
+        "source": "https://github.com/mochajs/mocha/blob/40f951baa5cf8aab40dedec9bcb0f60ee9581333/lib/reporters/base.js#L15"
+      },
+      "step": "Register a reporter for the test-failure event and emit the error stack there, before the end-of-run summary."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "40f951baa5cf8aab40dedec9bcb0f60ee9581333"
+  },
+  "4a945b6491e11abb": {
+    "asOf": "2016-01-26T22:36:50Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "invocations": [
+          "./node_modules/mocha/bin/_mocha -R progress -c tests/*.js",
+          "./node_modules/mocha/bin/_mocha -R progress tests/*.js"
+        ]
+      },
+      "step": "Replay the reported invocation on the named failing edition and compare the observed failure with the supplied working or expected behavior."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "a661e6ca1ef9a8dfc26b7ae3f404818dddcb58ae"
+  },
+  "5081d701828dbc92": {
+    "asOf": "2016-05-11T07:34:52Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "ba5637da03e31e1ec9195ad2873b80ba36dd5c47"
+  },
+  "519eb326e11e2dad": {
+    "asOf": "2020-01-06T02:01:41Z",
+    "new": {
+      "action": "ask",
+      "field": "require",
+      "step": "Which configuration file and effective require did the failing process actually use, including overrides?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "configuration",
+      "step": "Can you show the effective Mocha configuration or a minimal project using it? A declared flag does not show what the failing invocation consumed."
+    },
+    "sha": "69339a3e7710a790b106b922ce53fcb87772f689"
+  },
+  "5a03010a3d58a4b3": {
+    "asOf": "2020-06-10T20:43:23Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "invocations": [
+          "./node_modules/.bin/mocha -p ./test/tsconfig.json ./test/spec/*.spec.ts --watch --watch-files './test/**/*.ts','./src/**/*.ts'"
+        ]
+      },
+      "step": "Replay the reported invocation on the named failing edition and compare the observed failure with the supplied working or expected behavior."
+    },
+    "prior": {
+      "action": "advance",
+      "evidence": {
+        "line": "'watch-files': {",
+        "source": "https://github.com/mochajs/mocha/blob/e0e6568af45c326c9243612e0d28e3cb2b89c4b3/lib/cli/run.js#L251"
+      },
+      "step": "Compare the watcher's default extensions with the file set requested in the report using this setting."
+    },
+    "sha": "e0e6568af45c326c9243612e0d28e3cb2b89c4b3"
+  },
+  "63672f8266b175c1": {
+    "asOf": "2016-02-02T11:10:42Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "line": ".option('--delay', 'wait for async suite definition')",
+        "source": "https://github.com/mochajs/mocha/blob/2a8594424c73ffeca41ef1668446372160528b4a/bin/_mocha#L103"
+      },
+      "step": "Use the declared --delay option as the first reproduction and compare it with the same invocation without that switch."
+    },
+    "prior": {
+      "action": "advance",
+      "evidence": {
+        "line": ".option('--delay', 'wait for async suite definition')",
+        "source": "https://github.com/mochajs/mocha/blob/2a8594424c73ffeca41ef1668446372160528b4a/bin/_mocha#L103"
+      },
+      "step": "Use the declared --delay option as the first reproduction and compare it with the same invocation without that switch."
+    },
+    "sha": "2a8594424c73ffeca41ef1668446372160528b4a"
+  },
+  "6cda07d3205a328f": {
+    "asOf": "2016-01-27T17:45:01Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "What is the smallest runnable test that reproduces the hang or timeout?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "What is the smallest runnable test that reproduces the hang or timeout?"
+    },
+    "sha": "608415d90199855746539dba441d2bae57e84afb"
+  },
+  "6de1cdae8111a31e": {
+    "asOf": "2016-01-27T16:14:23Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "line": "var runner = mocha.run();",
+        "source": "https://github.com/mochajs/mocha/blob/a4345efe0de0f80d09b35794f5e130d730542def/test/browser/index.html#L22"
+      },
+      "step": "Wire this browser suite into CI and require its exit status on the release job."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "a4345efe0de0f80d09b35794f5e130d730542def"
+  },
+  "7c5d4bb4d3e2ba72": {
+    "asOf": "2016-06-03T22:06:23Z",
+    "new": {
+      "action": "ask",
+      "field": "expected_output",
+      "step": "Can you show the exact desired output for the example so we can check the formatter against it?"
+    },
+    "prior": {
+      "action": "advance",
+      "evidence": {
+        "line": "var actual = err.actual;",
+        "source": "https://github.com/mochajs/mocha/blob/e939d8e4379a622e28064ca3a75f3e1bda7e225b/lib/reporters/base.js#L182"
+      },
+      "step": "Inspect the reporter's assertion-error fields and which differences the assertion library supplies; that determines where this display change belongs."
+    },
+    "sha": "e939d8e4379a622e28064ca3a75f3e1bda7e225b"
+  },
+  "7da545499fc94299": {
+    "asOf": "2020-06-06T17:09:28Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "invocations": [
+          "npx mocha -r ./thrower.js"
+        ]
+      },
+      "step": "Replay the reported invocation on the named failing edition and compare the observed failure with the supplied working or expected behavior."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "a2f2e087a27ee39eec729e9b4c1f5f27a8b69b9e"
+  },
+  "8e4aabaf069e7c06": {
+    "asOf": "2016-05-15T17:14:09Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "opening": "describe('describe: '+ foo + ' ===? bar', function() {"
+      },
+      "step": "Reproduce the supplied test and compare its observed result with the expected behavior."
+    },
+    "prior": {
+      "action": "advance",
+      "evidence": {
+        "opening": "describe('describe: '+ foo + ' ===? bar', function() {"
+      },
+      "step": "Reproduce the supplied test and compare its observed result with the expected behavior."
+    },
+    "sha": "b76989ceb8ca38b4ad9a2df4892581d96e8c4ba8"
+  },
+  "91e06631ffff0a6b": {
+    "asOf": "2020-08-11T09:16:37Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "line": "'Number of concurrent jobs for --parallel; use 1 to run in serial',",
+        "source": "https://github.com/mochajs/mocha/blob/78d979db7c41b68941518f026b5cad7d59376ada/lib/cli/run.js#L158"
+      },
+      "step": "Use the declared --parallel option as the first reproduction and compare it with the same invocation without that switch."
+    },
+    "prior": {
+      "action": "advance",
+      "evidence": {
+        "line": "'Number of concurrent jobs for --parallel; use 1 to run in serial',",
+        "source": "https://github.com/mochajs/mocha/blob/78d979db7c41b68941518f026b5cad7d59376ada/lib/cli/run.js#L158"
+      },
+      "step": "Use the declared --parallel option as the first reproduction and compare it with the same invocation without that switch."
+    },
+    "sha": "78d979db7c41b68941518f026b5cad7d59376ada"
+  },
+  "93057e046d618eed": {
+    "asOf": "2020-05-21T01:14:25Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "line": "* Versions prior to 10 did not support ES Modules, and version 10 has an old incompatibile version of ESM.",
+        "source": "https://github.com/mochajs/mocha/blob/cb5eb8ed42abfd0d63c5013353843f1208ff6582/lib/utils.js#L808"
+      },
+      "step": "Exercise the reported older runtime with its module flag against the version guard and a runtime without module support."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "cb5eb8ed42abfd0d63c5013353843f1208ff6582"
+  },
+  "9b3bcbbe602171e3": {
+    "asOf": "2020-09-11T13:08:20Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "line": "const yargsParser = require('yargs-parser');",
+        "source": "https://github.com/mochajs/mocha/blob/b3eb2a68d345aa9ce5791dddfea41a13be743b78/lib/cli/options.js#L12"
+      },
+      "step": "Use a fixture that records process.argv before application startup. Separate runner flags from the arguments intended for the application and exercise both."
+    },
+    "prior": {
+      "action": "ask",
+      "field": "invocation",
+      "step": "What exact command and arguments produced this result?"
+    },
+    "sha": "b3eb2a68d345aa9ce5791dddfea41a13be743b78"
+  },
+  "ac5421a184e64889": {
+    "asOf": "2016-06-08T03:49:48Z",
+    "new": {
+      "action": "advance",
+      "evidence": {
+        "opening": "describe.only(\"one\", function() {"
+      },
+      "step": "Reproduce the supplied test and compare its observed result with the expected behavior."
+    },
+    "prior": {
+      "action": "advance",
+      "evidence": {
+        "opening": "describe.only(\"one\", function() {"
+      },
+      "step": "Reproduce the supplied test and compare its observed result with the expected behavior."
+    },
+    "sha": "e939d8e4379a622e28064ca3a75f3e1bda7e225b"
+  },
+  "ba9c3cefb5c90188": {
+    "asOf": "2020-05-08T20:23:28Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "c0137eb698add08f29035467ea1dc230904f82ba"
+  },
+  "cc2bca261ded5cec": {
+    "asOf": "2016-01-06T16:19:35Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "21b5436349b93d69d0dbb42610ed3480b19b23d2"
+  },
+  "d1507004f56b289b": {
+    "asOf": "2016-01-24T17:38:04Z",
+    "new": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "prior": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "sha": "b64d76c72e59834089d9258538579d5e4bf42901"
+  },
+  "fc25319c8c725225": {
+    "asOf": "2020-05-20T14:14:55Z",
+    "new": {
+      "action": "ask",
+      "field": "timeout",
+      "step": "Which configuration file and effective timeout did the failing process actually use, including overrides? What elapsed time did the same test record?"
+    },
+    "prior": {
+      "action": "advance",
+      "evidence": {
+        "opening": "describe(\"should run in parallel\", async function () {"
+      },
+      "step": "Reproduce the supplied test and compare its observed result with the expected behavior."
+    },
+    "sha": "722ce01268e83ce33f2feef93f25fd65e7b0c2c8"
+  }
+}
