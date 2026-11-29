@@ -12,3 +12,6 @@ const binding = {run: "save-2", release: "v2", subject: "config.ts"};
 const attribution = traceProducer({...binding, steps: 1, before: "old", after: "new"},
   [{...binding, step: 1, tool: "formatter", installation: "workspace@3"}], text => text === "new");
 if (attribution.status === "traced") void attribution.installation;
+import {inquireDependency} from "@verifyrun/phaseline";
+const inventory = inquireDependency(["/project"], "example-library", "version");
+if (inventory.status === "ask") void inventory.field;
