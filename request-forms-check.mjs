@@ -20,3 +20,6 @@ raw.on[0].words[0][0]="remove";
 assert.equal(test("remove lamp on").status,"ask");
 assert.equal(test("turn lamp on").result,"on");
 assert.throws(()=>compileRequestForms({a:[{words:[[""]]}]}));
+
+assert.equal(test("OFF").basis,"registered_text");
+assert.throws(()=>compileRequestForms({off:["OFF"],other:["off"]},{ignoreCase:true}));

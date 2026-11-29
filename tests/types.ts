@@ -30,3 +30,10 @@ const verified=withRequestedChange({...binding,actor:"editor",request:"r1"},{pap
   readRequest:t=>({...t,text:"Allocate paper."}),readSelections:()=>[],decide:edit=>edit==="paper"
 });
 if (verified.status==="bound") {const answer:boolean=verified.result; void answer;}
+
+import {compileRequestForms} from "@verifyrun/phaseline";
+const phrases=compileRequestForms({paper:[{words:[["allocate","reserve"],["paper"]]}]}, {ignoreCase:true});
+const registered=withRequestedChange({...binding,actor:"editor",request:"r2"},phrases,{
+  readRequest:t=>({...t,text:"Reserve paper"}),readSelections:()=>[],decide:edit=>edit
+});
+if (registered.status==="bound") {const bound:string=registered.result; void bound;}
