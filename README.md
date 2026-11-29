@@ -4,6 +4,8 @@ Phaseline checks what a product promises as its rules, observers and delivery sy
 
 On the development branch, `resolveSourceMeanings` chooses an affordable permitted reader for the governing rule edition, checks whether it covers every alternative and reports conflicting evidence before the application acts. The host supplies authenticated readers and the edition that governs the request. [Installed example, independent comparison and limits](studies/source-capacity/README.md)
 
+The review package can also [discover the governing edition](docs/governing-edition.md) from a receiver snapshot before reading its policy.
+
 ## Install on Node.js 22 or later
 
 Anyone can install Phaseline from the public npm registry and run it locally. For a new application, the Apache-2.0 release with both the CLI and JavaScript library is **0.5.0-rc.54**. Stable 0.4.1 is an earlier CLI package whose npm metadata lists no license. Use a new project directory for either example.
