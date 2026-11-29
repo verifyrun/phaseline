@@ -37,3 +37,6 @@ const registered=withRequestedChange({...binding,actor:"editor",request:"r2"},ph
   readRequest:t=>({...t,text:"Reserve paper"}),readSelections:()=>[],decide:edit=>edit
 });
 if (registered.status==="bound") {const bound:string=registered.result; void bound;}
+if (registered.status==="ask" && registered.reason==="ambiguous_text") {
+  const choices:string[]=registered.candidates; void choices;
+}

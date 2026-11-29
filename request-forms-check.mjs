@@ -23,3 +23,10 @@ assert.throws(()=>compileRequestForms({a:[{words:[[""]]}]}));
 
 assert.equal(test("OFF").basis,"registered_text");
 assert.throws(()=>compileRequestForms({off:["OFF"],other:["off"]},{ignoreCase:true}));
+// Two upstream communities used the same complete words for distinct changes.
+const competing=compileRequestForms({power:[{words:[["light","switch"],["up"]]}],brightness:["light up"]});
+const question=test("light up",undefined,competing);
+assert.deepEqual(question.candidates,["brightness","power"]);
+question.candidates.pop();
+assert.deepEqual(test("light up",undefined,competing).candidates,["brightness","power"]);
+assert.equal(test("light up","brightness",competing).result,"brightness");

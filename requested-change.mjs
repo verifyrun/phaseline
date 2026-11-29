@@ -75,7 +75,7 @@ export function withRequestedChange(target, edits, {readRequest, readSelections,
   const [selected]=choices;
   if (choices.size && (!catalog.ids.has(selected) || (forms.choices.size && !forms.choices.has(selected))))
     return ask("conflicting_selection");
-  if (!choices.size && forms.choices.size>1) return ask("ambiguous_text");
+  if (!choices.size && forms.choices.size>1) return {...ask("ambiguous_text"),candidates:[...forms.choices].sort()};
   const change=choices.size ? selected : forms.choices.values().next().value;
   if (change===undefined) return ask("unconfirmed_edit");
   return {status:"bound",change,basis:choices.size?"operator_selection":forms.literal===change?"registered_text":"registered_expression",result:decide(change)};

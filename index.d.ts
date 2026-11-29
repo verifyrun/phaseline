@@ -137,4 +137,5 @@ export function withRequestedChange<T>(target:ChangeTarget, edits:Record<string,
   readSelections:(request:ChangeTarget & {text:string})=>readonly (ChangeTarget & {text:string;change:string|null})[];
   decide:(verifiedChange:string)=>T;
 }): {status:"bound";change:string;basis:"operator_selection"|"registered_text"|"registered_expression";result:T} |
-    {status:"ask";field:"requested_change";reason:"missing_original"|"conflicting_selection"|"ambiguous_text"|"unconfirmed_edit"};
+    {status:"ask";field:"requested_change";reason:"missing_original"|"conflicting_selection"|"unconfirmed_edit"} |
+    {status:"ask";field:"requested_change";reason:"ambiguous_text";candidates:string[]};
