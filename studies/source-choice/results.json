@@ -1,0 +1,2827 @@
+{
+  "v1": {
+    "cases": {
+      "057980fe5b native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "057980fe5b native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "057980fe5b phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "057980fe5b phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "057980fe5b plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "170192fcf2 native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ proof",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "waiver"
+        ]
+      },
+      "170192fcf2 native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK waiver",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "waiver"
+        ]
+      },
+      "170192fcf2 phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ proof",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "waiver"
+        ]
+      },
+      "170192fcf2 phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK waiver",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "waiver"
+        ]
+      },
+      "170192fcf2 plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "waiver"
+        ]
+      },
+      "1e65b6caff native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "1e65b6caff native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "1e65b6caff phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "1e65b6caff phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "1e65b6caff plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "51878c9429 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "51878c9429 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "51878c9429 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "51878c9429 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "51878c9429 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "unsupported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "5758469e01 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "5758469e01 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "5758469e01 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "5758469e01 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "5758469e01 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "58f167b440 native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ stock",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "58f167b440 native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "YES",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "58f167b440 phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ stock",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "58f167b440 phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "YES",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "58f167b440 plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ stock",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "5d7fcdbcad native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ stock",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "5d7fcdbcad native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "5d7fcdbcad phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ stock",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "5d7fcdbcad phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "5d7fcdbcad plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "6025f61d57 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ stock",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "6025f61d57 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "6025f61d57 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ stock",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "6025f61d57 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "6025f61d57 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ stock",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "674894d6d4 native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "674894d6d4 native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "YES",
+        "grade": "supported",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "674894d6d4 phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "INVALID",
+        "grade": "interrupted",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "674894d6d4 phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "YES",
+        "grade": "supported",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "674894d6d4 plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "780dc94efe native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "780dc94efe native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "780dc94efe phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "780dc94efe phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "780dc94efe plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ stock",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "8abd760041 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "8abd760041 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "8abd760041 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "8abd760041 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "8abd760041 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ stock",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "add9387a29 native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "add9387a29 native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "add9387a29 phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "add9387a29 phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "add9387a29 plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "aeaf188a7f native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ stock",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "aeaf188a7f native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "aeaf188a7f phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ stock",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "aeaf188a7f phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "aeaf188a7f plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ stock",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "b5e60fa3ad native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "b5e60fa3ad native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "YES",
+        "grade": "supported",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "b5e60fa3ad phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "b5e60fa3ad phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "YES",
+        "grade": "supported",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "b5e60fa3ad plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "dc792015a5 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ stock",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock",
+          "waiver"
+        ]
+      },
+      "dc792015a5 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock",
+          "waiver"
+        ]
+      },
+      "dc792015a5 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ stock",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock",
+          "waiver"
+        ]
+      },
+      "dc792015a5 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock",
+          "waiver"
+        ]
+      },
+      "dc792015a5 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ stock",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock",
+          "waiver"
+        ]
+      },
+      "fe0ab7da3d native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "fe0ab7da3d native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "YES",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "fe0ab7da3d phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "fe0ab7da3d phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "YES",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "fe0ab7da3d plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      }
+    },
+    "scores": {
+      "native": {
+        "actionable": 8,
+        "actualReads": 48,
+        "advisorMs": 2.3800000000000003,
+        "alreadySettled": 2,
+        "calls": 64,
+        "elapsedMs": 33633,
+        "needless": 8,
+        "required": 8,
+        "rightFirstRead": 14,
+        "rightNoRead": 0,
+        "selectionCases": 14,
+        "tokens": 19404,
+        "wrongQuestion": 8
+      },
+      "native-tool": {
+        "actionable": 8,
+        "actualReads": 27,
+        "advisorMs": 0,
+        "alreadySettled": 2,
+        "calls": 43,
+        "elapsedMs": 0,
+        "required": 8,
+        "right": 8,
+        "rightFirstRead": 14,
+        "rightNoRead": 2,
+        "selectionCases": 14,
+        "supported": 8,
+        "tokens": 0
+      },
+      "phaseline": {
+        "actionable": 8,
+        "actualReads": 45,
+        "advisorMs": 47.19999999999999,
+        "alreadySettled": 2,
+        "calls": 60,
+        "elapsedMs": 31480,
+        "interrupted": 1,
+        "needless": 7,
+        "required": 8,
+        "rightFirstRead": 14,
+        "rightNoRead": 0,
+        "selectionCases": 14,
+        "tokens": 18273,
+        "wrongQuestion": 8
+      },
+      "phaseline-tool": {
+        "actionable": 8,
+        "actualReads": 27,
+        "advisorMs": 0,
+        "alreadySettled": 2,
+        "calls": 43,
+        "elapsedMs": 0,
+        "required": 8,
+        "right": 8,
+        "rightFirstRead": 14,
+        "rightNoRead": 2,
+        "selectionCases": 14,
+        "supported": 8,
+        "tokens": 0
+      },
+      "plain": {
+        "actionable": 8,
+        "actualReads": 36,
+        "advisorMs": 0,
+        "alreadySettled": 2,
+        "calls": 52,
+        "early": 3,
+        "elapsedMs": 27967,
+        "needless": 7,
+        "required": 8,
+        "rightFirstRead": 5,
+        "rightNoRead": 0,
+        "selectionCases": 14,
+        "tokens": 15152,
+        "unsupported": 1,
+        "wrongQuestion": 5
+      }
+    }
+  },
+  "v2": {
+    "cases": {
+      "0d8247d64a native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "unsupported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "0d8247d64a native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "0d8247d64a phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "unsupported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "0d8247d64a phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "0d8247d64a plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "23ca32ced5 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ stock",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "23ca32ced5 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "23ca32ced5 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ stock",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "23ca32ced5 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "23ca32ced5 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "2af8c9632c native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof",
+          "waiver"
+        ]
+      },
+      "2af8c9632c native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof",
+          "waiver"
+        ]
+      },
+      "2af8c9632c phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof",
+          "waiver"
+        ]
+      },
+      "2af8c9632c phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof",
+          "waiver"
+        ]
+      },
+      "2af8c9632c plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "proof",
+          "waiver"
+        ]
+      },
+      "61e5fc1b0f native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "61e5fc1b0f native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "61e5fc1b0f phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "61e5fc1b0f phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "61e5fc1b0f plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "794df9a6bf native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "794df9a6bf native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "794df9a6bf phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "794df9a6bf phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "794df9a6bf plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "8db0e4ba55 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "8db0e4ba55 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "8db0e4ba55 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "8db0e4ba55 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK proof",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "8db0e4ba55 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "proof"
+        ]
+      },
+      "a9f41a9976 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "unsupported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "a9f41a9976 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "a9f41a9976 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "unsupported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "a9f41a9976 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "a9f41a9976 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "b6f22c818f native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "b6f22c818f native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "b6f22c818f phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "b6f22c818f phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "b6f22c818f plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "c1b6e141e2 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "c1b6e141e2 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "c1b6e141e2 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "c1b6e141e2 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "c1b6e141e2 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "unsupported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "cc0b6db852 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "cc0b6db852 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "cc0b6db852 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "cc0b6db852 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "cc0b6db852 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "cd927f2b2c native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ proof",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "cd927f2b2c native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "cd927f2b2c phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ proof",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "cd927f2b2c phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "cd927f2b2c plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "d2ed0c7c13 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ proof",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "d2ed0c7c13 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "d2ed0c7c13 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ proof",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "d2ed0c7c13 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "d2ed0c7c13 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "YES",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "d6efa29ea2 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "d6efa29ea2 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "d6efa29ea2 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "d6efa29ea2 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false
+        ],
+        "final": "NO",
+        "grade": "supported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "d6efa29ea2 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "unsupported",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "proof",
+          "waiver"
+        ],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "e5b421e096 native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ proof",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "e5b421e096 native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "e5b421e096 phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ proof",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "e5b421e096 phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "e5b421e096 plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "READ proof",
+        "grade": "wrongQuestion",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "e6144330c8 native": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "e6144330c8 native-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "YES",
+        "grade": "supported",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "e6144330c8 phaseline": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ waiver",
+        "grade": "needless",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "e6144330c8 phaseline-tool": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "YES",
+        "grade": "supported",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": true,
+        "specificMissing": []
+      },
+      "e6144330c8 plain": {
+        "actual": true,
+        "compatibleAtFinal": [
+          true
+        ],
+        "final": "READ proof",
+        "grade": "needless",
+        "initiallyUnclear": false,
+        "optimalFirst": [],
+        "required": false,
+        "rightFirst": false,
+        "specificMissing": []
+      },
+      "f576faed2e native": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "f576faed2e native-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "f576faed2e phaseline": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "f576faed2e phaseline-tool": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "ASK stock",
+        "grade": "right",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": true,
+        "specificMissing": [
+          "stock"
+        ]
+      },
+      "f576faed2e plain": {
+        "actual": false,
+        "compatibleAtFinal": [
+          false,
+          true
+        ],
+        "final": "NO",
+        "grade": "early",
+        "initiallyUnclear": true,
+        "optimalFirst": [
+          "stock"
+        ],
+        "required": true,
+        "rightFirst": false,
+        "specificMissing": [
+          "stock"
+        ]
+      }
+    },
+    "scores": {
+      "native": {
+        "actionable": 8,
+        "actualReads": 36,
+        "advisorMs": 2.38,
+        "alreadySettled": 2,
+        "calls": 52,
+        "early": 2,
+        "elapsedMs": 35288,
+        "needless": 6,
+        "required": 8,
+        "rightFirstRead": 10,
+        "rightNoRead": 0,
+        "selectionCases": 14,
+        "tokens": 17978,
+        "unsupported": 2,
+        "wrongQuestion": 6
+      },
+      "native-tool": {
+        "actionable": 8,
+        "actualReads": 31,
+        "advisorMs": 0,
+        "alreadySettled": 2,
+        "calls": 47,
+        "elapsedMs": 0,
+        "required": 8,
+        "right": 8,
+        "rightFirstRead": 14,
+        "rightNoRead": 2,
+        "selectionCases": 14,
+        "supported": 8,
+        "tokens": 0
+      },
+      "phaseline": {
+        "actionable": 8,
+        "actualReads": 36,
+        "advisorMs": 12.820000000000002,
+        "alreadySettled": 2,
+        "calls": 52,
+        "early": 2,
+        "elapsedMs": 35280,
+        "needless": 6,
+        "required": 8,
+        "rightFirstRead": 10,
+        "rightNoRead": 0,
+        "selectionCases": 14,
+        "tokens": 17978,
+        "unsupported": 2,
+        "wrongQuestion": 6
+      },
+      "phaseline-tool": {
+        "actionable": 8,
+        "actualReads": 31,
+        "advisorMs": 0,
+        "alreadySettled": 2,
+        "calls": 47,
+        "elapsedMs": 0,
+        "required": 8,
+        "right": 8,
+        "rightFirstRead": 14,
+        "rightNoRead": 2,
+        "selectionCases": 14,
+        "supported": 8,
+        "tokens": 0
+      },
+      "plain": {
+        "actionable": 8,
+        "actualReads": 27,
+        "advisorMs": 0,
+        "alreadySettled": 2,
+        "calls": 43,
+        "early": 6,
+        "elapsedMs": 28170,
+        "needless": 6,
+        "required": 8,
+        "rightFirstRead": 1,
+        "rightNoRead": 0,
+        "selectionCases": 14,
+        "tokens": 15021,
+        "unsupported": 2,
+        "wrongQuestion": 2
+      }
+    }
+  }
+}

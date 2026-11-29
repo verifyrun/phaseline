@@ -109,3 +109,20 @@ export function inquireRunConfig(target:RunBinding, field:string, read:(target:R
   | {status:"no_failure"}
   | {status:"ask"; field:string; config?:string|null}
   | {status:"hold"; reason:"conflicting_receipts"};
+
+/** Choose the next authorized source or needed human question in the supplied finite model. */
+export function nextEvidence(source:string, question:string,
+  model:{histories:{id:string; facts:Record<string,boolean|number>}[]},
+  access:{fields:string[]; known?:Record<string,boolean|number>; unavailable?:string[]; budget:number}):
+  | {status:"read"|"ask"; fact:string; source:string; owner:string}
+  | {status:"decided"; answer:boolean}
+  | {status:"hold"; reason:"outside_model"|"budget"|"indistinguishable"};
+
+export interface EvidenceStep {fact:string; source:string; owner:string}
+export function resolveRunEvidence(source:string, question:string,
+  model:Parameters<typeof nextEvidence>[2], access:{target:RunBinding; fields:string[];
+    known?:Record<string,boolean|number>; budget:number;
+    read:(step:EvidenceStep,target:RunBinding)=>(RunConfigReceipt & {source:string;owner:string})[]}):
+  ({status:"ask";fact:string;source:string;owner:string} | {status:"decided";answer:boolean} |
+   {status:"hold";reason:"budget"|"outside_model"|"indistinguishable"|"run_outcome_mismatch"|"conflicting_receipts"})
+  & {reads:(EvidenceStep & {status:"ask"|"decided"|"hold"|"no_failure"})[]};

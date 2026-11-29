@@ -26,6 +26,7 @@ jobs:
           python3 studies/producer-trace/check.py
           python3 studies/install-discovery/check.py
           python3 studies/run-config/reader_check.py
+          python3 studies/source-choice/check.py
       - name: Packaged types compile without @types/node
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
