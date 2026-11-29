@@ -21,3 +21,4 @@ export {inquireDependency} from "./npm-inquiry.mjs";
 export {inquireRunConfig} from "./run-config.mjs";
 export {nextEvidence, resolveRunEvidence} from "./evidence-choice.mjs";
 export {compileRequestForms,withRequestedChange} from "./requested-change.mjs";
+export {resolveSourceMeanings} from "./meaning-source.mjs";
