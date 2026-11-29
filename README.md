@@ -503,4 +503,17 @@ The application supplies the meaning of `send`, the possible histories and a tru
 
 ### Bind the requested edit before evaluating it
 
-On this review branch, `withRequestedChange(target, edits, host)` obtains the original request from a trusted reader. It accepts an exact, complete registered instruction or a current authenticated selection by the same actor for the same request, text, operation, attempt and edition. It then calls `host.decide(verifiedEditId)`. An unrecognized wording or a conflict returns a specific question and skips dispatch. Use immutable edit IDs within each release and execute only the verified branch. The application authenticates the readers, enforces write permissions and rechecks authorization at commit. The lower-level evidence API assumes its caller already knows which change to evaluate. [Installed example and limits](studies/requested-change/README.md) · [Current state and roadmap](ROADMAP.md)
+On this review branch, `withRequestedChange(target, edits, host)` obtains the original request from a trusted reader. It accepts a complete registered instruction, a uniquely matching registered expression, or a current authenticated selection by the same actor for the same request, text, operation, attempt and edition. It then calls `host.decide(verifiedEditId)`. An unrecognized wording or a conflict returns a specific question and skips dispatch. Use immutable edit IDs within each release and execute only the verified branch. The application authenticates the readers, enforces write permissions and rechecks authorization at commit. The lower-level evidence API assumes its caller already knows which change to evaluate. [Installed example and limits](studies/requested-change/README.md) · [Current state and roadmap](ROADMAP.md)
+
+A host can register the ways its users already describe an edit. This is a finite vocabulary. Each group lists alternatives and the full request must match. A qualification such as “except the porch” requires its own meaning or a question for the user. When complete forms overlap, an `ambiguous_text` result returns the matching edit IDs in `candidates`. A host can ask which of those changes the user meant. Scope the catalog to the choices the actor can see; the host still authorizes the selected action.
+
+```js
+import {compileRequestForms, withRequestedChange} from "@verifyrun/phaseline";
+const edits = compileRequestForms({
+  porchOn: [{words: [["turn", "switch"], ["", "the"], ["porch light"], ["on"]]}],
+  porchOff: ["Switch off the porch light."]
+}, {ignoreCase: true});
+const decision = withRequestedChange(target, edits, host);
+```
+
+Compile once per edition. Each expression allows up to 64 groups of at most 512 literal alternatives, and is matched against requests of up to 4,096 JavaScript string units. Matching splits expressions on whitespace. Plain string forms preserve spacing and punctuation. Case folding is opt-in. Host authentication, commit-time permission and delivery remain application obligations. [Independent paraphrase trial](studies/independent-paraphrases/)
