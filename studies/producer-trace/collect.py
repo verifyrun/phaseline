@@ -25,7 +25,7 @@ def first_body(repo, number, before):
     return row["title"],originals[0]["diff"],originals[0]["editedAt"]
 
 if __name__=="__main__":
-    repo="prettier/prettier-vscode"
+    repo=sys.argv[3] if len(sys.argv)>3 else "prettier/prettier-vscode"
     role={"OWNER","MEMBER","COLLABORATOR"}
     def select(i):
         if i["user"]["type"]=="Bot" or i["author_association"] in role or re.search("security|exploit|vulnerability",i["title"],re.I): return
@@ -52,8 +52,8 @@ if __name__=="__main__":
                 g=int(bool(re.search(r'\?|please (?:provide|share|post|attach|confirm|show|give)',m["body"],re.I)))
                 if groups[g]>=6:continue
                 groups[g]+=1
-                ident=hashlib.sha256(f"cold-producer-{n}".encode()).hexdigest()[:16]
-                briefs[ident]={"title":title,"body":re.sub(r'https://github\.com/prettier/prettier-vscode/issues/'+str(n)+r'(?!\d)',"[this issue]",body)}
+                ident=hashlib.sha256((f"cold-producer-{n}" if repo=="prettier/prettier-vscode" else f"{repo}/{n}").encode()).hexdigest()[:16]
+                briefs[ident]={"title":title,"body":re.sub(re.escape('https://github.com/'+repo+'/issues/')+str(n)+r'(?!\d)',"[this issue]",body)}
                 key[ident]={"issue":n,"opening_at":date,"maintainer":m,"reporter":f,"later":later}
         if scanned>=120 or min(groups)>=6:break
     out=Path(sys.argv[1])
