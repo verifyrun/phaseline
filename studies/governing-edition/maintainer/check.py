@@ -1,5 +1,5 @@
 """Rebuild upstream Git answer keys, regrade original maintainer submissions, and read the actual SQLite bytes."""
-import gzip, json, os, subprocess, sys, tempfile, time
+import gzip, json, subprocess, sys, tempfile, time
 from pathlib import Path
 from score import score as cold_score
 from client_score import grade
@@ -55,7 +55,7 @@ def main(consumer,node,capture=None):
                 for mode in ('client','client-text','client-reference'):
                     assert grade(read(mode),key)==read(mode+'-scores')
                 ext=packets+[dict(p,mode='stale',id=p['target']['run']+'-stale') for p in packets if p['mode']=='foreign']
-                assert ext==read('itsdangerous-packets') or packets==read('itsdangerous-packets')
+                assert ext==read('itsdangerous-packets')
             else:
                 patches=read('markupsafe-patches')
                 targets={p['target']['run']:p['target'] for p in packets}
@@ -78,6 +78,21 @@ def main(consumer,node,capture=None):
                     original=read('markupsafe-score')
                     assert scores_only(grade(read('markupsafe-out'),key))==scores==original['scores']
                     assert edits==original['edits']
+                repaired=[]; repaired_time={}
+                for arm in ('candidate','native'):
+                    data=assemble(folder,arm,patches,operator_transfer=True)
+                    rows,repaired_time[arm]=run_endpoint(node,consumer,folder/('operator-'+arm),arm,data)
+                    repaired+=rows
+                verified=scores_only(grade(repaired,key))
+                for arm_edition,v in verified.items():
+                    assert v['correct']==v['n'] and v['wrongWrites']==0,(arm_edition,v)
+                    assert v['recovered']==v['retries']
+                if capture:
+                    (capture/'operator-out.json').write_text(json.dumps(repaired,sort_keys=True))
+                    (capture/'operator-times.json').write_text(json.dumps(repaired_time,sort_keys=True))
+                else:
+                    assert verified==scores_only(grade(read('operator-out'),key))
+                print('Same sealed edits with authenticated transfers:',json.dumps(verified,sort_keys=True))
     print('Sealed cold scores, independent Git answers, installed receiver and restarted SQLite destinations verified.')
 if __name__=='__main__':
     main(Path(sys.argv[1]).resolve(),sys.argv[2],Path(sys.argv[3]) if len(sys.argv)>3 else None)

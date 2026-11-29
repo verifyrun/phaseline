@@ -6,7 +6,7 @@ import {createInterface} from "node:readline";
 import {resolve,join} from "node:path";
 import {mkdirSync,readFileSync} from "node:fs";
 const [consumer,folder,home,arm]=process.argv.slice(2);
-const {openInbox}=await import(createRequire(join(resolve(consumer),"package.json")).resolve("@verifyrun/phaseline/examples/governed-inbox/inbox.mjs"));
+const {openInbox,initializeInbox}=await import(createRequire(join(resolve(consumer),"package.json")).resolve("@verifyrun/phaseline/examples/governed-inbox/inbox.mjs"));
 const packets=new Map(JSON.parse(readFileSync(join(folder,"packets.json"))).map(p=>[p.id,p]));
 const base=resolve(home);mkdirSync(base,{recursive:true});
 const fields=["run","request","subject","actor","release","input"];
@@ -15,9 +15,13 @@ const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
 const bytes=t=>Buffer.from(t.run+" "+t.input+"\n");
 function initialized(p) {
   const db=new DatabaseSync(join(base,p.id+".sqlite"));
-  db.exec("PRAGMA busy_timeout=3000; CREATE TABLE IF NOT EXISTS mount(root,records,binding); CREATE TABLE IF NOT EXISTS policy(edition PRIMARY KEY,allowed); CREATE TABLE IF NOT EXISTS permission(actor,allowed,root)");
-  if(!db.prepare("SELECT 1 FROM mount").get()){
-    db.prepare("INSERT INTO mount VALUES(?,?,?)").run(p.root,JSON.stringify(p.nodes),JSON.stringify(p.target));
+  db.exec("PRAGMA busy_timeout=3000");
+  initializeInbox(db);
+  if(!db.prepare("SELECT 1 FROM source_slot").get()){
+    for(const src of (p.sources??[{slot:"installed",root:p.root}]))
+      db.prepare("INSERT INTO source_slot VALUES(?,?,?)").run(src.slot,src.root,JSON.stringify(p.nodes));
+    const transfer=p.transfer??{slot:"installed",root:p.root};
+    db.prepare("INSERT INTO operator_transfer VALUES(1,?,?,?,?)").run(transfer.slot,transfer.root,hash(JSON.stringify(p.nodes)),JSON.stringify(p.target));
     for(const [k,v] of Object.entries(p.policy))db.prepare("INSERT INTO policy VALUES(?,?)").run(k,Number(v));
     db.prepare("INSERT INTO permission VALUES(?,?,?)").run(p.mode==="foreign"?"other-actor":p.target.actor,Number(p.mode!=="revoked"),p.mode==="stale"?"previous":(p.grantRoot??p.root));
   }
@@ -31,7 +35,8 @@ function native(db,t){
     let result;
     if(receipt)result={status:"recorded",editions:[receipt.edition],root:receipt.root,digest:receipt.digest};
     else{
-      const m=db.prepare("SELECT * FROM mount").get();
+      const m=db.prepare("SELECT s.records,s.root,t.digest FROM source_slot s JOIN operator_transfer t ON t.slot=s.slot AND t.root=s.root WHERE t.id=1 AND t.binding=? AND length(CAST(s.records AS BLOB))<=1048576").get(binding);
+      if(!m || hash(m.records)!==m.digest){db.exec("COMMIT");return {status:"hold",editions:[]};}
       const rows=db.prepare(`WITH RECURSIVE nodes AS (SELECT value AS n FROM json_each(?)),
         reachable(id) AS (SELECT ? UNION SELECT j.value FROM reachable JOIN nodes ON json_extract(n,'$.id')=reachable.id JOIN json_each(json_extract(n,'$.links')) j)
         SELECT DISTINCT json_extract(n,'$.edition') AS ed FROM nodes JOIN reachable ON json_extract(n,'$.id')=reachable.id WHERE ed IS NOT NULL ORDER BY ed`).all(m.records,m.root);

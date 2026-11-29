@@ -521,3 +521,7 @@ const decision = withRequestedChange(target, edits, host);
 ```
 
 Compile once per edition. Each expression allows up to 64 groups of at most 512 literal alternatives, and is matched against requests of up to 4,096 JavaScript string units. Matching splits expressions on whitespace. Plain string forms preserve spacing and punctuation. Case folding is opt-in. Host authentication, commit-time permission and delivery remain application obligations. [Independent paraphrase trial](studies/independent-paraphrases/)
+
+### Follow a governing edition through a release change
+
+In this review branch an application can submit a bound request without specifying the edition or where to find it. The receiver follows its operator's active records, checks permission when it writes, and can recover the resulting receipt after restart. The package includes a complete SQLite example. [Consumer instructions](docs/governing-edition.md) · [Blind comparison with native Git](studies/governing-edition/README.md) · [Fresh maintainer results and limits](studies/governing-edition/maintainer/README.md)

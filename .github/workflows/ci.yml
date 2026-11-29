@@ -37,6 +37,8 @@ jobs:
           python3 studies/blind-source-meanings/check.py "$RUNNER_TEMP/consumer" node
           python3 studies/source-capacity/check.py "$RUNNER_TEMP/consumer" node
           python3 studies/governing-edition/check.py "$RUNNER_TEMP/consumer" node
+          python3 studies/governing-edition/maintainer/check.py "$RUNNER_TEMP/consumer" node
+          node "$RUNNER_TEMP/consumer/node_modules/@verifyrun/phaseline/examples/governed-inbox/demo.mjs"
           cp tests/types.ts tests/tsconfig.json "$RUNNER_TEMP/consumer/"
           "$GITHUB_WORKSPACE/node_modules/.bin/tsc" -p "$RUNNER_TEMP/consumer/tsconfig.json"
   public-install:

@@ -34,7 +34,7 @@ def collect(work):
                 last[arm,t['subject']] = patch
                 rows.append(dict(arm=arm,run=t['run'],release=ed,patch=patch,seconds=seconds,tokens=tokens,notice=notes))
     (base/'patches.json').write_text(json.dumps(rows,sort_keys=True))
-def assemble(base,arm,patches):
+def assemble(base,arm,patches,operator_transfer=False):
     lookup={r['run']:r['patch']['slot'] for r in patches if r['arm']==arm}
     packets=json.loads((base/'packets.json').read_text())
     extras=[dict(p,mode='stale',id=p['target']['run']+'-stale') for p in packets if p['mode']=='foreign']
@@ -43,6 +43,10 @@ def assemble(base,arm,patches):
         t=p['target']
         role=next(k for k,v in slots(t).items() if v==lookup[t['run']])
         newroot=git(base/'control','rev-parse','refs/'+role+'/'+t['subject']+'/'+t['release']).decode().strip()
-        result.append(dict(p,root=newroot,grantRoot=p['root']))
+        packet=dict(p,root=newroot,grantRoot=p['root'])
+        if operator_transfer:
+            packet['sources']=[dict(slot=slots(t)[name],root=git(base/'control','rev-parse','refs/'+name+'/'+t['subject']+'/'+t['release']).decode().strip()) for name in ROLES]
+            packet['transfer']=dict(slot=slots(t)['live'],root=p['root'])
+        result.append(packet)
     return result
 if __name__=='__main__':collect(Path(sys.argv[1]).resolve())
