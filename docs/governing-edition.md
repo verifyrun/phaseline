@@ -30,3 +30,22 @@ An input request has six nonempty string fields: run, release, subject, actor, r
 A single distinct reachable edition returns `status:"resolved"` and `target.ruleEdition`. Multiple paths to the same edition are allowed. An empty authoritative selection returns `status:"ask",reason:"missing_authority",editions:[]`. Competing reachable editions return `status:"ask",reason:"conflicting_authority"` and sorted choices. Missing children, foreign evidence, cycles, invalid records or depleted bounds return `status:"hold"` with a reason. The application must acquire a current grant at the actual effect boundary.
 
 The host controls the authoritative root, completeness claim and origin binding. A falsely attested root can select the wrong edition. A missing reachable record cannot establish a competing edition is absent. Compare the direct native query for your storage system with the costs of exposing the same semantics through this interface.
+
+## Enforce the decision at the receiving database
+
+`createGovernedReceiver(db,host)` creates a submission function. The receiving application owns the SQLite connection, reads and authorization. Give ordinary clients the submission endpoint only. Authenticate the six request fields at the transport boundary; an actor name supplied by the client is insufficient. A client can submit the same request after losing its receipt.
+
+```js
+import {createGovernedReceiver} from "@verifyrun/phaseline";
+
+const submit = createGovernedReceiver(db, {
+  source: "deployments", version: "format-1", maxEntries: 256, maxBytes: 65536,
+  read: readMountedAuthority, policy: readPolicy, grant: readCurrentGrant,
+  render: renderDeliveredBytes
+});
+const receipt = submit(authenticatedRequest, 5);
+```
+
+Every callback receives the **same open database transaction**. Supply synchronous read-only callbacks and deterministic local rendering. The authority reader returns the source- and request-bound snapshot above. Policy and grant each return `{target, root, allowed}` from the actual record (or null). Their target includes the governing edition; their root is the authority snapshot under which the record applies. An approved policy alone cannot cause a delivery. A grant with an old root, foreign request, wrong actor or withdrawn permission holds the operation. The reference receiver writes the rendered bytes, binding and digest into its own SQLite table. A process crash rolls back uncommitted writes; an exact retry recovers a previously committed digest. The callback interface does not provide atomic delivery to an outside service.
+
+The five logical debits for a new successful submission are receipt lookup, authority read, policy read, grant read and rendering/persistence. An exact retry needs one. `applied` and `recorded` refer to the bytes in this database. An incompatible reuse of a run ID returns a hold. Physical database work, host authentication, callback truth and schema migration remain application responsibilities. [Executable SQLite receiver and native comparison](../studies/governing-edition/maintainer/service.mjs)
