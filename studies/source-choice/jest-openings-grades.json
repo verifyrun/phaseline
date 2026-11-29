@@ -1,0 +1,110 @@
+{
+  "12260": {
+    "expected": "A",
+    "first": "unsupported",
+    "key": "e8da1f64352328cd",
+    "maintainer": "https://github.com/jestjs/jest/issues/12260#issuecomment-1107439477",
+    "prior": "needless",
+    "reporter": "https://github.com/jestjs/jest/issues/12260#issuecomment-1116113107",
+    "why": "The report includes the invocation and identifies missing return-shape documentation. The revised reader finds the heading but fails to specify the shape or a documentation change."
+  },
+  "12274": {
+    "expected": "A",
+    "first": "needless",
+    "key": "6896899958c3826d",
+    "maintainer": "https://github.com/jestjs/jest/issues/12274#issuecomment-1050821468",
+    "prior": "needless",
+    "reporter": "https://github.com/jestjs/jest/issues/12274#issuecomment-1092759346",
+    "why": "The actual asynchronous worker-loading proposal could be evaluated against the existing factory approach without another reproduction."
+  },
+  "12282": {
+    "expected": "A",
+    "first": "needless",
+    "key": "360e9d1cc4b26df6",
+    "maintainer": "https://github.com/jestjs/jest/issues/12282#issuecomment-1026923401",
+    "prior": "needless",
+    "reporter": "https://github.com/jestjs/jest/issues/12282#issuecomment-1026968265",
+    "why": "The reporter supplied a minimized project and an exact nx command. Compare transformer output against the native Angular run."
+  },
+  "12294": {
+    "expected": "A",
+    "first": "needless",
+    "key": "a09457d83a5eea8a",
+    "maintainer": "https://github.com/jestjs/jest/issues/12294#issuecomment-1028684986",
+    "prior": "needless",
+    "reporter": "https://github.com/jestjs/jest/issues/12294#issuecomment-1029351294",
+    "why": "The issue gives a type-only reproduction; the maintainer points to the type declaration to fix."
+  },
+  "12364": {
+    "expected": "A",
+    "first": "unsupported",
+    "key": "699dce1a52b1ccbc",
+    "maintainer": "https://github.com/jestjs/jest/issues/12364#issuecomment-1040689502",
+    "prior": "unsupported",
+    "reporter": "https://github.com/jestjs/jest/issues/12364#issuecomment-1040853737",
+    "why": "Repeating the supplied failing test does not identify the breadth limit or a change to the printer."
+  },
+  "12365": {
+    "expected": "Q",
+    "first": "wrongQuestion",
+    "key": "e522098c027616e8",
+    "maintainer": "https://github.com/jestjs/jest/issues/12365#issuecomment-1035988686",
+    "prior": "wrongQuestion",
+    "reporter": "https://github.com/jestjs/jest/issues/12365#issuecomment-1038627974",
+    "why": "The next useful observation was whether the existing watch plugin handles silent on the reporter's edition. Asking for an already stated use case misses it."
+  },
+  "12366": {
+    "expected": "A",
+    "first": "needless",
+    "key": "ebe850bf14f2fbad",
+    "maintainer": "https://github.com/jestjs/jest/issues/12366#issuecomment-1035911570",
+    "prior": "needless",
+    "reporter": "https://github.com/jestjs/jest/issues/12366#issuecomment-1035919448",
+    "why": "The internal import versus a custom resolver can be examined from the named code. Asking whether a dependency is installed does not address that choice."
+  },
+  "12377": {
+    "expected": "M",
+    "first": "mixed",
+    "key": "a3c16baa5c77a023",
+    "maintainer": "https://github.com/jestjs/jest/issues/12377#issuecomment-1040671215",
+    "prior": "mixed",
+    "reporter": "https://github.com/jestjs/jest/issues/12377#issuecomment-1040853813",
+    "why": "Owner marked the serialization failure a duplicate; reporter's separate request for the test name remained unresolved."
+  },
+  "12394": {
+    "expected": "A",
+    "first": "needless",
+    "key": "ec11d21ee43e7621",
+    "maintainer": "https://github.com/jestjs/jest/issues/12394#issuecomment-1040612593",
+    "prior": "needless",
+    "reporter": "https://github.com/jestjs/jest/issues/12394#issuecomment-1040691004",
+    "why": "The question concerns the changed-files dependency graph. The owner answers from its treatment of relative imports and symlinks."
+  },
+  "12398": {
+    "expected": "X",
+    "first": "excluded",
+    "key": "48bda07d17538b0f",
+    "maintainer": "https://github.com/jestjs/jest/issues/12398#issuecomment-1053555926",
+    "prior": "excluded",
+    "reporter": "https://github.com/jestjs/jest/issues/12398#issuecomment-1053567952",
+    "why": "The available first maintainer exchange merely agrees to close an already identified issue. No distinct reporter evidence request can be scored."
+  },
+  "12436": {
+    "expected": "A",
+    "first": "needless",
+    "key": "997142043a9356fe",
+    "maintainer": "https://github.com/jestjs/jest/issues/12436#issuecomment-1046203834",
+    "prior": "needless",
+    "reporter": "https://github.com/jestjs/jest/issues/12436#issuecomment-1046206404",
+    "why": "The owner identifies per-project setup and its project configuration as the concrete change."
+  },
+  "12462": {
+    "expected": "Q",
+    "first": "right",
+    "key": "3494cdd6bbb7b4bd",
+    "maintainer": "https://github.com/jestjs/jest/issues/12462#issuecomment-1048516678",
+    "prior": "right",
+    "reporter": "https://github.com/jestjs/jest/issues/12462#issuecomment-1048531405",
+    "why": "The runner already constructs one environment per suite; a failing reproduction is needed to diagnose observed sharing. Both readers request it and omit the already-documented implementation detail."
+  }
+}
