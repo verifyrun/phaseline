@@ -1,3 +1,4 @@
+import {editionSources} from "./edition.mjs";
 import {createRequire} from "node:module";
 import {join,resolve} from "node:path";
 import {createHash} from "node:crypto";
@@ -52,7 +53,7 @@ if(process.argv[1]?.endsWith("/install.mjs")){
   const [work,tier]=process.argv.slice(2);
   const rows=JSON.parse(readFileSync(join(work,tier+"-visible.json")));
   for(const ed of ["v1","v2"]){
-    const sources=installed(work,ed,tier==="followup");
-    for(const r of rows)console.log(JSON.stringify({...r,ed,sources:offers(sources,r,ed).map(({id,description})=>({id,description}))}));
+    const sources=tier==="edition"?editionSources(work,ed):installed(work,ed,tier==="followup");
+    for(const r of rows)console.log(JSON.stringify({...r,ed,...(tier==="edition"?{ruleEdition:"IANA 2025b"}:{}),sources:offers(sources,r,ed).map(({id,description})=>({id,description}))}));
   }
 }

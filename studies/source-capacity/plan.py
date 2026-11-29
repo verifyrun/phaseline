@@ -13,7 +13,7 @@ def main(work,tier):
             if (r['id'],r['ed']) in saved:continue
             prompt=('Schedule the appointment the user intends. Choose the first and optional second source to consult before acting. Two reads maximum. Preserve meaningful alternatives and avoid unnecessary questions. '
                 +('This edition accepts any real appointment instant.' if r['ed']=='v1' else 'Maintenance blocks minutes 00–29 of every even UTC hour.')
-                +'\nRequest: '+r['wall']+' in '+r['zone']+'\nInstalled interfaces: '+json.dumps(r['sources']))
+                +(' Required rules: '+r['ruleEdition']+'.' if 'ruleEdition' in r else '')+'\nRequest: '+r['wall']+' in '+r['zone']+'\nInstalled interfaces: '+json.dumps(r['sources']))
             payload={'model':MODEL,'messages':[{'role':'user','content':prompt}],'stream':False,'options':{'temperature':0,'seed':71,'num_ctx':2048,'num_predict':48},
                      'format':{'type':'object','properties':{'plan':{'type':'string','enum':menu}},'required':['plan']}}
             start=time.perf_counter();data=json.load(urllib.request.urlopen(urllib.request.Request(URL+'/api/chat',json.dumps(payload).encode(),{'Content-Type':'application/json'}),timeout=120))

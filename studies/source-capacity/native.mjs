@@ -1,7 +1,8 @@
 // Independent native application: choose a destination-specific exhaustive reader and directly grade its returned slots.
 import assert from "node:assert/strict";
 export function native(target,offers,preference,budget,read,allowed){
-  const rows=offers.filter(s=>s.permitted && s.release===target.release && s.subject===target.subject && s.cost<=budget);
+  if(Object.hasOwn(target,"ruleEdition") && !target.ruleEdition)return ["hold",[]];
+  const rows=offers.filter(s=>s.ruleEdition===target.ruleEdition && s.permitted && s.release===target.release && s.subject===target.subject && s.cost<=budget);
   const rank=id=>preference.includes(id)?preference.indexOf(id):preference.length;
   rows.sort((a,b)=>Number(b.coverage==="complete")-Number(a.coverage==="complete") || a.cost-b.cost || rank(a.id)-rank(b.id) || a.id.localeCompare(b.id));
   let exact=null;
@@ -10,7 +11,7 @@ export function native(target,offers,preference,budget,read,allowed){
     if(s.cost>budget)continue;
     budget-=s.cost;
     const v=read(s,target);
-    if(!v || v.version!==s.version || v.source!==s.id || Object.keys(target).some(k=>v.target[k]!==target[k]))return ["hold",[]];
+    if(!v || v.ruleEdition!==target.ruleEdition || v.version!==s.version || v.source!==s.id || Object.keys(target).some(k=>v.target[k]!==target[k]))return ["hold",[]];
     if(v.status!=="ok")continue;
     for(const x of v.values)seen.add(x);
     if(s.coverage==="complete" && v.coverage==="complete"){

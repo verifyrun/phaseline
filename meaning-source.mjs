@@ -9,14 +9,16 @@ export function resolveSourceMeanings(target, sources, {budget, preference=[], r
       !Number.isSafeInteger(budget) || budget<0 || !Array.isArray(preference) ||
       !preference.every(named) || new Set(preference).size!==preference.length ||
       typeof read!=="function" || typeof eligible!=="function") throw TypeError("Invalid request or source access.");
-  const bound=Object.freeze(Object.fromEntries(bindingFields.map(k=>[k,target[k]])));
+  if(!named(target.ruleEdition))
+    return {coverage:"unknown",reason:"missing_rule_edition",values:[],spent:0,reads:[]};
+  const bound=Object.freeze({...Object.fromEntries(bindingFields.map(k=>[k,target[k]])),ruleEdition:target.ruleEdition});
   const rank=new Map(preference.map((id,i)=>[id,i])), ids=new Set(), offers=[];
   for (const s of sources) {
     if (!s || ![s.id,s.subject,s.release,s.version].every(named) || ids.has(s.id) || !coverage(s.coverage) ||
         typeof s.permitted!=="boolean" || !Number.isSafeInteger(s.cost) || s.cost<=0) throw TypeError("Invalid versioned source.");
     ids.add(s.id);
-    if (s.permitted && s.release===bound.release && s.subject===bound.subject && s.cost<=budget)
-      offers.push(Object.freeze({id:s.id,subject:s.subject,release:s.release,version:s.version,cost:s.cost,coverage:s.coverage}));
+    if (s.permitted && s.ruleEdition===bound.ruleEdition && s.release===bound.release && s.subject===bound.subject && s.cost<=budget)
+      offers.push(Object.freeze({id:s.id,ruleEdition:s.ruleEdition,subject:s.subject,release:s.release,version:s.version,cost:s.cost,coverage:s.coverage}));
   }
   offers.sort((a,b)=>Number(b.coverage==="complete")-Number(a.coverage==="complete") || a.cost-b.cost ||
     (rank.get(a.id)??rank.size)-(rank.get(b.id)??rank.size) || a.id.localeCompare(b.id));
@@ -27,7 +29,7 @@ export function resolveSourceMeanings(target, sources, {budget, preference=[], r
     if (s.cost>budget-spent) continue;
     spent+=s.cost;reads.push(s.id);
     const receipt=read(s,bound);
-    if (!receipt || receipt.source!==s.id || receipt.version!==s.version ||
+    if (!receipt || receipt.source!==s.id || receipt.version!==s.version || receipt.ruleEdition!==bound.ruleEdition || receipt.target?.ruleEdition!==bound.ruleEdition ||
         !bindingFields.every(k=>receipt.target?.[k]===bound[k])) return unknown("foreign_receipt");
     if (receipt.status==="unavailable") continue;
     if (receipt.status!=="ok" || !coverage(receipt.coverage) || !Array.isArray(receipt.values) ||

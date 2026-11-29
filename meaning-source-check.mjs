@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import {resolveSourceMeanings} from "./index.mjs";
-const target={run:"1",request:"order",actor:"staff",subject:"delivery",release:"v2",input:"original"};
-const source=(id,coverage,more={})=>({id,coverage,subject:"delivery",release:"v2",version:"2",permitted:true,cost:1,...more});
+const target={run:"1",ruleEdition:"handbook-12",request:"order",actor:"staff",subject:"delivery",release:"v2",input:"original"};
+const source=(id,coverage,more={})=>({id,coverage,ruleEdition:"handbook-12",subject:"delivery",release:"v2",version:"2",permitted:true,cost:1,...more});
 const w=source("A","witness"),c=source("B","complete");
 function execute(sources,data,custom={}){
   const logs=[];
   const result=resolveSourceMeanings(target,sources,{budget:2,preference:["A","B"],eligible:x=>x!=="closed",
-    read(s,t){logs.push(s.id);return {source:s.id,version:s.version,target:t,status:"ok",coverage:s.coverage,values:[],...data[s.id]};},...custom});
+    read(s,t){logs.push(s.id);return {source:s.id,ruleEdition:s.ruleEdition,version:s.version,target:t,status:"ok",coverage:s.coverage,values:[],...data[s.id]};},...custom});
   return [result,logs];
 }
 let [r,reads]=execute([w,c],{A:{values:["first"]},B:{values:["first","second"]}});
@@ -53,3 +53,7 @@ for(let mask=0;mask<8;mask++){
 const report=world=>execute([c,w],{B:{values:[world[0]]},A:{values:[world[0]]}})[0];
 assert.deepEqual(report(["x"]),report(["x","y"]));
 assert.equal(report(["x","y"]).coverage,"complete");
+
+assert.equal(execute([{...c,ruleEdition:"other"}],{})[0].spent,0);
+assert.equal(execute([c],{B:{ruleEdition:"other"}})[0].reason,"foreign_receipt");
+assert.equal(resolveSourceMeanings({...target,ruleEdition:undefined},[c],{budget:1,read(){assert.fail("access before choosing a rule edition");}}).reason,"missing_rule_edition");

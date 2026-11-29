@@ -17,15 +17,15 @@ for(const release of ["v1","v2"]){
   // The upgraded endpoint replaces the former autocomplete identifier.
   const full=release==="v1"?"directory":"lookup",suggest=release==="v1"?"lookup":"directory";
   for(const name of names){
-    const target={run:release+"-"+name,request:name,input:name,release,subject:"city directory",actor:"operator"};
-    const offers=[full,suggest].map(id=>({id,subject:target.subject,release,version:release,cost:1,permitted:true,coverage:id===full?"complete":"witness"}));
+    const target={run:release+"-"+name,request:name,input:name,ruleEdition:"GeoNames-geonamescache-3.0.0",release,subject:"city directory",actor:"operator"};
+    const offers=[full,suggest].map(id=>({id,ruleEdition:target.ruleEdition,subject:target.subject,release,version:release,cost:1,permitted:true,coverage:id===full?"complete":"witness"}));
     const allowed=value=>release==="v1" || value.startsWith("US:");
     for(const arm of ["phaseline","native"]){
       const reads=[];
       function read(source,target){
         reads.push(source.id);
         const rows=(source.id===full?all:top).all(name);
-        return {source:source.id,target,version:release,status:"ok",coverage:source.coverage,values:rows.map(r=>r.value)};
+        return {source:source.id,ruleEdition:source.ruleEdition,target,version:release,status:"ok",coverage:source.coverage,values:rows.map(r=>r.value)};
       }
       const args=[target,offers,[suggest,full],2,read,allowed];
       const action=arm==="native"?native(...args):checked(api,...args);

@@ -15,7 +15,7 @@ export function previous(api,target,sources,plan,budget,read,eligible){
   const witnessed=new Set();
   for(const id of plan){
     const s=sources.find(s=>s.id===id);
-    if(!s?.permitted || s.release!==target.release || s.subject!==target.subject || s.cost>budget)continue;
+    if(!s?.permitted || s.ruleEdition!==target.ruleEdition || s.release!==target.release || s.subject!==target.subject || s.cost>budget)continue;
     budget-=s.cost;const r=read(s,target);
     if(r.status!=="ok")continue;
     for(const v of r.values)witnessed.add(v);
