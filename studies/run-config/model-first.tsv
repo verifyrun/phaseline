@@ -1,0 +1,24 @@
+14edad0c2388a68f	advance	Customize the terminal summary for skipped reports. Use the skipped item's stored description and location when formatting that summary.
+3487192a7a1a17fb	advance	Store the object on your registered plugin and read it in pytest_generate_tests through metafunc.config.pluginmanager to parametrize during collection.
+4b6965c097521562	advance	Use the lowercase xfail marker in the supplied example, then check whether an expected failure still emits the assertion warning.
+5d070de26328f920	advance	Check the proposed selected count against collected minus deselected using one filtered and one unfiltered run before accepting the display change.
+767f5e89402c334e	advance	Remove the fixture decorator from the sessionstart hook, or rename it as an ordinary autouse fixture. The hook name makes the framework call the decorated function.
+85589fa3782ac599	advance	Use pytest_generate_tests to parametrize the requested YAML-backed argument at collection, loading the sibling file only for tests requesting it.
+b06f546573a6fce7	advance	Disable the flaky plugin for one run and compare. Its call_runtest_hook in the supplied traceback calls a pytest constructor with the older signature.
+cbe12746700de653	advance	Parametrize the six concrete cases at collection. Looking up a fixture dynamically during execution cannot schedule additional test items.
+e8aff83f5ba8911b	advance	Extend the approx failure output to print the mismatching index, actual value and allowed tolerance. The supplied list already has a known mismatching element.
+e8b5c33e6d3e2eb9	advance	Update pytest-cov to a version using the new marker API, or pin the previous pytest while migrating. The traceback identifies the plugin calling get_marker.
+f008f373e02f5efc	ask	What do you need to attribute to the module or class separately from the test item whose setup is being reported?
+fbd87cdaa2b3845c	excluded	Native crash sample. Exclude from the scored comparison in all arms. No report code executed.
+18f0d5261c3be775	ask	How does that proxy enter the namespace pytest inspects at collection? Show the import or fixture reference connecting it to the collected test.
+23b76c0cbc0fdde7	advance	Compare native warnings.warn(1) with the same call inside pytest.warns on the named release. Preserve its native type validation inside the recording context.
+5e02d16ff28a057b	advance	Use monkeypatch.delitem(sys.modules, "foo", raising=False) before the second import. Check restoration after the fixture ends.
+67c8c7c8bfa4556d	advance	Add a static version to project metadata in the tutorial and exercise its editable installation in an empty project.
+6ad2116a55e78563	advance	Use the supplied option parser with a 396-character value. Check why that value reached file selection as a positional path.
+72bff5c7cb7bd330	advance	Repeat with the missing tests directory present. Inspect the directory fallback when no testpaths match and its interaction with python_files.
+7653a3b9bb87a7a8	advance	Update the installed xdist 1.27.0 to a pytest-7-compatible version and compare the same two-worker invocation.
+80848f4e34eb3a0a	advance	Clarify that --lfnf controls empty-cache behavior for --lf. Check the help text against the two supplied invocations.
+8f32ee5960df8b08	advance	Add a formatter case with a long skip reason and a narrow terminal. Calculate the remaining width modulo terminal columns for the percentage.
+ab2c410106fad375	advance	Compare the module name used for the test import with the sys.modules entry before initialization. Reject loading the same file under a second name.
+e0b85ba3bbbf3082	ask	Does the same worker hang on that Mac when called directly from Python with pytest and its plugins absent?
+fc69d5f3913f3f92	ask	Which exact Python patch release produced the failing CI job, and which patch release passed?
