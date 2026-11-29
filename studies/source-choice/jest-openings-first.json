@@ -1,6 +1,11 @@
 {
   "3494cdd6bbb7b4bd": {
     "asOf": "2022-02-22T21:33:22Z",
+    "branch11": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
     "new": {
       "action": "ask",
       "field": "reproduction",
@@ -15,6 +20,11 @@
   },
   "360e9d1cc4b26df6": {
     "asOf": "2022-01-31T10:05:25Z",
+    "branch11": {
+      "action": "ask",
+      "field": "invocation",
+      "step": "What exact command and arguments produced this result?"
+    },
     "new": {
       "action": "ask",
       "field": "invocation",
@@ -29,6 +39,11 @@
   },
   "48bda07d17538b0f": {
     "asOf": "2022-02-15T19:06:54Z",
+    "branch11": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
     "new": {
       "action": "ask",
       "field": "reproduction",
@@ -43,6 +58,11 @@
   },
   "6896899958c3826d": {
     "asOf": "2022-01-28T14:34:08Z",
+    "branch11": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
     "new": {
       "action": "ask",
       "field": "reproduction",
@@ -57,6 +77,13 @@
   },
   "699dce1a52b1ccbc": {
     "asOf": "2022-02-10T21:56:22Z",
+    "branch11": {
+      "action": "advance",
+      "evidence": {
+        "opening": "it('will crash', () => {"
+      },
+      "step": "Reproduce the supplied test and compare its observed result with the expected behavior."
+    },
     "new": {
       "action": "advance",
       "evidence": {
@@ -75,6 +102,11 @@
   },
   "997142043a9356fe": {
     "asOf": "2022-02-19T10:13:55Z",
+    "branch11": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
     "new": {
       "action": "ask",
       "field": "reproduction",
@@ -89,6 +121,11 @@
   },
   "a09457d83a5eea8a": {
     "asOf": "2022-02-02T16:47:19Z",
+    "branch11": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
     "new": {
       "action": "ask",
       "field": "reproduction",
@@ -103,6 +140,11 @@
   },
   "a3c16baa5c77a023": {
     "asOf": "2022-02-12T15:15:58Z",
+    "branch11": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
     "new": {
       "action": "ask",
       "field": "reproduction",
@@ -117,6 +159,11 @@
   },
   "e522098c027616e8": {
     "asOf": "2022-02-10T23:23:59Z",
+    "branch11": {
+      "action": "ask",
+      "field": "use_case",
+      "step": "Which concrete use case needs this change, and what can the current API not express?"
+    },
     "new": {
       "action": "ask",
       "field": "use_case",
@@ -131,6 +178,11 @@
   },
   "e8da1f64352328cd": {
     "asOf": "2022-01-20T16:01:47Z",
+    "branch11": {
+      "action": "ask",
+      "field": "invocation",
+      "step": "What exact command and arguments produced this result?"
+    },
     "new": {
       "action": "advance",
       "evidence": {
@@ -148,6 +200,11 @@
   },
   "ebe850bf14f2fbad": {
     "asOf": "2022-02-11T00:22:45Z",
+    "branch11": {
+      "action": "ask",
+      "field": "actual_install",
+      "step": "Does the affected project's installed tree contain source-map-support? Please show the installed dependency in that workspace."
+    },
     "new": {
       "action": "ask",
       "field": "actual_install",
@@ -162,6 +219,11 @@
   },
   "ec11d21ee43e7621": {
     "asOf": "2022-02-15T13:46:30Z",
+    "branch11": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "What is the smallest runnable test that reproduces the hang or timeout?"
+    },
     "new": {
       "action": "ask",
       "field": "reproduction",
