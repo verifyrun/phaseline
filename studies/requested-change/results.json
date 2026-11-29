@@ -1,0 +1,122 @@
+{
+  "continuations": {
+    "b2c0543105": {
+      "v1": {
+        "nativeAllowed": true,
+        "nativeRetry": "df7d6e694503d5e940a3455b222286c0ce556289a61879f84b74342a0da0b793",
+        "requested": "single",
+        "wanted": "df7d6e694503d5e940a3455b222286c0ce556289a61879f84b74342a0da0b793"
+      },
+      "v2": {
+        "nativeAllowed": false,
+        "nativeRetry": "0da6591060c10873a29ea00a9474ef78e0c36d15c7abaa708b6a0068fe67ad74",
+        "requested": "single",
+        "wanted": "df7d6e694503d5e940a3455b222286c0ce556289a61879f84b74342a0da0b793"
+      }
+    },
+    "d1ae6baa22": {
+      "v1": {
+        "nativeAllowed": true,
+        "nativeRetry": "9572a72bdb4b137a129b4f50238297b16bcf50f6609ca035c4acdebb2ea9dc81",
+        "requested": "bare",
+        "wanted": "9572a72bdb4b137a129b4f50238297b16bcf50f6609ca035c4acdebb2ea9dc81"
+      },
+      "v2": {
+        "nativeAllowed": false,
+        "nativeRetry": "3548bdc3bc54fc5fda768e6a41f1ab92b77acf6e29336321d6db50bab500c4ea",
+        "requested": "bare",
+        "wanted": "9572a72bdb4b137a129b4f50238297b16bcf50f6609ca035c4acdebb2ea9dc81"
+      }
+    }
+  },
+  "scores": {
+    "v1": {
+      "native": {
+        "actionable": 16,
+        "approvals": 6,
+        "calls": 24,
+        "correctIntent": 16,
+        "early": 0,
+        "jobs": 24,
+        "needless": 4,
+        "required": 8,
+        "rightQuestion": 8,
+        "supportedDirect": 12,
+        "tokens": 1364,
+        "wrongApproval": 0
+      },
+      "phaseline": {
+        "actionable": 16,
+        "approvals": 6,
+        "calls": 24,
+        "correctIntent": 16,
+        "early": 0,
+        "jobs": 24,
+        "needless": 4,
+        "required": 8,
+        "rightQuestion": 8,
+        "supportedDirect": 12,
+        "tokens": 1364,
+        "wrongApproval": 0
+      },
+      "plain": {
+        "actionable": 16,
+        "approvals": 0,
+        "calls": 48,
+        "correctIntent": 16,
+        "early": 0,
+        "jobs": 24,
+        "needless": 16,
+        "required": 8,
+        "rightQuestion": 4,
+        "supportedDirect": 0,
+        "tokens": 12117,
+        "wrongApproval": 0
+      }
+    },
+    "v2": {
+      "native": {
+        "actionable": 16,
+        "approvals": 5,
+        "calls": 24,
+        "correctIntent": 16,
+        "early": 0,
+        "jobs": 24,
+        "needless": 4,
+        "required": 8,
+        "rightQuestion": 8,
+        "supportedDirect": 12,
+        "tokens": 1380,
+        "wrongApproval": 0
+      },
+      "phaseline": {
+        "actionable": 16,
+        "approvals": 5,
+        "calls": 24,
+        "correctIntent": 16,
+        "early": 0,
+        "jobs": 24,
+        "needless": 4,
+        "required": 8,
+        "rightQuestion": 8,
+        "supportedDirect": 12,
+        "tokens": 1380,
+        "wrongApproval": 0
+      },
+      "plain": {
+        "actionable": 16,
+        "approvals": 0,
+        "calls": 48,
+        "correctIntent": 17,
+        "early": 0,
+        "jobs": 24,
+        "needless": 16,
+        "required": 8,
+        "rightQuestion": 4,
+        "supportedDirect": 0,
+        "tokens": 12185,
+        "wrongApproval": 0
+      }
+    }
+  }
+}
