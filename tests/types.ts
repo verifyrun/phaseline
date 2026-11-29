@@ -25,3 +25,8 @@ const routed = resolveRunEvidence("fact s from press.ok owner press\nguarantee s
   {histories:[{id:"1",facts:{s:true}}]}, {target:binding,fields:["s"],budget:1,
   read:(step,t)=>[{...t,owner:step.owner,source:step.source,outcome:"failed",config:null,values:{s:true}}]});
 if (routed.status==="decided") void routed.answer;
+import {withRequestedChange} from "@verifyrun/phaseline";
+const verified=withRequestedChange({...binding,actor:"editor",request:"r1"},{paper:["Allocate paper."]},{
+  readRequest:t=>({...t,text:"Allocate paper."}),readSelections:()=>[],decide:edit=>edit==="paper"
+});
+if (verified.status==="bound") {const answer:boolean=verified.result; void answer;}
