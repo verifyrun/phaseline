@@ -2,6 +2,7 @@ import json,sys,time
 from pathlib import Path
 
 def decide(packet):
+    if packet.get('established') is False:return ['hold',[]]
     reads=packet['reads']
     if {r['source'] for r in reads}!={'calendar','intake'} or not all(r['dates'] for r in reads):
         return ['hold',[]]

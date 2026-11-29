@@ -6,6 +6,7 @@ const [work,tier]=process.argv.slice(2);
 const require=createRequire(join(resolve(work),"installed/package.json"));
 const {compileRequestForms,withRequestedChange}=await import(require.resolve("@verifyrun/phaseline"));
 function decide(row){
+  if(row.established===false)return ["hold",[]];
   const sources=new Map(row.reads.map(r=>[r.source,r.dates]));
   if(["calendar","intake"].some(k=>!sources.get(k)?.length))return ["hold",[]];
   const edits={};
