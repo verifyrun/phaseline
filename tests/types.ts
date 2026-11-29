@@ -20,3 +20,8 @@ const actual = inquireRunConfig(binding, "timeout", target => [
   {...target, outcome:"failed", config:"runner.ini", values:{timeout:0}}
 ]);
 if (actual.status === "decided") void actual.value;
+import {resolveRunEvidence} from "@verifyrun/phaseline";
+const routed = resolveRunEvidence("fact s from press.ok owner press\nguarantee send when s","send",
+  {histories:[{id:"1",facts:{s:true}}]}, {target:binding,fields:["s"],budget:1,
+  read:(step,t)=>[{...t,owner:step.owner,source:step.source,outcome:"failed",config:null,values:{s:true}}]});
+if (routed.status==="decided") void routed.answer;

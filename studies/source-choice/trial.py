@@ -37,10 +37,10 @@ def native(db,known,missing,budget):
     return "READ "+cheapest(outcomes,local)[1] if budget else "HOLD"
 
 TOKENS=["YES","NO","HOLD"]+[t+" "+f for t in ["ASK","READ"] for f in F]
-def model(prompt):
+def model(prompt, actions=TOKENS):
     options={"temperature":0,"seed":71,"num_ctx":2048,"num_predict":48}
     payload={"model":MODEL,"stream":False,"messages":[{"role":"user","content":prompt}],
-             "format":{"type":"object","properties":{"action":{"type":"string","enum":TOKENS}},"required":["action"]},"options":options,"keep_alive":"5m"}
+             "format":{"type":"object","properties":{"action":{"type":"string","enum":actions}},"required":["action"]},"options":options,"keep_alive":"5m"}
     q=urllib.request.Request(URL+"/api/chat",json.dumps(payload).encode(),{"Content-Type":"application/json"})
     out=json.load(urllib.request.urlopen(q,timeout=90))
     try:a=json.loads(out["message"]["content"])["action"]
@@ -61,7 +61,9 @@ def main():
             folder=work/edition;packets=read(folder/"visible.json");table=read(folder/"table.json")
             # Only the public native truth table, never the actual job's retry.
             catalog={tuple(r[k] for k in F):r["answer"] for r in table}
-            order=list(itertools.product(range(len(packets)),("plain","phaseline","native")));random.Random(1203).shuffle(order)
+            interpreted=read(folder/"interpreted.json") if (folder/"interpreted.json").exists() else None
+            arms=("plain",) if interpreted is not None else ("plain","phaseline","native")
+            order=list(itertools.product(range(len(packets)),arms));random.Random(1203).shuffle(order)
             dest=folder/"sealed.jsonl"
             previous=[json.loads(l) for l in dest.read_text().splitlines()] if dest.exists() else []
             completed={(r["run"],r["arm"]) for r in previous}
@@ -69,7 +71,11 @@ def main():
                 for i,arm in order:
                     p=packets[i]
                     if (p["run"],arm) in completed:continue
-                    change=p["change"]; known=dict(p["known"]); missing=[];history=[];calls=[];tool_ms=0
+                    change=interpreted[p["run"]]["change"] if interpreted is not None else p["change"]
+                    if change not in F:
+                        writer.write(json.dumps(dict(arm=arm,run=p["run"],calls=[{"action":"ASK intent"}],reads=[]))+"\n")
+                        continue
+                    known=dict(p["known"]); missing=[];history=[];calls=[];tool_ms=0
                     states=[{**dict(zip(F,key)),"retry":catalog[tuple(True if f==change else v for f,v in zip(F,key))]} for key,answer in catalog.items() if not answer]
                     start=time.monotonic();db=native_db(states) if arm=="native" else None
                     for turn in range(4):

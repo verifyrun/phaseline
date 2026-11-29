@@ -117,3 +117,12 @@ export function nextEvidence(source:string, question:string,
   | {status:"read"|"ask"; fact:string; source:string; owner:string}
   | {status:"decided"; answer:boolean}
   | {status:"hold"; reason:"outside_model"|"budget"|"indistinguishable"};
+
+export interface EvidenceStep {fact:string; source:string; owner:string}
+export function resolveRunEvidence(source:string, question:string,
+  model:Parameters<typeof nextEvidence>[2], access:{target:RunBinding; fields:string[];
+    known?:Record<string,boolean|number>; budget:number;
+    read:(step:EvidenceStep,target:RunBinding)=>(RunConfigReceipt & {source:string;owner:string})[]}):
+  ({status:"ask";fact:string;source:string;owner:string} | {status:"decided";answer:boolean} |
+   {status:"hold";reason:"budget"|"outside_model"|"indistinguishable"|"run_outcome_mismatch"|"conflicting_receipts"})
+  & {reads:(EvidenceStep & {status:"ask"|"decided"|"hold"|"no_failure"})[]};

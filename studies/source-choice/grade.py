@@ -60,10 +60,22 @@ def main():
         actual={t["title"]:t["status"]=="passed" for suite in jr["testResults"] for t in suite["assertionResults"]}
         assert len(actual)==32 and all(not actual[k+" original"] for k in p)
         trials=[json.loads(l) for l in (folder/"sealed.jsonl").read_text().splitlines()]+json.load(open(folder/"direct.json"))
-        assert len({(r["arm"],r["run"]) for r in trials})==80
+        parsed=json.load(open(folder/"interpreted.json")) if (folder/"interpreted.json").exists() else None
+        expected=({"plain","phaseline-tool","native-tool"} if parsed is not None else
+                  {"plain","phaseline","native","phaseline-tool","native-tool"})
+        assert len(trials)==len(expected)*len(p)
+        assert {(r["arm"],r["run"]) for r in trials}==set(itertools.product(expected,p))
         counts=defaultdict(Counter);cases={}
         for t in trials:
             run=t["run"];s=grade(p[run],t,actual[run+" retry"]);cases[run+" "+t["arm"]]=s;c=counts[t["arm"]]
+            if parsed is not None:
+                intent=parsed[run]
+                matches=intent["change"]==p[run]["change"]
+                c["intentCorrect"]+=int(matches)
+                if not matches and s["grade"] in ("right","supported"):
+                    s["grade"]="wrongIntent"
+                c["modelCalls"]+=1+sum("eval_count" in m for m in t["calls"])
+                c["tokens"]+=intent["prompt_eval_count"]+intent["eval_count"]
             c["required" if s["required"] else "actionable"]+=1;c[s["grade"]]+=1
             if s["initiallyUnclear"]:
                 c["selectionCases"]+=1;c["rightFirstRead"]+=int(s["rightFirst"])

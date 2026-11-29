@@ -11,10 +11,21 @@ try:
     for ed in ("v1","v2"):
         base=work/ed;table=read(base/"table.json");cal={tuple(r[f] for f in F):r["answer"] for r in table}
         results=[]
+        parsed=read(base/"interpreted.json") if (base/"interpreted.json").exists() else None
         for p in read(base/"visible.json"):
-            states=[{**dict(zip(F,k)),"retry":cal[tuple(True if f==p["change"] else v for f,v in zip(F,k))]} for k,ok in cal.items() if not ok]
+            change=parsed[p["run"]]["change"] if parsed is not None else p["change"]
+            target={"run":p["run"],"release":ed,"subject":p["job"]}
+            states=[{**dict(zip(F,k)),"retry":cal[tuple(True if f==change else v for f,v in zip(F,k))]} for k,ok in cal.items() if not ok]
             for arm in ("phaseline-tool","native-tool"):
                 known=dict(p["known"]);missing=[];calls=[];used=[]
+                if change not in F:
+                    results.append(dict(arm=arm,run=p["run"],calls=[{"action":"ASK intent"}],reads=[]))
+                    continue
+                if parsed is not None and arm=="phaseline-tool":
+                    answer=pl(dict(operation="resolve",states=states,target=target,known=known,logs=p["logs"]))
+                    calls=[{"action":"READ "+f} for f in answer["reads"]]+[{"action":answer["final"]}]
+                    results.append(dict(arm=arm,run=p["run"],calls=calls,reads=answer["reads"]))
+                    continue
                 with native_db(states) as db:
                     for turn in range(4):
                         action=pl(dict(states=states,known=known,missing=missing,budget=3-turn)) if arm=="phaseline-tool" else native(db,known,missing,3-turn)

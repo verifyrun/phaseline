@@ -13,3 +13,17 @@ assert.equal(choose({b:true},["a"]).fact,"a");
 assert.equal(choose({a:true},[],0).reason,"budget");
 assert.throws(()=>choose({a:"true"}));
 assert.throws(()=>choose({},["bogus"]));
+
+const {resolveRunEvidence}=await import("./index.mjs");
+const target={run:"7",release:"v2",subject:"print"};
+const receipts=step=>[{...target,outcome:"failed",config:"press.cfg",...step,values:{[step.fact]:false}}];
+const run=(read,known={})=>resolveRunEvidence(source,"ship",model,{target,fields:["a","b"],known,budget:2,read});
+assert.equal(run(receipts).answer,false);
+assert.equal(run(step=>step.fact==="a"?[]:receipts(step)).answer,false);
+const absent=run(step=>receipts(step).map(r=>({...r,owner:"other"})));
+assert.equal(absent.status,"ask");
+assert.equal(absent.reads.length,2);
+assert.equal(run(step=>receipts(step).map(r=>({...r,run:"stale"}))).status,"ask");
+assert.equal(run(step=>receipts(step).map(r=>({...r,outcome:"passed"}))).reason,"run_outcome_mismatch");
+assert.equal(run(step=>[...receipts(step),{...receipts(step)[0],values:{[step.fact]:true}}]).reason,"conflicting_receipts");
+assert.equal(run(()=>{throw Error("must not read")},{a:false}).answer,false);

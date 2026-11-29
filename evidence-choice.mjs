@@ -1,4 +1,5 @@
 import {readEdition, evaluate, validObservation} from "./contract-language.mjs";
+import {inquireRunConfig} from "./run-config.mjs";
 import {analyze} from "./inquiry.mjs";
 import {groupBy, observationPlanner} from "./observation-plan.mjs";
 
@@ -8,6 +9,7 @@ export function nextEvidence(source, question, model, {fields, known={}, unavail
   if (!edition.rules.has(question) || !Array.isArray(fields) || fields.length > 12 ||
       new Set(fields).size !== fields.length || !fields.every(f => edition.bindings.has(f)) ||
       !known || typeof known !== "object" || Array.isArray(known) || !Array.isArray(unavailable) ||
+      new Set(unavailable).size !== unavailable.length || unavailable.length > fields.length ||
       !unavailable.every(f => fields.includes(f) && !Object.hasOwn(known,f)) ||
       !Number.isSafeInteger(budget) || budget < 0) throw TypeError("Invalid inquiry or evidence access.");
   const observed = Object.entries(known);
@@ -40,4 +42,25 @@ export function nextEvidence(source, question, model, {fields, known={}, unavail
   const result=rows[0].answer;
   if (typeof result==="boolean") return {status:"decided",answer:result};
   return result ? step("ask",result) : {status:"hold",reason:"indistinguishable"};
+}
+
+// Complete the read loop inside the decision boundary. A later chat turn cannot override the result here.
+export function resolveRunEvidence(source, question, model, {target, fields, known={}, budget, read}) {
+  if (typeof read !== "function" || !target || !["run","release","subject"].every(k=>
+    typeof target[k]==="string" && target[k].trim())) throw TypeError("Supply an identified failed run and an authorized source reader.");
+  const observed={...known}, unavailable=[], reads=[];
+  for (;;) {
+    const step=nextEvidence(source,question,model,{fields,known:observed,unavailable,budget:budget-reads.length});
+    if (step.status!=="read") return {...step,reads};
+    const result=inquireRunConfig(target,step.fact,binding=>{
+      const rows=read({...step},binding);
+      if (!Array.isArray(rows)) throw TypeError("A source reader must return an array.");
+      return rows.filter(row=>row?.source===step.source && row.owner===step.owner);
+    });
+    reads.push({fact:step.fact,source:step.source,owner:step.owner,status:result.status});
+    if (result.status==="hold") return {...result,reads};
+    if (result.status==="no_failure") return {status:"hold",reason:"run_outcome_mismatch",reads};
+    if (result.status==="ask") unavailable.push(step.fact);
+    else observed[step.fact]=result.value;
+  }
 }
