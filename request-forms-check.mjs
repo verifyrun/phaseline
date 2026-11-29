@@ -30,3 +30,18 @@ assert.deepEqual(question.candidates,["brightness","power"]);
 question.candidates.pop();
 assert.deepEqual(test("light up",undefined,competing).candidates,["brightness","power"]);
 assert.equal(test("light up","brightness",competing).result,"brightness");
+
+// Differential check against literal expansion, including overlapping/multi-word options.
+const options=[["a"],["","a"],["a b","b"],["b","a"],["","b a"]];
+let replayed=0;
+for(const first of options)for(const middle of options)for(const last of [["b"],["a b"]]){
+  const groups=[first,middle,last], exact=new Set([""]);
+  let language=exact;
+  for(const group of groups) language=new Set([...language].flatMap(prefix=>group.map(word=>[prefix,word].filter(Boolean).join(" "))));
+  const catalog=compileRequestForms({edit:[{words:groups}]});
+  for(const input of new Set([...language,"a","a b","b a","a a a a","a b b b",...[...language].map(s=>s+" except here")])){
+    assert.equal(test(input,undefined,catalog).status==="bound",language.has(input));
+    replayed++;
+  }
+}
+assert.ok(replayed>400);
