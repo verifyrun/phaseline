@@ -1,0 +1,353 @@
+{
+  "0ed7f9b8fdade9d6": {
+    "asOf": "2018-04-12T09:20:52Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 27,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "1acea304511e9c1da79d11eb418c64e72a2db9da",
+    "sourceFilesRead": []
+  },
+  "23736c7f392caab2": {
+    "asOf": "2018-03-26T20:53:37Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 28,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "ffd760e2668c53d1186d6dbcbd94386aa29b3053",
+    "sourceFilesRead": []
+  },
+  "295454bafacd8b42": {
+    "asOf": "2017-09-28T10:56:22Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 33,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "86e76f9c91b9576ca5956447c2e3154d0a115429",
+    "sourceFilesRead": []
+  },
+  "2b7c0a6bb1ab4d62": {
+    "asOf": "2018-11-29T01:14:18Z",
+    "baseline": {
+      "action": "advance",
+      "evidence": "An owner can evaluate the proposed feature from this opening."
+    },
+    "elapsedMs": 1456,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "9f02180f1c87cdcb0050c5e2f7b8c74911606435",
+    "sourceFilesRead": [
+      "README.md",
+      "bin/_mocha",
+      "docs/index.md",
+      "lib/mocha.js"
+    ]
+  },
+  "31426c5f6f231351": {
+    "asOf": "2017-04-11T23:27:43Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 28,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "b4ebabd1b76c02cbadd544544fb4b171a84ea698",
+    "sourceFilesRead": []
+  },
+  "31905ef526aeae3b": {
+    "asOf": "2018-12-28T23:10:04Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 29,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "e825be7c5920a1eb24562c4e027e4997b86f5861",
+    "sourceFilesRead": []
+  },
+  "3ebc73ac8a2ff271": {
+    "asOf": "2018-03-08T22:08:57Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 28,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "d76f490fe2f4b827712a0f8874e9cc702f507db4",
+    "sourceFilesRead": []
+  },
+  "4c22cdb341c98ceb": {
+    "asOf": "2018-01-25T10:07:38Z",
+    "baseline": {
+      "action": "advance",
+      "evidence": "The owner can answer this usage or documentation question from the project's published behavior."
+    },
+    "elapsedMs": 1491,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "cd743228f0999ebfe8f88f224d6d61bc063de8ed",
+    "sourceFilesRead": [
+      "README.md",
+      "bin/_mocha",
+      "docs/index.md",
+      "lib/mocha.js"
+    ]
+  },
+  "5eda40cf9837c892": {
+    "asOf": "2018-01-18T06:50:58Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 36,
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "opening": "describe('thrown errors', () => {"
+      },
+      "step": "Reproduce the supplied test and compare its observed result with the expected behavior."
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "2fe2d0116e80f37956fcf799c96276ffb8dddab5",
+    "sourceFilesRead": []
+  },
+  "71510a268d153975": {
+    "asOf": "2017-05-30T19:11:42Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 27,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "a054380203d1d7f271ff0649656779915ac28e63",
+    "sourceFilesRead": []
+  },
+  "a044b54517ac0088": {
+    "asOf": "2021-01-13T12:36:38Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 25,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "30d5b667a0b877a62ad33a49edc72807dccd768d",
+    "sourceFilesRead": []
+  },
+  "bf848eef466fd921": {
+    "asOf": "2017-06-03T05:26:43Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 28,
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "opening": "describe('node-fetch', function() {"
+      },
+      "step": "Reproduce the supplied test and compare its observed result with the expected behavior."
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "acd77015bd6af6675472c0ea71de40401ea25984",
+    "sourceFilesRead": []
+  },
+  "c093e96201966415": {
+    "asOf": "2018-03-16T14:32:33Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 55,
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "-V, --version                           output the version number",
+        "source": "https://github.com/mochajs/mocha/blob/d76f490fe2f4b827712a0f8874e9cc702f507db4/docs/index.md#L747"
+      },
+      "step": "Use the declared --version option as the first reproduction and compare it with the same invocation without that switch."
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "d76f490fe2f4b827712a0f8874e9cc702f507db4",
+    "sourceFilesRead": [
+      "bin/_mocha",
+      "docs/index.md"
+    ]
+  },
+  "c0ed085bdc9f0496": {
+    "asOf": "2018-11-05T22:14:24Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 423,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "8256b65c35bbd1aa7e6fc7c38b66c1f2585fafe2",
+    "sourceFilesRead": [
+      "README.md",
+      "bin/_mocha",
+      "docs/index.md",
+      "lib/mocha.js"
+    ]
+  },
+  "cd4dca69f9cbd408": {
+    "asOf": "2017-07-09T05:05:41Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 27,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "958fbb4509eb4e28eee6623b297e60fa48ebeffe",
+    "sourceFilesRead": []
+  },
+  "cddf2ca0f694d09a": {
+    "asOf": "2018-03-01T15:46:18Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 34,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "ec8901a23c5194b6f7e6eee9c2568e5020c944ce",
+    "sourceFilesRead": []
+  },
+  "eab1a15fccf47d9b": {
+    "asOf": "2018-01-04T12:23:44Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 793,
+    "first": {
+      "action": "advance",
+      "evidence": {
+        "line": "-V, --version                           output the version number",
+        "source": "https://github.com/mochajs/mocha/blob/a723b8f8da2977b5f7620c0cdbdb299a09ee78e4/docs/index.md#L714"
+      },
+      "step": "Use the declared --version option as the first reproduction and compare it with the same invocation without that switch."
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "a723b8f8da2977b5f7620c0cdbdb299a09ee78e4",
+    "sourceFilesRead": [
+      "bin/_mocha",
+      "docs/index.md"
+    ]
+  },
+  "f37aca639738151e": {
+    "asOf": "2018-01-09T08:44:38Z",
+    "baseline": {
+      "action": "ask",
+      "evidence": "The extension's own report form identifies its event log as the source for formatter selection.",
+      "field": "log",
+      "question": "Can you share the Prettier output log for one affected file while reproducing the issue?"
+    },
+    "elapsedMs": 36,
+    "first": {
+      "action": "ask",
+      "field": "reproduction",
+      "step": "Can you provide the smallest input and invocation that reproduce the reported result?"
+    },
+    "reporterWorkspaceReads": 0,
+    "sourceCommit": "e54370eaa4b16db96f14157fdce06272e2b4ec68",
+    "sourceFilesRead": []
+  }
+}

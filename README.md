@@ -456,3 +456,18 @@ traceProducer(event, [receipt], text => text === "const n = 1;");
 ```
 
 Give each execution its own run ID. Supply the receipt from the provider that actually handled the operation, including its resolved installation when available. The host supplies a deterministic symptom test and a complete sequence of relevant stages. Missing intermediate output prompts a question. Conflicting observations hold the result. A diagnosis made from a bug report alone has a separate test. [Two-release experiment and blind report scores](studies/producer-trace/README.md)
+
+### Check an installation before asking which project ran
+
+A Node host can call `inquireDependency` with the possible project roots, an external package name, and the question it needs answered. The library reads the declarations in each root's package.json and inspects the installation on disk. It resolves using Node's local CommonJS rules in a fresh process without importing the project's code.
+
+```js
+import {inquireDependency} from "@verifyrun/phaseline";
+const roots = ["/work/desktop", "/work/worker"];
+const availability = inquireDependency(roots, "is-number", "resolves");
+const installedVersion = inquireDependency(roots, "is-number", "version");
+```
+
+If both roots can resolve the package, availability returns true even when their versions differ. In that case the version inquiry asks which root handled the invocation. Each observation includes the declared specs, the resolved installation or candidate manifest, the version, and the number of manifest and resolution lookups. Missing or unreadable workspace evidence is reported explicitly. A directory without package.json can still resolve a hoisted dependency. An installed package with an import-only export can have a known version and no CommonJS entry.
+
+Supply authorized, stable workspace snapshots and all plausible caller roots. The check describes the installation at inspection time. Actual execution, custom loaders, ESM imports and package-manager-specific virtual filesystems need their own evidence. [Actual Mocha receiver and blind report results](studies/install-discovery/README.md)

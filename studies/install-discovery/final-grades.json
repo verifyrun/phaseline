@@ -1,0 +1,232 @@
+{
+  "2040": {
+    "baseline": "excluded",
+    "expected": "excluded",
+    "fact": "administrative",
+    "grade": "excluded",
+    "key": "cc2bca261ded5cec",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2040#issuecomment-169491568",
+    "reporter": "https://github.com/mochajs/mocha/issues/2040#issuecomment-174649159",
+    "why": "Asks a maintainer for release readiness, not the original reporter for evidence."
+  },
+  "2064": {
+    "baseline": "mixed",
+    "expected": "mixed",
+    "fact": "no_finding",
+    "grade": "mixed",
+    "key": "d1507004f56b289b",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2064#issuecomment-175296823",
+    "reporter": "https://github.com/mochajs/mocha/issues/2064#issuecomment-175464746",
+    "why": "A broad request to locate the lost color did not yield a location or a discriminating observation from the reporter."
+  },
+  "2073": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "color_flag",
+    "grade": "needless",
+    "key": "4a945b6491e11abb",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2073#issuecomment-175296618",
+    "reporter": "https://github.com/mochajs/mocha/issues/2073#issuecomment-175296807",
+    "why": "The reported -c regression in the identified release was actionable; owner offered to fix."
+  },
+  "2079": {
+    "baseline": "unsupported",
+    "expected": "advance",
+    "fact": "browser_ci",
+    "grade": "needless",
+    "key": "6de1cdae8111a31e",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2079#issuecomment-175819390",
+    "reporter": "https://github.com/mochajs/mocha/issues/2079#issuecomment-175851636",
+    "why": "Owner agreed the browser suite was required before release; the reporter proposed integration options."
+  },
+  "2080": {
+    "baseline": "mixed",
+    "expected": "mixed",
+    "fact": "unspecified",
+    "grade": "mixed",
+    "key": "6cda07d3205a328f",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2080#issuecomment-175783887",
+    "reporter": "https://github.com/mochajs/mocha/issues/2080#issuecomment-175788699",
+    "why": "Maintainer requested unspecified Browserify information. The reporter requested a branch to test. No specific missing observation was established by that exchange."
+  },
+  "2085": {
+    "baseline": "excluded",
+    "expected": "excluded",
+    "fact": "administrative",
+    "grade": "excluded",
+    "key": "63672f8266b175c1",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2085#issuecomment-185308526",
+    "reporter": "https://github.com/mochajs/mocha/issues/2085#issuecomment-185540538",
+    "why": "The first maintainer reply addresses another commenter about issue moderation."
+  },
+  "2095": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "alternative",
+    "grade": "wrong question",
+    "key": "1e81201e83c453e7",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2095#issuecomment-235020680",
+    "reporter": "https://github.com/mochajs/mocha/issues/2095#issuecomment-239546079",
+    "why": "The maintainer asked which alternative to the browser stdout dependency would work."
+  },
+  "2148": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "retest_revision",
+    "grade": "early",
+    "key": "15091cde6d219be1",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2148#issuecomment-225395590",
+    "reporter": "https://github.com/mochajs/mocha/issues/2148#issuecomment-225395707",
+    "why": "Retest the original case after a particular merged change. Reporter did so."
+  },
+  "2247": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "impact",
+    "grade": "wrong question",
+    "key": "5081d701828dbc92",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2247#issuecomment-219208284",
+    "reporter": "https://github.com/mochajs/mocha/issues/2247#issuecomment-219208344",
+    "why": "What makes the glob upgrade urgent? Reporter identified the user-visible deprecation warning."
+  },
+  "2257": {
+    "baseline": "mixed",
+    "expected": "mixed",
+    "fact": "goal_disputed",
+    "grade": "mixed",
+    "key": "8e4aabaf069e7c06",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2257#issuecomment-220807185",
+    "reporter": "https://github.com/mochajs/mocha/issues/2257#issuecomment-220838745",
+    "why": "The maintainer asked whether this was a bug, a feature or usage. The reporter continued discussing another participant's implementation analysis."
+  },
+  "2295": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "expected_output",
+    "grade": "early",
+    "key": "7c5d4bb4d3e2ba72",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2295#issuecomment-228663889",
+    "reporter": "https://github.com/mochajs/mocha/issues/2295#issuecomment-228767130",
+    "why": "Maintainer needed the precise expected diff output. Reporter proposed a separator format."
+  },
+  "2298": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "retest_revision",
+    "grade": "early",
+    "key": "ac5421a184e64889",
+    "maintainer": "https://github.com/mochajs/mocha/issues/2298#issuecomment-230141868",
+    "reporter": "https://github.com/mochajs/mocha/issues/2298#issuecomment-250298633",
+    "why": "Retest after the change on the v3 branch; reporter later confirmed the primary issue was resolved."
+  },
+  "4142": {
+    "baseline": "early",
+    "expected": "ask",
+    "fact": "reproduction_or_configuration",
+    "grade": "early",
+    "key": "519eb326e11e2dad",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4142#issuecomment-571716130",
+    "reporter": "https://github.com/mochajs/mocha/issues/4142#issuecomment-571726550",
+    "why": "Feature already supported; maintainer required a sample repository or configuration. Reporter supplied an affected branch."
+  },
+  "4274": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "objective",
+    "grade": "wrong question",
+    "key": "ba9c3cefb5c90188",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4274#issuecomment-630349452",
+    "reporter": "https://github.com/mochajs/mocha/issues/4274#issuecomment-630354944",
+    "why": "Maintainer needed the concrete change being requested. Reporter clarified preserving support for nonstandard test file extensions."
+  },
+  "4296": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "timeout_measurement",
+    "grade": "early",
+    "key": "fc25319c8c725225",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4296#issuecomment-632317636",
+    "reporter": "https://github.com/mochajs/mocha/issues/4296#issuecomment-632490037",
+    "why": "Maintainer requested observing the actual timeout around the hook or callback."
+  },
+  "4297": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "runtime_compatibility",
+    "grade": "needless",
+    "key": "93057e046d618eed",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4297#issuecomment-632314019",
+    "reporter": "https://github.com/mochajs/mocha/issues/4297#issuecomment-632351932",
+    "why": "The older-Node ESM compatibility boundary was sufficiently specified to investigate."
+  },
+  "4316": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "known_regression",
+    "grade": "needless",
+    "key": "7da545499fc94299",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4316#issuecomment-640272258",
+    "reporter": "https://github.com/mochajs/mocha/issues/4316#issuecomment-640491291",
+    "why": "Maintainer identified the linked existing regression. The reporter confirmed the connection."
+  },
+  "4327": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "reproduce_watch",
+    "grade": "unsupported",
+    "key": "5a03010a3d58a4b3",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4327#issuecomment-642268023",
+    "reporter": "https://github.com/mochajs/mocha/issues/4327#issuecomment-642284323",
+    "why": "The maintainer took the reproducible watch regression and fixed it; reporter confirmed."
+  },
+  "4364": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "reporter",
+    "grade": "needless",
+    "key": "32660f51df6b300c",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4364#issuecomment-662090156",
+    "reporter": "https://github.com/mochajs/mocha/issues/4364#issuecomment-662091959",
+    "why": "A custom reporter can implement immediate output; maintainer identified that extension point directly."
+  },
+  "4403": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "workers",
+    "grade": "actionable",
+    "key": "91e06631ffff0a6b",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4403#issuecomment-674941759",
+    "reporter": "https://github.com/mochajs/mocha/issues/4403#issuecomment-675026048",
+    "why": "The parallel runner's shallow test objects and worker-side reporter limitations were identifiable without additional reporter evidence."
+  },
+  "4441": {
+    "baseline": "needless",
+    "expected": "advance",
+    "fact": "arguments",
+    "grade": "needless",
+    "key": "9b3bcbbe602171e3",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4441#issuecomment-692362243",
+    "reporter": "https://github.com/mochajs/mocha/issues/4441#issuecomment-692488665",
+    "why": "The maintainer proposed a subprocess with controlled arguments or a root hook directly."
+  },
+  "4452": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "reproduction_or_runtime",
+    "grade": "right",
+    "key": "0aaeee3f6bb5f0ec",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4452#issuecomment-699211262",
+    "reporter": "https://github.com/mochajs/mocha/issues/4452#issuecomment-701554554",
+    "why": "Maintainer required the full stack, Node version or a reproducing project; the reporter supplied the runtime and stack."
+  },
+  "4488": {
+    "baseline": "wrong question",
+    "expected": "ask",
+    "fact": "configuration",
+    "grade": "wrong question",
+    "key": "25a5cd9a68939739",
+    "maintainer": "https://github.com/mochajs/mocha/issues/4488#issuecomment-719721250",
+    "reporter": "https://github.com/mochajs/mocha/issues/4488#issuecomment-719722435",
+    "why": "Needed the Babel registration and effective Mocha configuration."
+  }
+}
