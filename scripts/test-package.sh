@@ -24,6 +24,13 @@ python3 "$root/tests/standalone-qualification/release-semantics.py" "$cli"
 node "$root/tests/standalone-qualification/restart-consumer.mjs" "$cli"
 python3 "$root/tests/standalone-qualification/two-edition-reader.py" "$cli"
 
+# What the published 0.4.1 and 0.5.0-rc.54 commands printed, replayed byte for byte. A difference
+# must be one tests/qualification/established.py names, in the way it names.
+python3 "$root/tests/qualification/established.py" replay "$cli" "$root/tests/qualification/established-0.4.1.json"
+python3 "$root/tests/qualification/established.py" replay "$cli" "$root/tests/qualification/established-0.5.0-rc.54.json"
+# An independent reader of the grammar, and SQLite executing a rule in two editions.
+python3 "$root/tests/qualification/examine.py" "$cli" --grammar 0.5
+
 cp "$root/tests/types.ts" "$root/tests/compare-consumer.ts" "$root/tests/compare-unsafe.ts" \
   "$root/tests/tsconfig.json" "$root/tests/tsconfig.unsafe.json" \
   "$root/tests/standalone-qualification/old-types.mts" \
