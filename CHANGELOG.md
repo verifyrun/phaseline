@@ -26,6 +26,16 @@ each change that can alter an existing result is marked **Changed behavior**.
   covers a case that could be settled only by a reading costing more than what is left,
   which was `unresolved`; `unresolved` now means no offered reading and reply leaves one code.
 
+### Added
+- `compare --directions OLD.phase NEW.phase` and the library function `directions(old, new)`
+  count, for each changed guarantee, the inputs of its declared domain that stop being
+  released (`lost`) and that start being released (`gained`), each with its first input.
+  compare shows one input per guarantee, which cannot tell an edit that only widens a
+  guarantee from one that also takes releases away. Counts are exact decimal text. status,
+  bindings and the order of entries are compare's, and compare itself is unchanged.
+  `check --directions` prints the same report and exits 2 on review.
+- `directions-check.mjs` and `settlement-check.mjs` join the packaged checks.
+
 ### Fixed
 - The TypeScript types now describe every result compare returns. In 0.5.0-rc.54 the Change
   type marked witness, before and after as optional and typed before and after as boolean.

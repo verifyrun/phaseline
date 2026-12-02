@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import {copyFileSync, mkdirSync, readFileSync as readBytes} from "node:fs";
 import {join} from "node:path";
-import {compareContracts, decide, diagramDifference, enumeratedDifference} from "./evidence-source.mjs";
+import {compareContracts, compareDirections, decide, diagramDifference, enumeratedDifference} from "./evidence-source.mjs";
 import {introducedInputs} from "./source-feedback.mjs";
 
 import {analyze} from "./inquiry.mjs";
@@ -14,9 +14,10 @@ const help = [
   "Start with a question about your evidence or a proposed change.",
   "phaseline init DIRECTORY [inquiry|plant|course|plans|retention|carry|knowledge|archive|receiver]   create a new working directory",
   "phaseline compare [--solver z3|diagram|enumerate] OLD.phase NEW.phase    print changed guarantees and witnesses",
+  "phaseline compare --directions OLD.phase NEW.phase   count inputs each guarantee stops and starts releasing",
   "phaseline compare --machines OLD.json NEW.json   compare two deterministic transition editions from their origins",
   "phaseline compare --machines OLD.json NEW.json --wallet any|N   least or exact funded observable difference",
-  "phaseline check [--solver z3|diagram|enumerate] OLD.phase NEW.phase      exit 0 preserved, 2 review, 1 error",
+  "phaseline check [--directions | --solver z3|diagram|enumerate] OLD.phase NEW.phase      exit 0 preserved, 2 review, 1 error",
   "phaseline decide [--explain] [--gate GUARANTEE] RULES.phase CASE.json   evaluate a subject; --explain also counts records from undeclared sources; --gate exits 2 unless GUARANTEE is released",
   "", "Evidence, observers and future actions",
   "phaseline analyze RULES.phase OBSERVER.phase HISTORIES.json   distinguish histories with the declared observations",
@@ -49,7 +50,7 @@ const help = [
 // The everyday commands. phaseline --help all prints every command.
 const common = [
   "Phaseline checks rule changes and decides from records. Start here:",
-  ...help.split("\n").filter(line => /^phaseline (init|compare \[|check|decide|analyze|retain RULES)/.test(line)),
+  ...help.split("\n").filter(line => /^phaseline (init|compare \[|compare --directions|check|decide|analyze|retain RULES)/.test(line)),
   "phaseline --help all   list every command",
   "phaseline --version",
   "Exit codes: 0 done, 2 needs review or cannot release, 1 mistaken command or unreadable input."
@@ -213,6 +214,10 @@ try {
     console.log(JSON.stringify(analyze(edition, observer, readJSON(histories)), null, 2));
   } else {
     let findDifference;
+    // --directions takes no solver: its counts come from the built-in checker.
+    const directions = ["compare", "check"].includes(command) && args[0] === "--directions";
+    if (directions) args.shift();
+    if (directions && args[0] === "--solver") throw usage();
     if (["compare", "check"].includes(command) && args[0] === "--solver") {
       if(args[1]==="enumerate") findDifference=enumeratedDifference;
       else if(args[1]==="diagram") findDifference=diagramDifference;
@@ -234,6 +239,10 @@ try {
       if (gate!==undefined && !Object.hasOwn(actions,gate)) throw Error("Name a declared guarantee for --gate: "+gate);
       console.log(JSON.stringify(result, null, 2));
       if (gate!==undefined && actions[gate].status!=="release") process.exitCode = 2;
+    } else if (directions) {
+      const result = compareDirections(first, second);
+      console.log(JSON.stringify(result, null, 2));
+      if (command === "check" && result.status === "review") process.exitCode = 2;
     } else {
       const {before, after, result, bindings} = compareContracts(first, second, findDifference);
       const review = result.changes.length > 0 || bindings.length > 0;

@@ -117,6 +117,82 @@ export function compareContracts(a,b,findDifference=adaptiveDifference) {
   return {before,after,result:{ids,changes,combinations:counted?budget.used:null},bindings};
 }
 
+// How many inputs each listed value of a fact stands for. A yes/no value stands for itself. A
+// quantity value stands for every whole number from it up to the next listed value, or to the
+// top of the declared range after the last one.
+function widths(name,values,editions) {
+  const typed=editions.find(edition=>edition.type(name));
+  if(!typed) return values.map(()=>1n);
+  const [,high]=typed.range(name);
+  return values.map((value,i)=>(i+1<values.length?BigInt(values[i+1]):BigInt(high)+1n)-BigInt(value));
+}
+
+// compare shows one input per changed guarantee. These count every input of the declared
+// domain on which the answer changes, in each direction: lost was released and is no longer,
+// gained is newly released. Each side also returns its first input in the listed order of
+// facts, the same order compare uses.
+export function enumeratedDirections(id,before,after,axes,budget) {
+  const sizes=axes.map(([name,values])=>new Map(widths(name,values,[before,after]).map((size,i)=>[values[i],size])));
+  const lost={count:0n,witness:null}, gained={count:0n,witness:null};
+  worlds(axes,budget,input=>{
+    const was=evaluate(before,id,input);
+    if(was===evaluate(after,id,input)) return;
+    const side=was?lost:gained;
+    side.count+=axes.reduce((size,[name],i)=>size*sizes[i].get(input[name]),1n);
+    side.witness??={...input};
+  });
+  return {lost,gained};
+}
+
+export function diagramDirections(id,before,after,axes,budget) {
+  budget.symbolic ??= {nodes:0,edges:0,calls:0};
+  const order=appearanceOrder(id,[after,before],axes), level=Array(axes.length);
+  order.forEach((axis,place)=>{level[axis]=place;});
+  const diagram=new DecisionDiagram(order.map(axis=>axes[axis][1].length),budget.symbolic);
+  const old=compileAnswers(diagram,before,axes,i=>level[i])(id), next=compileAnswers(diagram,after,axes,i=>level[i])(id);
+  const sizes=order.map(axis=>widths(...axes[axis],[before,after]));
+  function side(root,was) {
+    if(!root) return {count:0n,witness:null};
+    // The first case in axis order: the least value of each input in turn that still leaves one.
+    const witness=Object.create(null);
+    let remaining=root;
+    for(const [i,[name,values]] of axes.entries()) {
+      let chosen=-1;
+      for(let value=0;value<values.length && chosen<0;value++) {
+        const rest=diagram.restrict(remaining,level[i],value);
+        if(rest) { chosen=value; remaining=rest; }
+      }
+      if(chosen<0) throw Error("Symbolic witness could not be completed.");
+      witness[name]=values[chosen];
+    }
+    if(evaluate(before,id,witness)!==was || evaluate(after,id,witness)===was) throw Error("Symbolic witness failed evaluator replay.");
+    return {count:diagram.count(root,sizes),witness:{...witness}};
+  }
+  return {lost:side(diagram.and(old,diagram.not(next)),true),gained:side(diagram.and(next,diagram.not(old)),false)};
+}
+
+function adaptiveDirections(id,before,after,axes,budget) {
+  return affordableEnumeration(axes,budget)
+    ? enumeratedDirections(id,before,after,axes,budget)
+    : diagramDirections(id,before,after,axes,budget);
+}
+
+// One entry for each guarantee compare lists, in the same order, with the same status and
+// bindings. Counts are exact and written as decimal text, since a declared quantity range can
+// hold more inputs than a JSON number carries.
+export function compareDirections(a,b,findDirections=adaptiveDirections) {
+  const {before,after,result,bindings}=compareContracts(a,b);
+  const budget={used:0};
+  const guarantees=result.changes.map(({id,kind})=>{
+    const axes=partitions(id,[before,after]);
+    const {lost,gained}=findDirections(id,before,after,axes,budget);
+    const inputs=axes.reduce((total,[name,values])=>total*widths(name,values,[before,after]).reduce((sum,size)=>sum+size,0n),1n);
+    const text=side=>({count:String(side.count),witness:side.witness});
+    return {id,kind,inputs:String(inputs),lost:text(lost),gained:text(gained)};
+  });
+  return {status:guarantees.length || bindings.length?"review":"preserved",guarantees,bindings};
+}
+
 function visibleAtReview(record, packet, standing=false, atEvent=false) {
   if (!record || record.subject !== packet.subject || !Number.isSafeInteger(record.recorded) ||
       record.recorded > packet.asOf) return false;

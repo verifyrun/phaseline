@@ -2,7 +2,7 @@
 // types describe every real compare result, and it then runs each branch: a guarantee added and
 // withdrawn with and without a witness, a changed guarantee, an equivalent rewording and an
 // owner-only change. The expected values are the established compare output, compared as JSON text.
-import {compare, type BindingChange, type Change, type Comparison, type Witness} from "@verifyrun/phaseline";
+import {compare, directions, type BindingChange, type Change, type Comparison, type Directions, type GuaranteeDirections, type Witness} from "@verifyrun/phaseline";
 
 function same(actual: unknown, expected: unknown, label: string): void {
   const got = JSON.stringify(actual), want = JSON.stringify(expected);
@@ -39,9 +39,22 @@ function owners(change: BindingChange): string {
   return change.id + ": " + name(change.before) + " -> " + name(change.after);
 }
 
+// The same edit read one way. A count is decimal text, and its witness is null when it is "0".
+function oneWay(entry: GuaranteeDirections): string {
+  const first = (witness: Witness | null) => witness === null ? "" : " first on " + JSON.stringify(witness);
+  return entry.id + " " + entry.kind + " over " + entry.inputs + ": lost " + BigInt(entry.lost.count) + first(entry.lost.witness) +
+    ", gained " + BigInt(entry.gained.count) + first(entry.gained.witness);
+}
+// Every promise of the old file survives when no guarantee loses an input.
+const survives = (report: Directions): boolean => report.guarantees.every(entry => entry.lost.witness === null);
+
 // The unsafe narrowings the 0.5.0-rc.54 types allowed. Each directive fails the build if the
 // line below it ever compiles again. This function is never called.
-export function unsafe(change: Change, binding: BindingChange): void {
+export function unsafe(change: Change, binding: BindingChange, entry: GuaranteeDirections): void {
+  // @ts-expect-error a direction in which nothing changed has a null witness.
+  Object.keys(entry.lost.witness);
+  // @ts-expect-error a count is decimal text, not a number.
+  const total: number = entry.gained.count; void total;
   // @ts-expect-error witness is null when there is no input, so a test for undefined does not make it an object.
   if (change.witness !== undefined) Object.keys(change.witness);
   // @ts-expect-error before is "absent" for an added guarantee, so it is not a boolean.
@@ -105,6 +118,21 @@ same(declared.bindings.map(owners), ["c: undeclared -> lead"], "a fact declared 
 const removed = compare(issued + "fact c from desk.c owner lead\n", issued);
 same(removed.bindings.map(owners), ["c: lead -> undeclared"], "a fact declared only in the old rule file");
 
+// One-way readings of the same edits. and to or keeps every promise and adds two releases; the
+// reverse takes two away; the reported edit adds a guarantee that releases nothing.
+const widened = directions(issued, issued.replace("a and b", "a or b")), narrowed = directions(issued.replace("a and b", "a or b"), issued);
+same(widened, {status: "review", guarantees: [{id: "admit", kind: "changed", inputs: "4", lost: {count: "0", witness: null},
+  gained: {count: "2", witness: {a: false, b: true}}}], bindings: []}, "and to or, counted");
+same(narrowed, {status: "review", guarantees: [{id: "admit", kind: "changed", inputs: "4", lost: {count: "2", witness: {a: false, b: true}},
+  gained: {count: "0", witness: null}}], bindings: []}, "or to and, counted");
+same([survives(widened), survives(narrowed)], [true, false], "which edit keeps every existing promise");
+same(widened.guarantees.map(oneWay), ["admit changed over 4: lost 0, gained 2 first on {\"a\":false,\"b\":true}"], "and to or, read one way");
+same(directions(reported, reportedAmended), {status: "review", guarantees: [{id: "archive", kind: "added", inputs: "1",
+  lost: {count: "0", witness: null}, gained: {count: "0", witness: null}}], bindings: []}, "the reported edit, counted");
+const reboundCount = directions(issued, issued.replace("desk.a owner lead", "desk.a owner successor"));
+same([reboundCount.status, reboundCount.guarantees.length, reboundCount.bindings.map(owners)], ["review", 0, ["a: lead -> successor"]], "owner-only change, counted");
+same(directions(issued, issued.replace("a and b", "b and a")), {status: "preserved", guarantees: [], bindings: []}, "equivalent rewording, counted");
+
 // The reported loop, written safely: absence and a null witness are handled, not assumed away.
 const handled: string[] = [];
 for (const [older, newer] of [[reported, reportedAmended], [reportedAmended, reported]] as const) {
@@ -116,5 +144,5 @@ for (const [older, newer] of [[reported, reportedAmended], [reportedAmended, rep
 }
 same(handled, ["added: previous absent, inputs []", "withdrawn: previous false, inputs []"], "the reported loop, written safely");
 
-console.log(JSON.stringify({strict_compare_consumer: "passed", comparisons: cases.length + 5,
+console.log(JSON.stringify({strict_compare_consumer: "passed", comparisons: cases.length + 5, one_way_readings: 5,
   added_without_witness: cases[0]!.expected.changes[0], withdrawn_without_witness: cases[1]!.expected.changes[0]}));

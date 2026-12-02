@@ -120,6 +120,47 @@ export interface Comparison {
 
 export function compare(oldRules: string, newRules: string): Comparison;
 
+/** No input changed in this direction. */
+export type NoInputs = {count: "0"; witness: null};
+
+/**
+ * How many inputs of the declared domain changed in one direction, and the first of them in the
+ * order compare lists facts. count is exact decimal text, because a declared quantity range can
+ * hold more inputs than a number carries. witness is null exactly when count is "0".
+ */
+export type InputCount = NoInputs | {count: string; witness: Witness};
+
+/**
+ * One changed guarantee read one way. inputs is the size of its declared domain: every
+ * combination of the yes/no facts and every whole number in the range of each quantity that
+ * either rule file's condition reads.
+ *
+ * lost    inputs the old file released and the new one does not: a promise taken away.
+ * gained  inputs the new file releases and the old one did not: a new effect.
+ *
+ * An added guarantee loses nothing and a withdrawn one gains nothing. A changed one moves at
+ * least one input, in one direction or both.
+ */
+export type GuaranteeDirections =
+  | {id: string; kind: "changed"; inputs: string; lost: InputCount; gained: InputCount}
+  | {id: string; kind: "added"; inputs: string; lost: NoInputs; gained: InputCount}
+  | {id: string; kind: "withdrawn"; inputs: string; lost: InputCount; gained: NoInputs};
+
+/**
+ * The edit compare reports, counted in each direction. status and bindings are exactly
+ * compare's, and guarantees has one entry for each entry of compare's changes, in the same
+ * order. Every existing promise survives the edit when no entry has lost inputs; a change of
+ * source or owner alone still gives "review" with no entries.
+ */
+export interface Directions {
+  status: "preserved" | "review";
+  guarantees: GuaranteeDirections[];
+  bindings: BindingChange[];
+}
+
+/** Count what a rule edit takes away and what it adds. Throws wherever compare throws. */
+export function directions(oldRules: string, newRules: string): Directions;
+
 /** The running local service: a Node http.Server, described here without requiring @types/node. */
 export interface PhaselineServer {
   address(): {address: string; family: string; port: number} | string | null;

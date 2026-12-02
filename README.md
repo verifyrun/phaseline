@@ -133,11 +133,12 @@ that carries across requests, declare `standing` and keep the source’s effecti
 
 ## Use it as a library
 
-    import {decide, gate, compare} from "@verifyrun/phaseline";
+    import {decide, gate, compare, directions} from "@verifyrun/phaseline";
 
     if (gate(rules, subjectCase, "refund")) issueRefund();       // true only on release
     const {refund} = decide(rules, subjectCase);                 // status, and needs when held
     const {status, changes} = compare(oldRules, newRules);       // "preserved" or "review"
+    const {guarantees} = directions(oldRules, newRules);         // lost and gained inputs, counted
 
 rules is the rule file text and subjectCase is the case object. TypeScript types
 ship with the package. Each function throws an Error with a plain reason on bad input.
@@ -161,6 +162,43 @@ shipped types make a strict TypeScript build refuse a reading that skips the tes
 entry of bindings is {id, before, after} with the fact's declared source, owner and
 optional words on each side; before is null for a fact only the new file declares and
 after is null for one only the old file declares.
+
+## Count what an edit takes away and what it adds
+
+compare shows one input for each changed guarantee, the first on which the two files differ.
+One input cannot say whether an edit only widens a guarantee, only narrows it, or does both.
+To read an edit one way, ask for the counts:
+
+    npx --no-install phaseline compare --directions OLD.phase NEW.phase
+
+    {"status": "review",
+     "guarantees": [{"id": "serve", "kind": "changed", "inputs": "4",
+       "lost":   {"count": "1", "witness": {"right": false, "left": true}},
+       "gained": {"count": "1", "witness": {"right": true, "left": false}}}],
+     "bindings": []}
+
+lost counts the inputs the old file released and the new one does not: promises taken away.
+gained counts the inputs the new file releases and the old one did not: new effects. Every
+existing promise survives the edit exactly when no entry has lost inputs, so an edit that
+only adds a guarantee, or only widens one, keeps them all. An added guarantee loses nothing
+and a withdrawn one gains nothing.
+
+inputs is the size of the guarantee's declared domain: every combination of the yes/no
+facts, and every whole number in the declared range of each quantity, that either file's
+condition reads. Counts are exact and written as text, because a quantity range can hold
+more inputs than a JSON number carries; witness is null exactly when the count is "0". Each
+witness is the first input of its kind in the order compare lists facts. It is not claimed
+to be the smallest or shortest by any other measure.
+
+status and bindings are the ones compare reports, and guarantees has one entry for each
+entry of compare's changes, in the same order. A change of source or owner alone moves no
+input and is still "review", because the evidence behind every release changed.
+check --directions prints the same report and exits 2 on review. From a program, call
+directions(oldRules, newRules). --directions takes no --solver.
+
+The counts cover the declared inputs. They do not say how often an input occurs, and they
+say nothing about an input the rule files do not declare. Run node directions-check.mjs to
+compare 940 counted guarantees with decisions on every input of their domains.
 
 ## Check rule edits in CI
 

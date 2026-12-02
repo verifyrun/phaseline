@@ -1,9 +1,9 @@
-// Every result compare and decide actually return must be one of the shapes index.d.ts declares.
+// Every result compare, directions and decide actually return must be one of the shapes index.d.ts declares.
 // The validators below are written from the declared types, not from the implementation, and the
 // run fails unless every declared branch was reached, so it cannot pass by never meeting one.
 // Run in a directory with the package installed: node output-shapes.mjs
 import assert from "node:assert/strict";
-import {compare, decide} from "@verifyrun/phaseline";
+import {compare, decide, directions} from "@verifyrun/phaseline";
 
 let seed = 20261202;
 const rand = n => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return Math.floor(seed * n / 2 ** 32); };
@@ -25,6 +25,22 @@ function changeVariant(change) {
   if (kind === "added" && witness === null && before === "absent" && after === false) return "added, witness null";
   if (kind === "withdrawn" && isWitness(witness) && before === true && after === "absent") return "withdrawn with a witness";
   if (kind === "withdrawn" && witness === null && before === false && after === "absent") return "withdrawn, witness null";
+  return undefined;
+}
+
+// type GuaranteeDirections: three kinds; count is decimal text and witness is null exactly when it is "0".
+function directionVariant(entry) {
+  if (!isObject(entry) || keysOf(entry) !== '["id","kind","inputs","lost","gained"]' || typeof entry.id !== "string" || !/^[1-9][0-9]*$/.test(entry.inputs)) return undefined;
+  const side = part => {
+    if (!isObject(part) || keysOf(part) !== '["count","witness"]') return undefined;
+    if (part.count === "0") return part.witness === null ? "none" : undefined;
+    return typeof part.count === "string" && /^[1-9][0-9]*$/.test(part.count) && isWitness(part.witness) ? "some" : undefined;
+  };
+  const lost = side(entry.lost), gained = side(entry.gained);
+  if (!lost || !gained) return undefined;
+  if (entry.kind === "changed") return lost === "none" && gained === "none" ? undefined : "changed, lost " + lost + ", gained " + gained;
+  if (entry.kind === "added") return lost === "none" ? "added, gained " + gained : undefined;
+  if (entry.kind === "withdrawn") return gained === "none" ? "withdrawn, lost " + lost : undefined;
   return undefined;
 }
 
@@ -116,6 +132,16 @@ for (let i = 0; i < 6000; i++) {
     assert.ok(variant, "compare returned a binding change outside the declared type: " + JSON.stringify(change));
     reached.add("binding: " + variant);
   }
+  // interface Directions: compare's status and bindings, and one entry for each change in the same order.
+  const counted = directions(older, newer);
+  assert.equal(keysOf(counted), '["status","guarantees","bindings"]');
+  assert.deepEqual([counted.status, counted.bindings], [result.status, result.bindings]);
+  assert.deepEqual(counted.guarantees.map(entry => [entry.id, entry.kind]), result.changes.map(change => [change.id, change.kind]));
+  for (const entry of counted.guarantees) {
+    const variant = directionVariant(entry);
+    assert.ok(variant, "directions returned an entry outside the declared type: " + JSON.stringify(entry));
+    reached.add("direction: " + variant);
+  }
 }
 for (let i = 0; i < 6000; i++) {
   const at = rand(7), subjectCase = {subject: "s", at, asOf: at + rand(9), records: Array.from({length: rand(7)}, record)};
@@ -136,6 +162,8 @@ const declared = [
   "status: preserved", "status: review", "status: review with only bindings",
   "change: changed", "change: added with a witness", "change: added, witness null", "change: withdrawn with a witness", "change: withdrawn, witness null",
   "binding: declared in both files", "binding: declared only in the new file", "binding: declared only in the old file",
+  "direction: changed, lost some, gained none", "direction: changed, lost none, gained some", "direction: changed, lost some, gained some",
+  "direction: added, gained some", "direction: added, gained none", "direction: withdrawn, lost some", "direction: withdrawn, lost none",
   "action: release", "action: withhold", "action: hold",
   "need: no record", "need: conflicting_evidence", "need: invalid_evidence", "need: expired_evidence",
 ];
