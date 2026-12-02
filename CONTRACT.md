@@ -100,7 +100,9 @@ counts, and otherwise one of:
 
 `--explain` prints `{"actions": ..., "undeclaredSourceRecords": N}`, where N counts the case's
 records for this subject, event and review whose source no fact line names. `--gate GUARANTEE`
-prints the same output and exits 0 when that guarantee is released and 2 otherwise.
+prints the same output and exits 0 when that guarantee is released and 2 otherwise; a name the
+file does not declare is refused. The library function `gate(rules, case, guarantee)` returns
+`true` only on release and throws for an undeclared name.
 
 0.4.1 prints the same statuses and names the same facts. It has no `reason`, `--explain` or `--gate`.
 
@@ -178,8 +180,10 @@ service answers with a status other than 200 and the same body.
 `index.d.ts` types every result shown here, and a strict TypeScript build refuses code that reads
 a witness before testing it for `null` or treats `"absent"` as a yes-or-no. The modules the README
 names for embedding are imported by file, for example
-`@verifyrun/phaseline/guarded-receiver.mjs`; they have no type declarations. Other files are
-importable because the packaged checks run from an installed copy, and are not an interface.
+`@verifyrun/phaseline/guarded-receiver.mjs`; they have no type declarations. Every other file is
+importable too, as in 0.4.1 and 0.5.0-rc.54, and still exports every name those versions exported
+from it. Those files are how the commands and the packaged checks are built; this document does
+not hold them fixed.
 
 ## What this does not establish
 
