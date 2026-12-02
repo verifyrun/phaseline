@@ -147,6 +147,10 @@ refusal(run("bogus"), "a mistaken command");
 refusal(run("compare", sameA), "a command with a file missing");
 const wide = Array.from({length: 17}, (_, i) => "v" + i);
 refusal(run("compare", "--solver", "enumerate", save("guarantee g when " + wide.join(" and ") + "\n", ".phase"), save("guarantee g when " + wide.join(" or ") + "\n", ".phase")), "a comparison beyond the work limit of the chosen engine");
+// The optional Z3 backend: without the solver it refuses; with it, it prints what the built-in checker prints.
+const z3 = spawnSync("z3", ["--version"], {encoding: "utf8"}).status === 0, viaZ3 = run("compare", "--solver", "z3", sameA, changed);
+if (z3) stated(viaZ3.status === 0 && viaZ3.stdout === run("compare", sameA, changed).stdout, "--solver z3 prints the same comparison");
+else refusal(viaZ3, "--solver z3 without the solver installed");
 assert.throws(() => compare("promise g when a\n", rule("a")), Error); statements++;
 const server = await serve(0), url = "http://127.0.0.1:" + server.address().port;
 const post = (path, body) => fetch(url + path, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)}).then(async reply => [reply.status, await reply.json()]);
@@ -156,4 +160,4 @@ stated(key(await post("/compare", {old: rule("a and b"), new: rule("a or b")})) 
   key(await post("/directions", {old: rule("a and b"), new: rule("a or b")})) === key([200, plain(directions(rule("a and b"), rule("a or b")))]), "the service returns what the library returns");
 server.close();
 
-console.log(JSON.stringify({contract_statements: "passed", statements, work_directory: work}));
+console.log(JSON.stringify({contract_statements: "passed", statements, z3_installed: z3, work_directory: work}));
