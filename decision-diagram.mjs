@@ -75,6 +75,24 @@ export class DecisionDiagram {
     return visit(root);
   }
 
+  // How many assignments a root accepts, as an exact BigInt. sizes[level][value] says how
+  // many inputs that value stands for. A level the diagram skips accepts all of its values.
+  count(root, sizes) {
+    const below = Array(this.widths.length + 1).fill(1n);
+    for (let level = this.widths.length - 1; level >= 0; level--)
+      below[level] = below[level + 1] * sizes[level].reduce((sum, size) => sum + size, 0n);
+    const counted = new Map();
+    const from = (index, level) => {
+      if (index === 0) return 0n;
+      if (index === 1) return below[level];
+      const node = this.nodes[index];
+      if (!counted.has(index))
+        counted.set(index, node.branches.reduce((sum, child, value) => sum + sizes[node.level][value] * from(child, node.level + 1), 0n));
+      return below[level] / below[node.level] * counted.get(index);
+    };
+    return from(root, 0);
+  }
+
   first(root) {
     if (!root) return undefined;
     const result=Array(this.widths.length).fill(0);

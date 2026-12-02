@@ -1,0 +1,5639 @@
+{
+"grammar": "0.4",
+"invocations": [
+{
+"args": [
+"compare",
+"and.phase",
+"and.phase"
+],
+"exit": 0,
+"id": "compare and and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"and.phase"
+],
+"exit": 0,
+"id": "check and and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"and-reordered.phase"
+],
+"exit": 0,
+"id": "compare and and-reordered",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"and-reordered.phase"
+],
+"exit": 0,
+"id": "check and and-reordered",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"and-demorgan.phase"
+],
+"exit": 0,
+"id": "compare and and-demorgan",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"and-demorgan.phase"
+],
+"exit": 0,
+"id": "check and and-demorgan",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"and-unless.phase"
+],
+"exit": 0,
+"id": "compare and and-unless",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"and-unless.phase"
+],
+"exit": 0,
+"id": "check and and-unless",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"and-nested.phase"
+],
+"exit": 0,
+"id": "compare and and-nested",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"both\",\n      \"kind\": \"added\",\n      \"witness\": {\n        \"a\": true,\n        \"b\": true\n      },\n      \"before\": \"absent\",\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"and-nested.phase"
+],
+"exit": 2,
+"id": "check and and-nested",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"both\",\n      \"kind\": \"added\",\n      \"witness\": {\n        \"a\": true,\n        \"b\": true\n      },\n      \"before\": \"absent\",\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"crlf.phase"
+],
+"exit": 0,
+"id": "compare and crlf",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"crlf.phase"
+],
+"exit": 0,
+"id": "check and crlf",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"blank-lines.phase"
+],
+"exit": 0,
+"id": "compare and blank-lines",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"blank-lines.phase"
+],
+"exit": 0,
+"id": "check and blank-lines",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"or.phase"
+],
+"exit": 0,
+"id": "compare and or",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": true\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"or.phase"
+],
+"exit": 2,
+"id": "check and or",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": true\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"or.phase",
+"and.phase"
+],
+"exit": 0,
+"id": "compare or and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"or.phase",
+"and.phase"
+],
+"exit": 2,
+"id": "check or and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"xor.phase"
+],
+"exit": 0,
+"id": "compare and xor",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": true\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"xor.phase"
+],
+"exit": 2,
+"id": "check and xor",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": true\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"same.phase",
+"xor.phase"
+],
+"exit": 0,
+"id": "compare same xor",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": false\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"same.phase",
+"xor.phase"
+],
+"exit": 2,
+"id": "check same xor",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": false\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"xor.phase",
+"same.phase"
+],
+"exit": 0,
+"id": "compare xor same",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": false\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"xor.phase",
+"same.phase"
+],
+"exit": 2,
+"id": "check xor same",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": false\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"only-a.phase",
+"only-b.phase"
+],
+"exit": 0,
+"id": "compare only-a only-b",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"b\": false,\n        \"a\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"only-a.phase",
+"only-b.phase"
+],
+"exit": 2,
+"id": "check only-a only-b",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"b\": false,\n        \"a\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"only-a.phase"
+],
+"exit": 0,
+"id": "compare and only-a",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": true,\n        \"b\": false\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"only-a.phase"
+],
+"exit": 2,
+"id": "check and only-a",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": true,\n        \"b\": false\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"always.phase"
+],
+"exit": 0,
+"id": "compare and always",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": false\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"always.phase"
+],
+"exit": 2,
+"id": "check and always",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": false,\n        \"b\": false\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"never.phase"
+],
+"exit": 0,
+"id": "compare and never",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": true,\n        \"b\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"never.phase"
+],
+"exit": 2,
+"id": "check and never",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"a\": true,\n        \"b\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"always.phase",
+"never.phase"
+],
+"exit": 0,
+"id": "compare always never",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {},\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"always.phase",
+"never.phase"
+],
+"exit": 2,
+"id": "check always never",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {},\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"never.phase",
+"always.phase"
+],
+"exit": 0,
+"id": "compare never always",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {},\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"never.phase",
+"always.phase"
+],
+"exit": 2,
+"id": "check never always",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {},\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"owner.phase"
+],
+"exit": 0,
+"id": "compare and owner",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [],\n  \"bindings\": [\n    {\n      \"id\": \"a\",\n      \"before\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      \"after\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"owner.phase"
+],
+"exit": 2,
+"id": "check and owner",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [],\n  \"bindings\": [\n    {\n      \"id\": \"a\",\n      \"before\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      \"after\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"compare",
+"owner.phase",
+"and.phase"
+],
+"exit": 0,
+"id": "compare owner and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [],\n  \"bindings\": [\n    {\n      \"id\": \"a\",\n      \"before\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      \"after\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"check",
+"owner.phase",
+"and.phase"
+],
+"exit": 2,
+"id": "check owner and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [],\n  \"bindings\": [\n    {\n      \"id\": \"a\",\n      \"before\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      \"after\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"source.phase"
+],
+"exit": 0,
+"id": "compare and source",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [],\n  \"bindings\": [\n    {\n      \"id\": \"a\",\n      \"before\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      \"after\": {\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"source.phase"
+],
+"exit": 2,
+"id": "check and source",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [],\n  \"bindings\": [\n    {\n      \"id\": \"a\",\n      \"before\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      \"after\": {\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"compare",
+"source.phase",
+"owner.phase"
+],
+"exit": 0,
+"id": "compare source owner",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [],\n  \"bindings\": [\n    {\n      \"id\": \"a\",\n      \"before\": {\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      },\n      \"after\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"check",
+"source.phase",
+"owner.phase"
+],
+"exit": 2,
+"id": "check source owner",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [],\n  \"bindings\": [\n    {\n      \"id\": \"a\",\n      \"before\": {\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      },\n      \"after\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"added-never.phase"
+],
+"exit": 0,
+"id": "compare and added-never",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"added\",\n      \"witness\": null,\n      \"before\": \"absent\",\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"added-never.phase"
+],
+"exit": 2,
+"id": "check and added-never",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"added\",\n      \"witness\": null,\n      \"before\": \"absent\",\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"added-never.phase",
+"and.phase"
+],
+"exit": 0,
+"id": "compare added-never and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"withdrawn\",\n      \"witness\": null,\n      \"before\": false,\n      \"after\": \"absent\"\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"added-never.phase",
+"and.phase"
+],
+"exit": 2,
+"id": "check added-never and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"withdrawn\",\n      \"witness\": null,\n      \"before\": false,\n      \"after\": \"absent\"\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"added-sometimes.phase"
+],
+"exit": 0,
+"id": "compare and added-sometimes",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"added\",\n      \"witness\": {\n        \"a\": true\n      },\n      \"before\": \"absent\",\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"added-sometimes.phase"
+],
+"exit": 2,
+"id": "check and added-sometimes",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"added\",\n      \"witness\": {\n        \"a\": true\n      },\n      \"before\": \"absent\",\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"added-sometimes.phase",
+"and.phase"
+],
+"exit": 0,
+"id": "compare added-sometimes and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"withdrawn\",\n      \"witness\": {\n        \"a\": true\n      },\n      \"before\": true,\n      \"after\": \"absent\"\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"added-sometimes.phase",
+"and.phase"
+],
+"exit": 2,
+"id": "check added-sometimes and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"withdrawn\",\n      \"witness\": {\n        \"a\": true\n      },\n      \"before\": true,\n      \"after\": \"absent\"\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"added-always.phase"
+],
+"exit": 0,
+"id": "compare and added-always",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"added\",\n      \"witness\": {},\n      \"before\": \"absent\",\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"added-always.phase"
+],
+"exit": 2,
+"id": "check and added-always",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"added\",\n      \"witness\": {},\n      \"before\": \"absent\",\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"added-always.phase",
+"and.phase"
+],
+"exit": 0,
+"id": "compare added-always and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"withdrawn\",\n      \"witness\": {},\n      \"before\": true,\n      \"after\": \"absent\"\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"added-always.phase",
+"and.phase"
+],
+"exit": 2,
+"id": "check added-always and",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"withdrawn\",\n      \"witness\": {},\n      \"before\": true,\n      \"after\": \"absent\"\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"added-never.phase",
+"added-always.phase"
+],
+"exit": 0,
+"id": "compare added-never added-always",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"changed\",\n      \"witness\": {},\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"added-never.phase",
+"added-always.phase"
+],
+"exit": 2,
+"id": "check added-never added-always",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"archive\",\n      \"kind\": \"changed\",\n      \"witness\": {},\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"renamed-fact.phase"
+],
+"exit": 1,
+"id": "compare and renamed-fact",
+"stderr": "{\"status\":\"hold\",\"reason\":\"The same record changed fact name from a to approved. Supply an explicit migration.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"renamed-fact.phase"
+],
+"exit": 1,
+"id": "check and renamed-fact",
+"stderr": "{\"status\":\"hold\",\"reason\":\"The same record changed fact name from a to approved. Supply an explicit migration.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"typo.phase"
+],
+"exit": 0,
+"id": "compare and typo",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"bb\": false,\n        \"a\": true,\n        \"b\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"typo.phase"
+],
+"exit": 2,
+"id": "check and typo",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"bb\": false,\n        \"a\": true,\n        \"b\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"amount-le-100.phase",
+"amount-lt-101.phase"
+],
+"exit": 0,
+"id": "compare amount-le-100 amount-lt-101",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"amount-le-100.phase",
+"amount-lt-101.phase"
+],
+"exit": 0,
+"id": "check amount-le-100 amount-lt-101",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"amount-le-100.phase",
+"amount-not-gt-100.phase"
+],
+"exit": 0,
+"id": "compare amount-le-100 amount-not-gt-100",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"amount-le-100.phase",
+"amount-not-gt-100.phase"
+],
+"exit": 0,
+"id": "check amount-le-100 amount-not-gt-100",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"amount-le-100.phase",
+"amount-le-200.phase"
+],
+"exit": 0,
+"id": "compare amount-le-100 amount-le-200",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"refund\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"amount\": 101\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"amount-le-100.phase",
+"amount-le-200.phase"
+],
+"exit": 2,
+"id": "check amount-le-100 amount-le-200",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"refund\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"amount\": 101\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"amount-le-200.phase",
+"amount-le-100.phase"
+],
+"exit": 0,
+"id": "compare amount-le-200 amount-le-100",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"refund\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"amount\": 101\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"amount-le-200.phase",
+"amount-le-100.phase"
+],
+"exit": 2,
+"id": "check amount-le-200 amount-le-100",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"refund\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"amount\": 101\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"amount-le-100.phase",
+"amount-eq-100.phase"
+],
+"exit": 0,
+"id": "compare amount-le-100 amount-eq-100",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"refund\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"amount\": 0\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"amount-le-100.phase",
+"amount-eq-100.phase"
+],
+"exit": 2,
+"id": "check amount-le-100 amount-eq-100",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"refund\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"amount\": 0\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"amount-le-100.phase",
+"amount-band.phase"
+],
+"exit": 0,
+"id": "compare amount-le-100 amount-band",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"refund\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"amount\": 0\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"amount-le-100.phase",
+"amount-band.phase"
+],
+"exit": 2,
+"id": "check amount-le-100 amount-band",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"refund\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"amount\": 0\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"amount-le-100.phase",
+"amount-euro.phase"
+],
+"exit": 1,
+"id": "compare amount-le-100 amount-euro",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Incompatible fact types for amount. Supply an explicit migration.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"amount-le-100.phase",
+"amount-euro.phase"
+],
+"exit": 1,
+"id": "check amount-le-100 amount-euro",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Incompatible fact types for amount. Supply an explicit migration.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"legacy-total.phase",
+"legacy-total-declared.phase"
+],
+"exit": 0,
+"id": "compare legacy-total legacy-total-declared",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [],\n  \"bindings\": [\n    {\n      \"id\": \"order_total\",\n      \"before\": null,\n      \"after\": {\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"check",
+"legacy-total.phase",
+"legacy-total-declared.phase"
+],
+"exit": 2,
+"id": "check legacy-total legacy-total-declared",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [],\n  \"bindings\": [\n    {\n      \"id\": \"order_total\",\n      \"before\": null,\n      \"after\": {\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"compare",
+"legacy-total.phase",
+"legacy-total-raised.phase"
+],
+"exit": 0,
+"id": "compare legacy-total legacy-total-raised",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"review\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"order_total\": 5000\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"legacy-total.phase",
+"legacy-total-raised.phase"
+],
+"exit": 2,
+"id": "check legacy-total legacy-total-raised",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"review\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"order_total\": 5000\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"plans-ge.phase",
+"plans-gt.phase"
+],
+"exit": 0,
+"id": "compare plans-ge plans-gt",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"exports\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": true,\n      \"after\": false\n    },\n    {\n      \"id\": \"scheduled_export\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"plans-ge.phase",
+"plans-gt.phase"
+],
+"exit": 2,
+"id": "check plans-ge plans-gt",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"exports\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": true,\n      \"after\": false\n    },\n    {\n      \"id\": \"scheduled_export\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"plans-gt.phase",
+"plans-ge.phase"
+],
+"exit": 0,
+"id": "compare plans-gt plans-ge",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"exports\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": false,\n      \"after\": true\n    },\n    {\n      \"id\": \"scheduled_export\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"plans-gt.phase",
+"plans-ge.phase"
+],
+"exit": 2,
+"id": "check plans-gt plans-ge",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"exports\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": false,\n      \"after\": true\n    },\n    {\n      \"id\": \"scheduled_export\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"plans-ge.phase",
+"plans-ge.phase"
+],
+"exit": 0,
+"id": "compare plans-ge plans-ge",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"plans-ge.phase",
+"plans-ge.phase"
+],
+"exit": 0,
+"id": "check plans-ge plans-ge",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"undeclared.phase",
+"undeclared-never.phase"
+],
+"exit": 0,
+"id": "compare undeclared undeclared-never",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"save_draft\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"signed_in\": true\n      },\n      \"before\": true,\n      \"after\": false\n    },\n    {\n      \"id\": \"offer_resume\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"signed_in\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"undeclared.phase",
+"undeclared-never.phase"
+],
+"exit": 2,
+"id": "check undeclared undeclared-never",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"save_draft\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"signed_in\": true\n      },\n      \"before\": true,\n      \"after\": false\n    },\n    {\n      \"id\": \"offer_resume\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"signed_in\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"undeclared-never.phase",
+"undeclared.phase"
+],
+"exit": 0,
+"id": "compare undeclared-never undeclared",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"save_draft\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"signed_in\": true\n      },\n      \"before\": false,\n      \"after\": true\n    },\n    {\n      \"id\": \"offer_resume\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"signed_in\": true\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"undeclared-never.phase",
+"undeclared.phase"
+],
+"exit": 2,
+"id": "check undeclared-never undeclared",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"save_draft\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"signed_in\": true\n      },\n      \"before\": false,\n      \"after\": true\n    },\n    {\n      \"id\": \"offer_resume\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"signed_in\": true\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"amount-le-100.phase"
+],
+"exit": 0,
+"id": "compare and amount-le-100",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"withdrawn\",\n      \"witness\": {\n        \"a\": true,\n        \"b\": true\n      },\n      \"before\": true,\n      \"after\": \"absent\"\n    },\n    {\n      \"id\": \"refund\",\n      \"kind\": \"added\",\n      \"witness\": {\n        \"amount\": 0\n      },\n      \"before\": \"absent\",\n      \"after\": true\n    }\n  ],\n  \"bindings\": [\n    {\n      \"id\": \"a\",\n      \"before\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      \"after\": null\n    },\n    {\n      \"id\": \"b\",\n      \"before\": {\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      },\n      \"after\": null\n    },\n    {\n      \"id\": \"amount\",\n      \"before\": null,\n      \"after\": {\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"check",
+"and.phase",
+"amount-le-100.phase"
+],
+"exit": 2,
+"id": "check and amount-le-100",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"admit\",\n      \"kind\": \"withdrawn\",\n      \"witness\": {\n        \"a\": true,\n        \"b\": true\n      },\n      \"before\": true,\n      \"after\": \"absent\"\n    },\n    {\n      \"id\": \"refund\",\n      \"kind\": \"added\",\n      \"witness\": {\n        \"amount\": 0\n      },\n      \"before\": \"absent\",\n      \"after\": true\n    }\n  ],\n  \"bindings\": [\n    {\n      \"id\": \"a\",\n      \"before\": {\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      \"after\": null\n    },\n    {\n      \"id\": \"b\",\n      \"before\": {\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      },\n      \"after\": null\n    },\n    {\n      \"id\": \"amount\",\n      \"before\": null,\n      \"after\": {\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-uppercase.phase"
+],
+"exit": 1,
+"id": "compare and bad-uppercase",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Unexpected token AND.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-uppercase.phase"
+],
+"exit": 1,
+"id": "check and bad-uppercase",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Unexpected token AND.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-not-equal.phase"
+],
+"exit": 1,
+"id": "compare and bad-not-equal",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-not-equal.phase"
+],
+"exit": 1,
+"id": "check and bad-not-equal",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-arithmetic.phase"
+],
+"exit": 1,
+"id": "compare and bad-arithmetic",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-arithmetic.phase"
+],
+"exit": 1,
+"id": "check and bad-arithmetic",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-fact-vs-fact.phase"
+],
+"exit": 1,
+"id": "compare and bad-fact-vs-fact",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Compare with an exact nonnegative whole number and its declared unit.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-fact-vs-fact.phase"
+],
+"exit": 1,
+"id": "check and bad-fact-vs-fact",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Compare with an exact nonnegative whole number and its declared unit.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-no-unit.phase"
+],
+"exit": 1,
+"id": "compare and bad-no-unit",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Compare with an exact nonnegative whole number and its declared unit.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-no-unit.phase"
+],
+"exit": 1,
+"id": "check and bad-no-unit",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Compare with an exact nonnegative whole number and its declared unit.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-wrong-unit.phase"
+],
+"exit": 1,
+"id": "compare and bad-wrong-unit",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Use the declared unit for amount (fact amount in EUR_cents from \u2026).\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-wrong-unit.phase"
+],
+"exit": 1,
+"id": "check and bad-wrong-unit",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Use the declared unit for amount (fact amount in EUR_cents from \u2026).\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-boolean-compared.phase"
+],
+"exit": 1,
+"id": "compare and bad-boolean-compared",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Use the declared unit for a (fact a in items from \u2026).\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-boolean-compared.phase"
+],
+"exit": 1,
+"id": "check and bad-boolean-compared",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Use the declared unit for a (fact a in items from \u2026).\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-quantity-bare.phase"
+],
+"exit": 1,
+"id": "compare and bad-quantity-bare",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Compare amount with a quantity in USD_cents.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-quantity-bare.phase"
+],
+"exit": 1,
+"id": "check and bad-quantity-bare",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Compare amount with a quantity in USD_cents.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-repeated-guarantee.phase"
+],
+"exit": 1,
+"id": "compare and bad-repeated-guarantee",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 4: Use at most 128 distinct guarantees per edition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-repeated-guarantee.phase"
+],
+"exit": 1,
+"id": "check and bad-repeated-guarantee",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 4: Use at most 128 distinct guarantees per edition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-repeated-fact.phase"
+],
+"exit": 1,
+"id": "compare and bad-repeated-fact",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid or repeated fact declaration: a\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-repeated-fact.phase"
+],
+"exit": 1,
+"id": "check and bad-repeated-fact",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid or repeated fact declaration: a\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-shared-name.phase"
+],
+"exit": 1,
+"id": "compare and bad-shared-name",
+"stderr": "{\"status\":\"hold\",\"reason\":\"A fact and guarantee share the name a\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-shared-name.phase"
+],
+"exit": 1,
+"id": "check and bad-shared-name",
+"stderr": "{\"status\":\"hold\",\"reason\":\"A fact and guarantee share the name a\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-circular.phase"
+],
+"exit": 1,
+"id": "compare and bad-circular",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Guarantees contain a circular reference at admit\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-circular.phase"
+],
+"exit": 1,
+"id": "check and bad-circular",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Guarantees contain a circular reference at admit\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-open-parenthesis.phase"
+],
+"exit": 1,
+"id": "compare and bad-open-parenthesis",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Expected a closing parenthesis.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-open-parenthesis.phase"
+],
+"exit": 1,
+"id": "check and bad-open-parenthesis",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Expected a closing parenthesis.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-double-unless.phase"
+],
+"exit": 1,
+"id": "compare and bad-double-unless",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Unexpected token unless.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-double-unless.phase"
+],
+"exit": 1,
+"id": "check and bad-double-unless",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Unexpected token unless.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-keyword.phase"
+],
+"exit": 1,
+"id": "compare and bad-keyword",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 1: Use guarantee name when condition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-keyword.phase"
+],
+"exit": 1,
+"id": "check and bad-keyword",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 1: Use guarantee name when condition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-no-guarantee.phase"
+],
+"exit": 1,
+"id": "compare and bad-no-guarantee",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Declare at least one guarantee.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-no-guarantee.phase"
+],
+"exit": 1,
+"id": "check and bad-no-guarantee",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Declare at least one guarantee.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-empty.phase"
+],
+"exit": 1,
+"id": "compare and bad-empty",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply an edition of 1\u201310,000 characters.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-empty.phase"
+],
+"exit": 1,
+"id": "check and bad-empty",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply an edition of 1\u201310,000 characters.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-reserved-name.phase"
+],
+"exit": 1,
+"id": "compare and bad-reserved-name",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Use guarantee name when condition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-reserved-name.phase"
+],
+"exit": 1,
+"id": "check and bad-reserved-name",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Use guarantee name when condition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-same-record.phase"
+],
+"exit": 1,
+"id": "compare and bad-same-record",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Use one fact name for desk.a@lead; a already names it.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-same-record.phase"
+],
+"exit": 1,
+"id": "check and bad-same-record",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Use one fact name for desk.a@lead; a already names it.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"bad-negative-threshold.phase"
+],
+"exit": 1,
+"id": "compare and bad-negative-threshold",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"bad-negative-threshold.phase"
+],
+"exit": 1,
+"id": "check and bad-negative-threshold",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"later-optional-missing.phase"
+],
+"exit": 1,
+"id": "compare and later-optional-missing",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 1: Use fact name [in unit] from record.field owner role missing hold_dependents.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"later-optional-missing.phase"
+],
+"exit": 1,
+"id": "check and later-optional-missing",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 1: Use fact name [in unit] from record.field owner role missing hold_dependents.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"later-note.phase"
+],
+"exit": 1,
+"id": "compare and later-note",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 1: Use guarantee name when condition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"later-note.phase"
+],
+"exit": 1,
+"id": "check and later-note",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 1: Use guarantee name when condition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"later-long-condition.phase"
+],
+"exit": 1,
+"id": "compare and later-long-condition",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"later-long-condition.phase"
+],
+"exit": 1,
+"id": "check and later-long-condition",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"later-large-edition.phase"
+],
+"exit": 1,
+"id": "compare and later-large-edition",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply an edition of 1\u201310,000 characters.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"and.phase",
+"later-large-edition.phase"
+],
+"exit": 1,
+"id": "check and later-large-edition",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply an edition of 1\u201310,000 characters.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"bad-uppercase.phase",
+"and.phase"
+],
+"exit": 1,
+"id": "compare bad-uppercase and",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Unexpected token AND.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"bad-uppercase.phase",
+"and.phase"
+],
+"exit": 1,
+"id": "check bad-uppercase and",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Unexpected token AND.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"later-note.phase",
+"later-note.phase"
+],
+"exit": 1,
+"id": "compare later-note later-note",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 1: Use guarantee name when condition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"check",
+"later-note.phase",
+"later-note.phase"
+],
+"exit": 1,
+"id": "check later-note later-note",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 1: Use guarantee name when condition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-yes-yes.json"
+],
+"exit": 0,
+"id": "decide and pair-yes-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-yes-no.json"
+],
+"exit": 0,
+"id": "decide and pair-yes-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-yes-absent.json"
+],
+"exit": 0,
+"id": "decide and pair-yes-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-yes-other-owner.json"
+],
+"exit": 0,
+"id": "decide and pair-yes-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-yes-conflict.json"
+],
+"exit": 0,
+"id": "decide and pair-yes-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-no-yes.json"
+],
+"exit": 0,
+"id": "decide and pair-no-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-no-no.json"
+],
+"exit": 0,
+"id": "decide and pair-no-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-no-absent.json"
+],
+"exit": 0,
+"id": "decide and pair-no-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-no-other-owner.json"
+],
+"exit": 0,
+"id": "decide and pair-no-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-no-conflict.json"
+],
+"exit": 0,
+"id": "decide and pair-no-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-absent-yes.json"
+],
+"exit": 0,
+"id": "decide and pair-absent-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-absent-no.json"
+],
+"exit": 0,
+"id": "decide and pair-absent-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-absent-absent.json"
+],
+"exit": 0,
+"id": "decide and pair-absent-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-absent-other-owner.json"
+],
+"exit": 0,
+"id": "decide and pair-absent-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-absent-conflict.json"
+],
+"exit": 0,
+"id": "decide and pair-absent-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-other-owner-yes.json"
+],
+"exit": 0,
+"id": "decide and pair-other-owner-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-other-owner-no.json"
+],
+"exit": 0,
+"id": "decide and pair-other-owner-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-other-owner-absent.json"
+],
+"exit": 0,
+"id": "decide and pair-other-owner-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-other-owner-other-owner.json"
+],
+"exit": 0,
+"id": "decide and pair-other-owner-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-other-owner-conflict.json"
+],
+"exit": 0,
+"id": "decide and pair-other-owner-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-conflict-yes.json"
+],
+"exit": 0,
+"id": "decide and pair-conflict-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-conflict-no.json"
+],
+"exit": 0,
+"id": "decide and pair-conflict-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-conflict-absent.json"
+],
+"exit": 0,
+"id": "decide and pair-conflict-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-conflict-other-owner.json"
+],
+"exit": 0,
+"id": "decide and pair-conflict-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"pair-conflict-conflict.json"
+],
+"exit": 0,
+"id": "decide and pair-conflict-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-yes-yes.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-yes-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-yes-no.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-yes-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-yes-absent.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-yes-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-yes-other-owner.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-yes-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-yes-conflict.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-yes-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-no-yes.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-no-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-no-no.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-no-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-no-absent.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-no-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-no-other-owner.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-no-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-no-conflict.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-no-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-absent-yes.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-absent-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-absent-no.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-absent-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-absent-absent.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-absent-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-absent-other-owner.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-absent-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-absent-conflict.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-absent-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-other-owner-yes.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-other-owner-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-other-owner-no.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-other-owner-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-other-owner-absent.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-other-owner-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-other-owner-other-owner.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-other-owner-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-other-owner-conflict.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-other-owner-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-conflict-yes.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-conflict-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-conflict-no.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-conflict-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-conflict-absent.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-conflict-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-conflict-other-owner.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-conflict-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-reordered.phase",
+"pair-conflict-conflict.json"
+],
+"exit": 0,
+"id": "decide and-reordered pair-conflict-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-yes-yes.json"
+],
+"exit": 0,
+"id": "decide or pair-yes-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-yes-no.json"
+],
+"exit": 0,
+"id": "decide or pair-yes-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-yes-absent.json"
+],
+"exit": 0,
+"id": "decide or pair-yes-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-yes-other-owner.json"
+],
+"exit": 0,
+"id": "decide or pair-yes-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-yes-conflict.json"
+],
+"exit": 0,
+"id": "decide or pair-yes-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-no-yes.json"
+],
+"exit": 0,
+"id": "decide or pair-no-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-no-no.json"
+],
+"exit": 0,
+"id": "decide or pair-no-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-no-absent.json"
+],
+"exit": 0,
+"id": "decide or pair-no-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-no-other-owner.json"
+],
+"exit": 0,
+"id": "decide or pair-no-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-no-conflict.json"
+],
+"exit": 0,
+"id": "decide or pair-no-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-absent-yes.json"
+],
+"exit": 0,
+"id": "decide or pair-absent-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-absent-no.json"
+],
+"exit": 0,
+"id": "decide or pair-absent-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-absent-absent.json"
+],
+"exit": 0,
+"id": "decide or pair-absent-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-absent-other-owner.json"
+],
+"exit": 0,
+"id": "decide or pair-absent-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-absent-conflict.json"
+],
+"exit": 0,
+"id": "decide or pair-absent-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-other-owner-yes.json"
+],
+"exit": 0,
+"id": "decide or pair-other-owner-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-other-owner-no.json"
+],
+"exit": 0,
+"id": "decide or pair-other-owner-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-other-owner-absent.json"
+],
+"exit": 0,
+"id": "decide or pair-other-owner-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-other-owner-other-owner.json"
+],
+"exit": 0,
+"id": "decide or pair-other-owner-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-other-owner-conflict.json"
+],
+"exit": 0,
+"id": "decide or pair-other-owner-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-conflict-yes.json"
+],
+"exit": 0,
+"id": "decide or pair-conflict-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-conflict-no.json"
+],
+"exit": 0,
+"id": "decide or pair-conflict-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-conflict-absent.json"
+],
+"exit": 0,
+"id": "decide or pair-conflict-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-conflict-other-owner.json"
+],
+"exit": 0,
+"id": "decide or pair-conflict-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"or.phase",
+"pair-conflict-conflict.json"
+],
+"exit": 0,
+"id": "decide or pair-conflict-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-yes-yes.json"
+],
+"exit": 0,
+"id": "decide xor pair-yes-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-yes-no.json"
+],
+"exit": 0,
+"id": "decide xor pair-yes-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-yes-absent.json"
+],
+"exit": 0,
+"id": "decide xor pair-yes-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-yes-other-owner.json"
+],
+"exit": 0,
+"id": "decide xor pair-yes-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-yes-conflict.json"
+],
+"exit": 0,
+"id": "decide xor pair-yes-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-no-yes.json"
+],
+"exit": 0,
+"id": "decide xor pair-no-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-no-no.json"
+],
+"exit": 0,
+"id": "decide xor pair-no-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-no-absent.json"
+],
+"exit": 0,
+"id": "decide xor pair-no-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-no-other-owner.json"
+],
+"exit": 0,
+"id": "decide xor pair-no-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-no-conflict.json"
+],
+"exit": 0,
+"id": "decide xor pair-no-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-absent-yes.json"
+],
+"exit": 0,
+"id": "decide xor pair-absent-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-absent-no.json"
+],
+"exit": 0,
+"id": "decide xor pair-absent-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-absent-absent.json"
+],
+"exit": 0,
+"id": "decide xor pair-absent-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-absent-other-owner.json"
+],
+"exit": 0,
+"id": "decide xor pair-absent-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-absent-conflict.json"
+],
+"exit": 0,
+"id": "decide xor pair-absent-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-other-owner-yes.json"
+],
+"exit": 0,
+"id": "decide xor pair-other-owner-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-other-owner-no.json"
+],
+"exit": 0,
+"id": "decide xor pair-other-owner-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-other-owner-absent.json"
+],
+"exit": 0,
+"id": "decide xor pair-other-owner-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-other-owner-other-owner.json"
+],
+"exit": 0,
+"id": "decide xor pair-other-owner-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-other-owner-conflict.json"
+],
+"exit": 0,
+"id": "decide xor pair-other-owner-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-conflict-yes.json"
+],
+"exit": 0,
+"id": "decide xor pair-conflict-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-conflict-no.json"
+],
+"exit": 0,
+"id": "decide xor pair-conflict-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-conflict-absent.json"
+],
+"exit": 0,
+"id": "decide xor pair-conflict-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-conflict-other-owner.json"
+],
+"exit": 0,
+"id": "decide xor pair-conflict-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"xor.phase",
+"pair-conflict-conflict.json"
+],
+"exit": 0,
+"id": "decide xor pair-conflict-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-yes-yes.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-yes-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  },\n  \"both\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-yes-no.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-yes-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  },\n  \"both\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-yes-absent.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-yes-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-yes-other-owner.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-yes-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-yes-conflict.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-yes-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-no-yes.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-no-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  },\n  \"both\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-no-no.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-no-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  },\n  \"both\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-no-absent.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-no-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  },\n  \"both\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-no-other-owner.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-no-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  },\n  \"both\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-no-conflict.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-no-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  },\n  \"both\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-absent-yes.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-absent-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-absent-no.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-absent-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  },\n  \"both\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-absent-absent.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-absent-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-absent-other-owner.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-absent-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-absent-conflict.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-absent-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-other-owner-yes.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-other-owner-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-other-owner-no.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-other-owner-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  },\n  \"both\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-other-owner-absent.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-other-owner-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-other-owner-other-owner.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-other-owner-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-other-owner-conflict.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-other-owner-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-conflict-yes.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-conflict-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-conflict-no.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-conflict-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  },\n  \"both\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-conflict-absent.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-conflict-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-conflict-other-owner.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-conflict-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and-nested.phase",
+"pair-conflict-conflict.json"
+],
+"exit": 0,
+"id": "decide and-nested pair-conflict-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  },\n  \"both\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-yes-yes.json"
+],
+"exit": 0,
+"id": "decide owner pair-yes-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-yes-no.json"
+],
+"exit": 0,
+"id": "decide owner pair-yes-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-yes-absent.json"
+],
+"exit": 0,
+"id": "decide owner pair-yes-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-yes-other-owner.json"
+],
+"exit": 0,
+"id": "decide owner pair-yes-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-yes-conflict.json"
+],
+"exit": 0,
+"id": "decide owner pair-yes-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-no-yes.json"
+],
+"exit": 0,
+"id": "decide owner pair-no-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-no-no.json"
+],
+"exit": 0,
+"id": "decide owner pair-no-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-no-absent.json"
+],
+"exit": 0,
+"id": "decide owner pair-no-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-no-other-owner.json"
+],
+"exit": 0,
+"id": "decide owner pair-no-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-no-conflict.json"
+],
+"exit": 0,
+"id": "decide owner pair-no-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-absent-yes.json"
+],
+"exit": 0,
+"id": "decide owner pair-absent-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-absent-no.json"
+],
+"exit": 0,
+"id": "decide owner pair-absent-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-absent-absent.json"
+],
+"exit": 0,
+"id": "decide owner pair-absent-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-absent-other-owner.json"
+],
+"exit": 0,
+"id": "decide owner pair-absent-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-absent-conflict.json"
+],
+"exit": 0,
+"id": "decide owner pair-absent-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-other-owner-yes.json"
+],
+"exit": 0,
+"id": "decide owner pair-other-owner-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-other-owner-no.json"
+],
+"exit": 0,
+"id": "decide owner pair-other-owner-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-other-owner-absent.json"
+],
+"exit": 0,
+"id": "decide owner pair-other-owner-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-other-owner-other-owner.json"
+],
+"exit": 0,
+"id": "decide owner pair-other-owner-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-other-owner-conflict.json"
+],
+"exit": 0,
+"id": "decide owner pair-other-owner-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-conflict-yes.json"
+],
+"exit": 0,
+"id": "decide owner pair-conflict-yes",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-conflict-no.json"
+],
+"exit": 0,
+"id": "decide owner pair-conflict-no",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-conflict-absent.json"
+],
+"exit": 0,
+"id": "decide owner pair-conflict-absent",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-conflict-other-owner.json"
+],
+"exit": 0,
+"id": "decide owner pair-conflict-other-owner",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"pair-conflict-conflict.json"
+],
+"exit": 0,
+"id": "decide owner pair-conflict-conflict",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"empty.json"
+],
+"exit": 0,
+"id": "decide and empty",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"after-cutoff.json"
+],
+"exit": 0,
+"id": "decide and after-cutoff",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"before-event.json"
+],
+"exit": 0,
+"id": "decide and before-event",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"other-event.json"
+],
+"exit": 0,
+"id": "decide and other-event",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"other-subject.json"
+],
+"exit": 0,
+"id": "decide and other-subject",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"alt-source.json"
+],
+"exit": 0,
+"id": "decide and alt-source",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"successor.json"
+],
+"exit": 0,
+"id": "decide and successor",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"undeclared-source.json"
+],
+"exit": 0,
+"id": "decide and undeclared-source",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"repeated-agreeing.json"
+],
+"exit": 0,
+"id": "decide and repeated-agreeing",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"boolean-as-number.json"
+],
+"exit": 0,
+"id": "decide and boolean-as-number",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"source.phase",
+"empty.json"
+],
+"exit": 0,
+"id": "decide source empty",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"source.phase",
+"after-cutoff.json"
+],
+"exit": 0,
+"id": "decide source after-cutoff",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"source.phase",
+"before-event.json"
+],
+"exit": 0,
+"id": "decide source before-event",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"source.phase",
+"other-event.json"
+],
+"exit": 0,
+"id": "decide source other-event",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"source.phase",
+"other-subject.json"
+],
+"exit": 0,
+"id": "decide source other-subject",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"source.phase",
+"alt-source.json"
+],
+"exit": 0,
+"id": "decide source alt-source",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"source.phase",
+"successor.json"
+],
+"exit": 0,
+"id": "decide source successor",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"source.phase",
+"undeclared-source.json"
+],
+"exit": 0,
+"id": "decide source undeclared-source",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"source.phase",
+"repeated-agreeing.json"
+],
+"exit": 0,
+"id": "decide source repeated-agreeing",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"source.phase",
+"boolean-as-number.json"
+],
+"exit": 0,
+"id": "decide source boolean-as-number",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.alt\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"empty.json"
+],
+"exit": 0,
+"id": "decide owner empty",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"after-cutoff.json"
+],
+"exit": 0,
+"id": "decide owner after-cutoff",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"before-event.json"
+],
+"exit": 0,
+"id": "decide owner before-event",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"other-event.json"
+],
+"exit": 0,
+"id": "decide owner other-event",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"other-subject.json"
+],
+"exit": 0,
+"id": "decide owner other-subject",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"alt-source.json"
+],
+"exit": 0,
+"id": "decide owner alt-source",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"successor.json"
+],
+"exit": 0,
+"id": "decide owner successor",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"undeclared-source.json"
+],
+"exit": 0,
+"id": "decide owner undeclared-source",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"repeated-agreeing.json"
+],
+"exit": 0,
+"id": "decide owner repeated-agreeing",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"owner.phase",
+"boolean-as-number.json"
+],
+"exit": 0,
+"id": "decide owner boolean-as-number",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"successor\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"always.phase",
+"empty.json"
+],
+"exit": 0,
+"id": "decide always empty",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"always.phase",
+"after-cutoff.json"
+],
+"exit": 0,
+"id": "decide always after-cutoff",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"always.phase",
+"before-event.json"
+],
+"exit": 0,
+"id": "decide always before-event",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"always.phase",
+"other-event.json"
+],
+"exit": 0,
+"id": "decide always other-event",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"always.phase",
+"other-subject.json"
+],
+"exit": 0,
+"id": "decide always other-subject",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"always.phase",
+"alt-source.json"
+],
+"exit": 0,
+"id": "decide always alt-source",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"always.phase",
+"successor.json"
+],
+"exit": 0,
+"id": "decide always successor",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"always.phase",
+"undeclared-source.json"
+],
+"exit": 0,
+"id": "decide always undeclared-source",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"always.phase",
+"repeated-agreeing.json"
+],
+"exit": 0,
+"id": "decide always repeated-agreeing",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"always.phase",
+"boolean-as-number.json"
+],
+"exit": 0,
+"id": "decide always boolean-as-number",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"never.phase",
+"empty.json"
+],
+"exit": 0,
+"id": "decide never empty",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"never.phase",
+"after-cutoff.json"
+],
+"exit": 0,
+"id": "decide never after-cutoff",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"never.phase",
+"before-event.json"
+],
+"exit": 0,
+"id": "decide never before-event",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"never.phase",
+"other-event.json"
+],
+"exit": 0,
+"id": "decide never other-event",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"never.phase",
+"other-subject.json"
+],
+"exit": 0,
+"id": "decide never other-subject",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"never.phase",
+"alt-source.json"
+],
+"exit": 0,
+"id": "decide never alt-source",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"never.phase",
+"successor.json"
+],
+"exit": 0,
+"id": "decide never successor",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"never.phase",
+"undeclared-source.json"
+],
+"exit": 0,
+"id": "decide never undeclared-source",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"never.phase",
+"repeated-agreeing.json"
+],
+"exit": 0,
+"id": "decide never repeated-agreeing",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"never.phase",
+"boolean-as-number.json"
+],
+"exit": 0,
+"id": "decide never boolean-as-number",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-0.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-0",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-50.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-50",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-100.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-100",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-101.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-101",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-149.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-149",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-150.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-150",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-200.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-200",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-201.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-201",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-huge.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-huge",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-absent.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-absent",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-conflict.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-conflict",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-agreeing.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-agreeing",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-other-owner.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-other-owner",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-negative.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-negative",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-fraction.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-fraction",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-text.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-text",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-le-100.phase",
+"amount-boolean.json"
+],
+"exit": 0,
+"id": "decide amount-le-100 amount-boolean",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-0.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-0",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-50.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-50",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-100.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-100",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-101.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-101",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-149.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-149",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-150.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-150",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-200.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-200",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-201.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-201",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-huge.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-huge",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-absent.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-absent",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-conflict.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-conflict",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-agreeing.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-agreeing",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-other-owner.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-other-owner",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-negative.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-negative",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-fraction.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-fraction",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-text.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-text",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-band.phase",
+"amount-boolean.json"
+],
+"exit": 0,
+"id": "decide amount-band amount-boolean",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-0.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-0",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-50.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-50",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-100.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-100",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-101.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-101",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-149.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-149",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-150.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-150",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-200.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-200",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-201.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-201",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-huge.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-huge",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-absent.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-absent",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-conflict.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-conflict",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-agreeing.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-agreeing",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-other-owner.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-other-owner",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-negative.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-negative",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-fraction.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-fraction",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-text.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-text",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"amount-eq-100.phase",
+"amount-boolean.json"
+],
+"exit": 0,
+"id": "decide amount-eq-100 amount-boolean",
+"stderr": "",
+"stdout": "{\n  \"refund\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"amount\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"plans-ge.phase",
+"plans-sample.json"
+],
+"exit": 0,
+"id": "decide plans-ge plans-sample",
+"stderr": "",
+"stdout": "{\n  \"exports\": {\n    \"status\": \"release\"\n  },\n  \"scheduled_export\": {\n    \"status\": \"release\"\n  },\n  \"view_records\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"plans-gt.phase",
+"plans-sample.json"
+],
+"exit": 0,
+"id": "decide plans-gt plans-sample",
+"stderr": "",
+"stdout": "{\n  \"exports\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"grandfathered\",\n        \"source\": \"terms.legacy\",\n        \"owner\": \"contracts\"\n      }\n    ]\n  },\n  \"scheduled_export\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"grandfathered\",\n        \"source\": \"terms.legacy\",\n        \"owner\": \"contracts\"\n      }\n    ]\n  },\n  \"view_records\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"plans-ge.phase",
+"empty.json"
+],
+"exit": 0,
+"id": "decide plans-ge empty",
+"stderr": "",
+"stdout": "{\n  \"exports\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"seat_count\",\n        \"source\": \"billing.seats\",\n        \"owner\": \"billing_ops\",\n        \"unit\": \"seats\"\n      },\n      {\n        \"fact\": \"grandfathered\",\n        \"source\": \"terms.legacy\",\n        \"owner\": \"contracts\"\n      },\n      {\n        \"fact\": \"paid\",\n        \"source\": \"billing.active\",\n        \"owner\": \"billing_ops\"\n      }\n    ]\n  },\n  \"scheduled_export\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"seat_count\",\n        \"source\": \"billing.seats\",\n        \"owner\": \"billing_ops\",\n        \"unit\": \"seats\"\n      },\n      {\n        \"fact\": \"grandfathered\",\n        \"source\": \"terms.legacy\",\n        \"owner\": \"contracts\"\n      },\n      {\n        \"fact\": \"paid\",\n        \"source\": \"billing.active\",\n        \"owner\": \"billing_ops\"\n      }\n    ]\n  },\n  \"view_records\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"legacy-total.phase",
+"total-5000.json"
+],
+"exit": 1,
+"id": "decide legacy-total total-5000",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Declare an evidence source and owner for order_total\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"legacy-total.phase",
+"total-5001.json"
+],
+"exit": 1,
+"id": "decide legacy-total total-5001",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Declare an evidence source and owner for order_total\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"legacy-total.phase",
+"total-0.json"
+],
+"exit": 1,
+"id": "decide legacy-total total-0",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Declare an evidence source and owner for order_total\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"legacy-total.phase",
+"empty.json"
+],
+"exit": 1,
+"id": "decide legacy-total empty",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Declare an evidence source and owner for order_total\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"legacy-total-declared.phase",
+"total-5000.json"
+],
+"exit": 0,
+"id": "decide legacy-total-declared total-5000",
+"stderr": "",
+"stdout": "{\n  \"review\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"legacy-total-declared.phase",
+"total-5001.json"
+],
+"exit": 0,
+"id": "decide legacy-total-declared total-5001",
+"stderr": "",
+"stdout": "{\n  \"review\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"legacy-total-declared.phase",
+"total-0.json"
+],
+"exit": 0,
+"id": "decide legacy-total-declared total-0",
+"stderr": "",
+"stdout": "{\n  \"review\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"order_total\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"legacy-total-declared.phase",
+"empty.json"
+],
+"exit": 0,
+"id": "decide legacy-total-declared empty",
+"stderr": "",
+"stdout": "{\n  \"review\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"order_total\",\n        \"source\": \"order.total\",\n        \"owner\": \"billing\",\n        \"unit\": \"USD_cents\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"undeclared.phase",
+"empty.json"
+],
+"exit": 1,
+"id": "decide undeclared empty",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Declare an evidence source and owner for signed_in\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"undeclared-never.phase",
+"empty.json"
+],
+"exit": 0,
+"id": "decide undeclared-never empty",
+"stderr": "",
+"stdout": "{\n  \"save_draft\": {\n    \"status\": \"withhold\"\n  },\n  \"offer_resume\": {\n    \"status\": \"withhold\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"typo.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide typo pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Declare an evidence source and owner for bb\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"bad-not-json.json"
+],
+"exit": 1,
+"id": "decide and bad-not-json",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Unexpected end of JSON input\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"bad-array.json"
+],
+"exit": 1,
+"id": "decide and bad-array",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply a subject, event time, review time and records.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"bad-no-subject.json"
+],
+"exit": 1,
+"id": "decide and bad-no-subject",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply a subject, event time, review time and records.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"bad-empty-subject.json"
+],
+"exit": 1,
+"id": "decide and bad-empty-subject",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply a subject, event time, review time and records.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"bad-as-of-before-at.json"
+],
+"exit": 1,
+"id": "decide and bad-as-of-before-at",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply a subject, event time, review time and records.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"bad-records-object.json"
+],
+"exit": 1,
+"id": "decide and bad-records-object",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply a subject, event time, review time and records.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"bad-time-text.json"
+],
+"exit": 1,
+"id": "decide and bad-time-text",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply a subject, event time, review time and records.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"bad-time-fraction.json"
+],
+"exit": 1,
+"id": "decide and bad-time-fraction",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply a subject, event time, review time and records.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"bad-verdict-as-case.json"
+],
+"exit": 1,
+"id": "decide and bad-verdict-as-case",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply a subject, event time, review time and records.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"later-unknown-case-field.json"
+],
+"exit": 0,
+"id": "decide and later-unknown-case-field",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"later-repeated-key.json"
+],
+"exit": 0,
+"id": "decide and later-repeated-key",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"later-record-date-text.json"
+],
+"exit": 0,
+"id": "decide and later-record-date-text",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"later-record-recorded-fraction.json"
+],
+"exit": 0,
+"id": "decide and later-record-recorded-fraction",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"later-record-extra-field.json"
+],
+"exit": 0,
+"id": "decide and later-record-extra-field",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"later-record-no-by.json"
+],
+"exit": 0,
+"id": "decide and later-record-no-by",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"and.phase",
+"later-record-null.json"
+],
+"exit": 0,
+"id": "decide and later-record-null",
+"stderr": "",
+"stdout": "{\n  \"admit\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"a\",\n        \"source\": \"desk.a\",\n        \"owner\": \"lead\"\n      },\n      {\n        \"fact\": \"b\",\n        \"source\": \"desk.b\",\n        \"owner\": \"lead\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"bad-uppercase.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-uppercase pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Unexpected token AND.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-not-equal.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-not-equal pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-arithmetic.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-arithmetic pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-fact-vs-fact.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-fact-vs-fact pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Compare with an exact nonnegative whole number and its declared unit.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-no-unit.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-no-unit pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Compare with an exact nonnegative whole number and its declared unit.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-wrong-unit.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-wrong-unit pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Use the declared unit for amount (fact amount in EUR_cents from \u2026).\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-boolean-compared.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-boolean-compared pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Use the declared unit for a (fact a in items from \u2026).\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-quantity-bare.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-quantity-bare pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Compare amount with a quantity in USD_cents.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-repeated-guarantee.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-repeated-guarantee pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 4: Use at most 128 distinct guarantees per edition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-repeated-fact.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-repeated-fact pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid or repeated fact declaration: a\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-shared-name.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-shared-name pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"A fact and guarantee share the name a\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-circular.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-circular pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Guarantees contain a circular reference at admit\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-open-parenthesis.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-open-parenthesis pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Expected a closing parenthesis.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-double-unless.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-double-unless pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Unexpected token unless.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-keyword.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-keyword pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 1: Use guarantee name when condition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-no-guarantee.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-no-guarantee pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Declare at least one guarantee.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-empty.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-empty pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply an edition of 1\u201310,000 characters.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-reserved-name.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-reserved-name pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Use guarantee name when condition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-same-record.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-same-record pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Use one fact name for desk.a@lead; a already names it.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"bad-negative-threshold.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide bad-negative-threshold pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 2: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"later-optional-missing.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide later-optional-missing pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 1: Use fact name [in unit] from record.field owner role missing hold_dependents.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"later-note.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide later-note pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 1: Use guarantee name when condition.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"later-long-condition.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide later-long-condition pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Line 3: Invalid token or condition longer than 256 tokens.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"later-large-edition.phase",
+"pair-yes-yes.json"
+],
+"exit": 1,
+"id": "decide later-large-edition pair-yes-yes",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Supply an edition of 1\u201310,000 characters.\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"init",
+"w-inquiry",
+"inquiry"
+],
+"exit": 0,
+"id": "init inquiry",
+"stderr": "",
+"stdout": "Created issued.phase, proposed.phase, records.json, observer.phase, histories.json in w-inquiry\n"
+},
+{
+"args": [
+"compare",
+"w-inquiry/issued.phase",
+"w-inquiry/proposed.phase"
+],
+"exit": 0,
+"id": "sample compare inquiry",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"rely\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"checked\": false,\n        \"identified\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"w-inquiry/issued.phase",
+"w-inquiry/proposed.phase"
+],
+"exit": 2,
+"id": "sample check inquiry",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"rely\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"checked\": false,\n        \"identified\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"w-inquiry/issued.phase",
+"w-inquiry/issued.phase"
+],
+"exit": 0,
+"id": "sample check same inquiry",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"decide",
+"w-inquiry/proposed.phase",
+"w-inquiry/records.json"
+],
+"exit": 0,
+"id": "sample decide inquiry",
+"stderr": "",
+"stdout": "{\n  \"rely\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"checked\",\n        \"source\": \"review.confirmed\",\n        \"owner\": \"reviewer\"\n      }\n    ]\n  },\n  \"retain_record\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"w-inquiry/issued.phase",
+"w-inquiry/records.json"
+],
+"exit": 0,
+"id": "sample decide issued inquiry",
+"stderr": "",
+"stdout": "{\n  \"rely\": {\n    \"status\": \"release\"\n  },\n  \"retain_record\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"analyze",
+"w-inquiry/proposed.phase",
+"w-inquiry/observer.phase",
+"w-inquiry/histories.json"
+],
+"exit": 0,
+"id": "sample analyze inquiry",
+"stderr": "",
+"stdout": "{\n  \"scope\": \"supplied_histories_and_observation_offers\",\n  \"question\": \"rely\",\n  \"budget\": 2,\n  \"historiesChecked\": 3,\n  \"planningStates\": 4,\n  \"cells\": [\n    {\n      \"observations\": {\n        \"identified\": true\n      },\n      \"histories\": [\n        \"unreviewed\",\n        \"reviewed\"\n      ],\n      \"status\": \"inquiry_available\",\n      \"witness\": [\n        {\n          \"history\": \"unreviewed\",\n          \"answer\": false\n        },\n        {\n          \"history\": \"reviewed\",\n          \"answer\": true\n        }\n      ],\n      \"worstCaseCost\": 2,\n      \"firstObservation\": {\n        \"fact\": \"checked\",\n        \"source\": \"review.confirmed\",\n        \"owner\": \"reviewer\",\n        \"cost\": 2\n      }\n    },\n    {\n      \"observations\": {\n        \"identified\": false\n      },\n      \"histories\": [\n        \"unidentified\"\n      ],\n      \"status\": \"determined\",\n      \"answer\": false,\n      \"worstCaseCost\": 0\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"init",
+"w-plant",
+"plant"
+],
+"exit": 0,
+"id": "init plant",
+"stderr": "",
+"stdout": "Created issued.phase, proposed.phase, records.json, observer.phase, histories.json in w-plant\n"
+},
+{
+"args": [
+"compare",
+"w-plant/issued.phase",
+"w-plant/proposed.phase"
+],
+"exit": 0,
+"id": "sample compare plant",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"excursion\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"peak_reading\": 25\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"w-plant/issued.phase",
+"w-plant/proposed.phase"
+],
+"exit": 2,
+"id": "sample check plant",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"excursion\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"peak_reading\": 25\n      },\n      \"before\": false,\n      \"after\": true\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"w-plant/issued.phase",
+"w-plant/issued.phase"
+],
+"exit": 0,
+"id": "sample check same plant",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"decide",
+"w-plant/proposed.phase",
+"w-plant/records.json"
+],
+"exit": 0,
+"id": "sample decide plant",
+"stderr": "",
+"stdout": "{\n  \"excursion\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"peak_reading\",\n        \"source\": \"trace.peak\",\n        \"owner\": \"instrument_team\",\n        \"unit\": \"units\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"w-plant/issued.phase",
+"w-plant/records.json"
+],
+"exit": 0,
+"id": "sample decide issued plant",
+"stderr": "",
+"stdout": "{\n  \"excursion\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"peak_reading\",\n        \"source\": \"trace.peak\",\n        \"owner\": \"instrument_team\",\n        \"unit\": \"units\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"analyze",
+"w-plant/issued.phase",
+"w-plant/observer.phase",
+"w-plant/histories.json"
+],
+"exit": 0,
+"id": "sample analyze plant",
+"stderr": "",
+"stdout": "{\n  \"scope\": \"supplied_histories_and_observation_offers\",\n  \"question\": \"excursion\",\n  \"budget\": 3,\n  \"historiesChecked\": 3,\n  \"planningStates\": 4,\n  \"cells\": [\n    {\n      \"observations\": {\n        \"mean_reading\": 20\n      },\n      \"histories\": [\n        \"steady_20_20\",\n        \"swing_10_30\"\n      ],\n      \"status\": \"inquiry_available\",\n      \"witness\": [\n        {\n          \"history\": \"steady_20_20\",\n          \"answer\": false\n        },\n        {\n          \"history\": \"swing_10_30\",\n          \"answer\": true\n        }\n      ],\n      \"worstCaseCost\": 3,\n      \"firstObservation\": {\n        \"fact\": \"peak_reading\",\n        \"source\": \"trace.peak\",\n        \"owner\": \"instrument_team\",\n        \"unit\": \"units\",\n        \"cost\": 3\n      }\n    },\n    {\n      \"observations\": {\n        \"mean_reading\": 25\n      },\n      \"histories\": [\n        \"steady_25_25\"\n      ],\n      \"status\": \"determined\",\n      \"answer\": false,\n      \"worstCaseCost\": 0\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"init",
+"w-course",
+"course"
+],
+"exit": 0,
+"id": "init course",
+"stderr": "",
+"stdout": "Created issued.phase, proposed.phase, records.json, observer.phase, histories.json in w-course\n"
+},
+{
+"args": [
+"compare",
+"w-course/issued.phase",
+"w-course/proposed.phase"
+],
+"exit": 0,
+"id": "sample compare course",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"worked_examples\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"embargoed\": true\n      },\n      \"before\": true,\n      \"after\": false\n    },\n    {\n      \"id\": \"list_examples\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"embargoed\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"w-course/issued.phase",
+"w-course/proposed.phase"
+],
+"exit": 2,
+"id": "sample check course",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"worked_examples\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"embargoed\": true\n      },\n      \"before\": true,\n      \"after\": false\n    },\n    {\n      \"id\": \"list_examples\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"embargoed\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"w-course/issued.phase",
+"w-course/issued.phase"
+],
+"exit": 0,
+"id": "sample check same course",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"decide",
+"w-course/proposed.phase",
+"w-course/records.json"
+],
+"exit": 0,
+"id": "sample decide course",
+"stderr": "",
+"stdout": "{\n  \"lesson_notes\": {\n    \"status\": \"release\"\n  },\n  \"worked_examples\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"embargoed\",\n        \"source\": \"rights_register.embargo\",\n        \"owner\": \"rights_officer\"\n      }\n    ]\n  },\n  \"list_examples\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"embargoed\",\n        \"source\": \"rights_register.embargo\",\n        \"owner\": \"rights_officer\"\n      }\n    ]\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"w-course/issued.phase",
+"w-course/records.json"
+],
+"exit": 0,
+"id": "sample decide issued course",
+"stderr": "",
+"stdout": "{\n  \"lesson_notes\": {\n    \"status\": \"release\"\n  },\n  \"worked_examples\": {\n    \"status\": \"release\"\n  },\n  \"list_examples\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"analyze",
+"w-course/proposed.phase",
+"w-course/observer.phase",
+"w-course/histories.json"
+],
+"exit": 0,
+"id": "sample analyze course",
+"stderr": "",
+"stdout": "{\n  \"scope\": \"supplied_histories_and_observation_offers\",\n  \"question\": \"worked_examples\",\n  \"budget\": 1,\n  \"historiesChecked\": 2,\n  \"planningStates\": 3,\n  \"cells\": [\n    {\n      \"observations\": {},\n      \"histories\": [\n        \"open\",\n        \"restricted\"\n      ],\n      \"status\": \"inquiry_available\",\n      \"witness\": [\n        {\n          \"history\": \"open\",\n          \"answer\": true\n        },\n        {\n          \"history\": \"restricted\",\n          \"answer\": false\n        }\n      ],\n      \"worstCaseCost\": 1,\n      \"firstObservation\": {\n        \"fact\": \"embargoed\",\n        \"source\": \"rights_register.embargo\",\n        \"owner\": \"rights_officer\",\n        \"cost\": 1\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"init",
+"w-plans",
+"plans"
+],
+"exit": 0,
+"id": "init plans",
+"stderr": "",
+"stdout": "Created issued.phase, proposed.phase, records.json, observer.phase, histories.json in w-plans\n"
+},
+{
+"args": [
+"compare",
+"w-plans/issued.phase",
+"w-plans/proposed.phase"
+],
+"exit": 0,
+"id": "sample compare plans",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"exports\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": true,\n      \"after\": false\n    },\n    {\n      \"id\": \"scheduled_export\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"w-plans/issued.phase",
+"w-plans/proposed.phase"
+],
+"exit": 2,
+"id": "sample check plans",
+"stderr": "",
+"stdout": "{\n  \"status\": \"review\",\n  \"changes\": [\n    {\n      \"id\": \"exports\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": true,\n      \"after\": false\n    },\n    {\n      \"id\": \"scheduled_export\",\n      \"kind\": \"changed\",\n      \"witness\": {\n        \"seat_count\": 10,\n        \"grandfathered\": false,\n        \"paid\": true\n      },\n      \"before\": true,\n      \"after\": false\n    }\n  ],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"check",
+"w-plans/issued.phase",
+"w-plans/issued.phase"
+],
+"exit": 0,
+"id": "sample check same plans",
+"stderr": "",
+"stdout": "{\n  \"status\": \"preserved\",\n  \"changes\": [],\n  \"bindings\": []\n}\n"
+},
+{
+"args": [
+"decide",
+"w-plans/proposed.phase",
+"w-plans/records.json"
+],
+"exit": 0,
+"id": "sample decide plans",
+"stderr": "",
+"stdout": "{\n  \"exports\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"grandfathered\",\n        \"source\": \"terms.legacy\",\n        \"owner\": \"contracts\"\n      }\n    ]\n  },\n  \"scheduled_export\": {\n    \"status\": \"hold\",\n    \"needs\": [\n      {\n        \"fact\": \"grandfathered\",\n        \"source\": \"terms.legacy\",\n        \"owner\": \"contracts\"\n      }\n    ]\n  },\n  \"view_records\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"decide",
+"w-plans/issued.phase",
+"w-plans/records.json"
+],
+"exit": 0,
+"id": "sample decide issued plans",
+"stderr": "",
+"stdout": "{\n  \"exports\": {\n    \"status\": \"release\"\n  },\n  \"scheduled_export\": {\n    \"status\": \"release\"\n  },\n  \"view_records\": {\n    \"status\": \"release\"\n  }\n}\n"
+},
+{
+"args": [
+"analyze",
+"w-plans/proposed.phase",
+"w-plans/observer.phase",
+"w-plans/histories.json"
+],
+"exit": 0,
+"id": "sample analyze plans",
+"stderr": "",
+"stdout": "{\n  \"scope\": \"supplied_histories_and_observation_offers\",\n  \"question\": \"exports\",\n  \"budget\": 2,\n  \"historiesChecked\": 2,\n  \"planningStates\": 3,\n  \"cells\": [\n    {\n      \"observations\": {\n        \"paid\": true,\n        \"seat_count\": 10\n      },\n      \"histories\": [\n        \"legacy_terms\",\n        \"current_terms\"\n      ],\n      \"status\": \"inquiry_available\",\n      \"witness\": [\n        {\n          \"history\": \"legacy_terms\",\n          \"answer\": true\n        },\n        {\n          \"history\": \"current_terms\",\n          \"answer\": false\n        }\n      ],\n      \"worstCaseCost\": 2,\n      \"firstObservation\": {\n        \"fact\": \"grandfathered\",\n        \"source\": \"terms.legacy\",\n        \"owner\": \"contracts\",\n        \"cost\": 2\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"init",
+"w-default"
+],
+"exit": 0,
+"id": "init default",
+"stderr": "",
+"stdout": "Created issued.phase, proposed.phase, records.json, observer.phase, histories.json in w-default\n"
+},
+{
+"args": [
+"init",
+"w-default"
+],
+"exit": 1,
+"id": "init twice",
+"stderr": "{\"status\":\"hold\",\"reason\":\"EEXIST: file already exists, mkdir 'w-default'\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"init",
+"w-unknown",
+"nothing"
+],
+"exit": 1,
+"id": "init unknown sample",
+"stderr": "{\"status\":\"hold\",\"reason\":\"phaseline init DIRECTORY [inquiry|plant|course|plans|retention|carry]   create a new working directory\\nphaseline compare OLD.phase NEW.phase    print changed guarantees and witnesses\\nphaseline check OLD.phase NEW.phase      exit 0 preserved, 2 review, 1 error\\nphaseline analyze RULES.phase OBSERVER.phase HISTORIES.json   distinguish histories with the declared observations\\nphaseline retain RULES.phase REGIME.json [REVISED.phase]   minimize retained distinctions and check migration\\nphaseline challenge RULES.phase REGIME.json TRACE.json   check a separately recorded sequence\\nphaseline decide RULES.phase CASE.json   evaluate one subject from its records\\nphaseline book RULES.phase REGIME.json   create a versioned codebook\\nphaseline capture BOOK.json CASE.json   obtain a code from available records\\nphaseline carry OLD-BOOK.json NEW-BOOK.json RECEIPT.json BRIDGE.json TRUST.json CASE.json   check a carry across regimes\\nphaseline --version\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"init",
+"w-records",
+"retention"
+],
+"exit": 0,
+"id": "init retention",
+"stderr": "",
+"stdout": "Created issued.phase, proposed.phase, regime.json, trace.json in w-records\n"
+},
+{
+"args": [
+"retain",
+"w-records/issued.phase",
+"w-records/regime.json"
+],
+"exit": 0,
+"id": "retain issued",
+"stderr": "",
+"stdout": "{\n  \"scope\": \"declared_finite_deterministic_regime\",\n  \"states\": 5,\n  \"questions\": [\n    \"rely\"\n  ],\n  \"actions\": [\n    \"publish\",\n    \"recall\"\n  ],\n  \"observe\": [\n    \"released\"\n  ],\n  \"budget\": 3,\n  \"issued\": {\n    \"classes\": [\n      {\n        \"code\": 0,\n        \"histories\": [\n          \"draft_a\",\n          \"draft_b\"\n        ],\n        \"answers\": [\n          false\n        ],\n        \"next\": [\n          1,\n          0\n        ]\n      },\n      {\n        \"code\": 1,\n        \"histories\": [\n          \"issued_a\",\n          \"issued_b\",\n          \"copy_b\"\n        ],\n        \"answers\": [\n          true\n        ],\n        \"next\": [\n          1,\n          0\n        ]\n      }\n    ],\n    \"fixedWidthBits\": 1,\n    \"refinementPasses\": 1,\n    \"encoder\": {\n      \"status\": \"encodable\",\n      \"entries\": [\n        {\n          \"observations\": {\n            \"released\": false\n          },\n          \"code\": 0\n        },\n        {\n          \"observations\": {\n            \"released\": true\n          },\n          \"code\": 1\n        }\n      ]\n    }\n  }\n}\n"
+},
+{
+"args": [
+"retain",
+"w-records/issued.phase",
+"w-records/regime.json",
+"w-records/proposed.phase"
+],
+"exit": 0,
+"id": "retain revised",
+"stderr": "",
+"stdout": "{\n  \"scope\": \"declared_finite_deterministic_regime\",\n  \"states\": 5,\n  \"questions\": [\n    \"rely\"\n  ],\n  \"actions\": [\n    \"publish\",\n    \"recall\"\n  ],\n  \"observe\": [\n    \"released\"\n  ],\n  \"budget\": 3,\n  \"issued\": {\n    \"classes\": [\n      {\n        \"code\": 0,\n        \"histories\": [\n          \"draft_a\",\n          \"draft_b\"\n        ],\n        \"answers\": [\n          false\n        ],\n        \"next\": [\n          1,\n          0\n        ]\n      },\n      {\n        \"code\": 1,\n        \"histories\": [\n          \"issued_a\",\n          \"issued_b\",\n          \"copy_b\"\n        ],\n        \"answers\": [\n          true\n        ],\n        \"next\": [\n          1,\n          0\n        ]\n      }\n    ],\n    \"fixedWidthBits\": 1,\n    \"refinementPasses\": 1,\n    \"encoder\": {\n      \"status\": \"encodable\",\n      \"entries\": [\n        {\n          \"observations\": {\n            \"released\": false\n          },\n          \"code\": 0\n        },\n        {\n          \"observations\": {\n            \"released\": true\n          },\n          \"code\": 1\n        }\n      ]\n    }\n  },\n  \"proposed\": {\n    \"classes\": [\n      {\n        \"code\": 0,\n        \"histories\": [\n          \"draft_a\",\n          \"issued_a\"\n        ],\n        \"answers\": [\n          false\n        ],\n        \"next\": [\n          0,\n          0\n        ]\n      },\n      {\n        \"code\": 1,\n        \"histories\": [\n          \"draft_b\"\n        ],\n        \"answers\": [\n          false\n        ],\n        \"next\": [\n          2,\n          1\n        ]\n      },\n      {\n        \"code\": 2,\n        \"histories\": [\n          \"issued_b\",\n          \"copy_b\"\n        ],\n        \"answers\": [\n          true\n        ],\n        \"next\": [\n          2,\n          1\n        ]\n      }\n    ],\n    \"fixedWidthBits\": 2,\n    \"refinementPasses\": 2,\n    \"encoder\": {\n      \"status\": \"unavailable_from_snapshot\",\n      \"observations\": {\n        \"released\": false\n      },\n      \"witness\": {\n        \"histories\": [\n          \"draft_a\",\n          \"draft_b\"\n        ],\n        \"after\": [\n          \"publish\"\n        ],\n        \"question\": \"rely\",\n        \"answers\": [\n          false,\n          true\n        ]\n      }\n    }\n  },\n  \"migration\": {\n    \"basis\": \"conditional_on_an_obtained_issued_code\",\n    \"status\": \"old_code_insufficient\",\n    \"extraFixedWidthBits\": 1,\n    \"decoder\": [\n      [\n        0,\n        1\n      ],\n      [\n        0,\n        2\n      ]\n    ],\n    \"witness\": {\n      \"histories\": [\n        \"draft_a\",\n        \"draft_b\"\n      ],\n      \"after\": [\n        \"publish\"\n      ],\n      \"question\": \"rely\",\n      \"answers\": [\n        false,\n        true\n      ]\n    },\n    \"recovery\": {\n      \"status\": \"within_budget\",\n      \"worstCaseObservationCost\": 3,\n      \"planningStates\": 6,\n      \"cells\": [\n        {\n          \"oldCode\": 0,\n          \"observations\": {\n            \"released\": false\n          },\n          \"cost\": 3,\n          \"firstObservation\": \"checked\",\n          \"strategy\": {\n            \"read\": \"checked\",\n            \"source\": \"review.signed\",\n            \"owner\": \"reviewer\",\n            \"cost\": 3,\n            \"branches\": [\n              {\n                \"value\": false,\n                \"then\": {\n                  \"code\": 0\n                }\n              },\n              {\n                \"value\": true,\n                \"then\": {\n                  \"code\": 1\n                }\n              }\n            ]\n          }\n        },\n        {\n          \"oldCode\": 1,\n          \"observations\": {\n            \"released\": true\n          },\n          \"cost\": 3,\n          \"firstObservation\": \"checked\",\n          \"strategy\": {\n            \"read\": \"checked\",\n            \"source\": \"review.signed\",\n            \"owner\": \"reviewer\",\n            \"cost\": 3,\n            \"branches\": [\n              {\n                \"value\": false,\n                \"then\": {\n                  \"code\": 0\n                }\n              },\n              {\n                \"value\": true,\n                \"then\": {\n                  \"code\": 2\n                }\n              }\n            ]\n          }\n        }\n      ]\n    }\n  }\n}\n"
+},
+{
+"args": [
+"challenge",
+"w-records/proposed.phase",
+"w-records/regime.json",
+"w-records/trace.json"
+],
+"exit": 0,
+"id": "challenge consistent",
+"stderr": "",
+"stdout": "{\n  \"scope\": \"supplied_trace\",\n  \"status\": \"consistent\",\n  \"steps\": 2,\n  \"remainingStates\": [\n    \"issued_a\"\n  ]\n}\n"
+},
+{
+"args": [
+"challenge",
+"w-records/issued.phase",
+"w-records/regime.json",
+"w-records/trace.json"
+],
+"exit": 2,
+"id": "challenge issued",
+"stderr": "",
+"stdout": "{\n  \"scope\": \"supplied_trace\",\n  \"status\": \"inconsistent\",\n  \"firstIncompatibleStep\": 1,\n  \"recorded\": {\n    \"action\": \"publish\",\n    \"observe\": {\n      \"released\": true\n    },\n    \"answers\": {\n      \"rely\": false\n    }\n  },\n  \"possibilitiesBeforeReading\": [\n    {\n      \"id\": \"issued_a\",\n      \"observations\": {\n        \"released\": true\n      },\n      \"answers\": {\n        \"rely\": true\n      }\n    },\n    {\n      \"id\": \"issued_b\",\n      \"observations\": {\n        \"released\": true\n      },\n      \"answers\": {\n        \"rely\": true\n      }\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"init",
+"w-carry",
+"carry"
+],
+"exit": 0,
+"id": "init carry",
+"stderr": "",
+"stdout": "Created old.phase, new.phase, old.json, new.json, at-issue.json, at-review.json, bridge.json, trust.json in w-carry\n"
+},
+{
+"args": [
+"book",
+"w-carry/old.phase",
+"w-carry/old.json"
+],
+"exit": 0,
+"id": "book old",
+"stderr": "",
+"stdout": "{\n  \"format\": \"phaseline.codebook/1\",\n  \"source\": \"fact reserved from desk.reservation owner librarian missing hold_dependents\\nguarantee pickup when reserved\\n\",\n  \"regime\": {\n    \"questions\": [\n      \"pickup\"\n    ],\n    \"actions\": [\n      \"close\"\n    ],\n    \"observe\": [],\n    \"offers\": {\n      \"reserved\": 1\n    },\n    \"budget\": 3,\n    \"states\": [\n      {\n        \"id\": \"unbooked\",\n        \"facts\": {\n          \"reserved\": false\n        },\n        \"next\": {\n          \"close\": \"unbooked\"\n        }\n      },\n      {\n        \"id\": \"booked\",\n        \"facts\": {\n          \"reserved\": true\n        },\n        \"next\": {\n          \"close\": \"booked\"\n        }\n      }\n    ]\n  },\n  \"classes\": [\n    {\n      \"code\": 0,\n      \"histories\": [\n        \"unbooked\"\n      ],\n      \"answers\": [\n        false\n      ],\n      \"next\": [\n        0\n      ]\n    },\n    {\n      \"code\": 1,\n      \"histories\": [\n        \"booked\"\n      ],\n      \"answers\": [\n        true\n      ],\n      \"next\": [\n        1\n      ]\n    }\n  ],\n  \"id\": \"1561ec4434f62f7edb4fc6b11324ce3e7e037d13b05227e85b3d52319f5eacc0\"\n}\n"
+},
+{
+"args": [
+"book",
+"w-carry/new.phase",
+"w-carry/new.json"
+],
+"exit": 0,
+"id": "book new",
+"stderr": "",
+"stdout": "{\n  \"format\": \"phaseline.codebook/1\",\n  \"source\": \"fact reserved from desk.reservation owner librarian missing hold_dependents\\nfact evening from rota.evening owner scheduler missing hold_dependents\\nguarantee pickup when reserved and evening\\n\",\n  \"regime\": {\n    \"questions\": [\n      \"pickup\"\n    ],\n    \"actions\": [\n      \"close\"\n    ],\n    \"observe\": [],\n    \"offers\": {\n      \"evening\": 2\n    },\n    \"budget\": 3,\n    \"states\": [\n      {\n        \"id\": \"unbooked_closed\",\n        \"facts\": {\n          \"reserved\": false,\n          \"evening\": false\n        },\n        \"next\": {\n          \"close\": \"unbooked_closed\"\n        }\n      },\n      {\n        \"id\": \"unbooked_open\",\n        \"facts\": {\n          \"reserved\": false,\n          \"evening\": true\n        },\n        \"next\": {\n          \"close\": \"unbooked_closed\"\n        }\n      },\n      {\n        \"id\": \"booked_closed\",\n        \"facts\": {\n          \"reserved\": true,\n          \"evening\": false\n        },\n        \"next\": {\n          \"close\": \"booked_closed\"\n        }\n      },\n      {\n        \"id\": \"booked_open\",\n        \"facts\": {\n          \"reserved\": true,\n          \"evening\": true\n        },\n        \"next\": {\n          \"close\": \"booked_closed\"\n        }\n      }\n    ]\n  },\n  \"classes\": [\n    {\n      \"code\": 0,\n      \"histories\": [\n        \"unbooked_closed\",\n        \"unbooked_open\",\n        \"booked_closed\"\n      ],\n      \"answers\": [\n        false\n      ],\n      \"next\": [\n        0\n      ]\n    },\n    {\n      \"code\": 1,\n      \"histories\": [\n        \"booked_open\"\n      ],\n      \"answers\": [\n        true\n      ],\n      \"next\": [\n        0\n      ]\n    }\n  ],\n  \"id\": \"868db34424f7c363f08bf77aa7a6102326fc5af3f0cfd38ed360a0d51991642b\"\n}\n"
+},
+{
+"args": [
+"capture",
+"old-book.json",
+"w-carry/at-issue.json"
+],
+"exit": 0,
+"id": "capture at issue",
+"stderr": "",
+"stdout": "{\n  \"status\": \"obtained\",\n  \"receipt\": {\n    \"format\": \"phaseline.capture/1\",\n    \"book\": \"1561ec4434f62f7edb4fc6b11324ce3e7e037d13b05227e85b3d52319f5eacc0\",\n    \"subject\": \"scope_7\",\n    \"at\": 10,\n    \"asOf\": 10,\n    \"evidence\": \"b9a079ea9826bf73fc19d6ff18216d9b805d77fcb96e0dc4c19aa782321aee63\",\n    \"predecessor\": null,\n    \"code\": 1,\n    \"limit\": 3,\n    \"spent\": 1,\n    \"id\": \"4b183c801b6c00811fb2031c0ffd46f0b1326f6132c648478dde21f097efdcb8\"\n  },\n  \"reads\": [\n    {\n      \"fact\": \"reserved\",\n      \"source\": \"desk.reservation\",\n      \"owner\": \"librarian\",\n      \"cost\": 1\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"capture",
+"old-book.json",
+"empty-scope.json"
+],
+"exit": 2,
+"id": "capture without records",
+"stderr": "",
+"stdout": "{\n  \"status\": \"hold\",\n  \"reason\": \"missing or conflicting observation\",\n  \"needs\": {\n    \"fact\": \"reserved\",\n    \"source\": \"desk.reservation\",\n    \"owner\": \"librarian\"\n  },\n  \"reads\": [\n    {\n      \"fact\": \"reserved\",\n      \"source\": \"desk.reservation\",\n      \"owner\": \"librarian\",\n      \"cost\": 1\n    }\n  ],\n  \"spent\": 1\n}\n"
+},
+{
+"args": [
+"carry",
+"old-book.json",
+"new-book.json",
+"receipt.json",
+"w-carry/bridge.json",
+"w-carry/trust.json",
+"w-carry/at-review.json"
+],
+"exit": 0,
+"id": "carry",
+"stderr": "",
+"stdout": "{\n  \"status\": \"obtained\",\n  \"receipt\": {\n    \"format\": \"phaseline.capture/1\",\n    \"book\": \"868db34424f7c363f08bf77aa7a6102326fc5af3f0cfd38ed360a0d51991642b\",\n    \"subject\": \"scope_7\",\n    \"at\": 10,\n    \"asOf\": 11,\n    \"evidence\": \"36b29552e7c2bc207ba0005a3805b6dbcda23cea7d416d2b570a0c27c08c9af3\",\n    \"predecessor\": {\n      \"receipt\": \"4b183c801b6c00811fb2031c0ffd46f0b1326f6132c648478dde21f097efdcb8\",\n      \"authorization\": \"67b1ff904da91965add7fa9da2d8e1fc8ace2d86322d12355b3cf38489e69edb\"\n    },\n    \"code\": 1,\n    \"limit\": 3,\n    \"spent\": 3,\n    \"id\": \"394c0990f5a8a08f2864a1f02ae4afd34a46c32f8696c1c8bfa85b7eafcb1661\"\n  },\n  \"reads\": [\n    {\n      \"fact\": \"evening\",\n      \"source\": \"rota.evening\",\n      \"owner\": \"scheduler\",\n      \"cost\": 2\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"carry",
+"old-book.json",
+"new-book.json",
+"receipt.json",
+"w-carry/bridge.json",
+"w-carry/trust.json",
+"review-empty.json"
+],
+"exit": 2,
+"id": "carry without records",
+"stderr": "",
+"stdout": "{\n  \"status\": \"hold\",\n  \"reason\": \"missing or conflicting observation\",\n  \"needs\": {\n    \"fact\": \"evening\",\n    \"source\": \"rota.evening\",\n    \"owner\": \"scheduler\"\n  },\n  \"reads\": [\n    {\n      \"fact\": \"evening\",\n      \"source\": \"rota.evening\",\n      \"owner\": \"scheduler\",\n      \"cost\": 2\n    }\n  ],\n  \"spent\": 3\n}\n"
+},
+{
+"args": [
+"carry",
+"old-book.json",
+"new-book.json",
+"receipt.json",
+"w-carry/bridge.json",
+"w-carry/trust.json",
+"review-closed.json"
+],
+"exit": 0,
+"id": "carry closed desk",
+"stderr": "",
+"stdout": "{\n  \"status\": \"obtained\",\n  \"receipt\": {\n    \"format\": \"phaseline.capture/1\",\n    \"book\": \"868db34424f7c363f08bf77aa7a6102326fc5af3f0cfd38ed360a0d51991642b\",\n    \"subject\": \"scope_7\",\n    \"at\": 10,\n    \"asOf\": 11,\n    \"evidence\": \"3bba19fcfd0f3760b983fbdffe9cbf63ea0847c09e98f9bbb36d14b1adec0f4d\",\n    \"predecessor\": {\n      \"receipt\": \"4b183c801b6c00811fb2031c0ffd46f0b1326f6132c648478dde21f097efdcb8\",\n      \"authorization\": \"67b1ff904da91965add7fa9da2d8e1fc8ace2d86322d12355b3cf38489e69edb\"\n    },\n    \"code\": 0,\n    \"limit\": 3,\n    \"spent\": 3,\n    \"id\": \"57ffd28a943bdf4427db8118e9a1978d74679f7b1a1e5328ab6914b6dce4892f\"\n  },\n  \"reads\": [\n    {\n      \"fact\": \"evening\",\n      \"source\": \"rota.evening\",\n      \"owner\": \"scheduler\",\n      \"cost\": 2\n    }\n  ]\n}\n"
+},
+{
+"args": [
+"carry",
+"old-book.json",
+"new-book.json",
+"receipt.json",
+"w-carry/bridge.json",
+"w-carry/trust.json",
+"review-other.json"
+],
+"exit": 2,
+"id": "carry wrong owner",
+"stderr": "",
+"stdout": "{\n  \"status\": \"hold\",\n  \"reason\": \"missing or conflicting observation\",\n  \"needs\": {\n    \"fact\": \"evening\",\n    \"source\": \"rota.evening\",\n    \"owner\": \"scheduler\"\n  },\n  \"reads\": [\n    {\n      \"fact\": \"evening\",\n      \"source\": \"rota.evening\",\n      \"owner\": \"scheduler\",\n      \"cost\": 2\n    }\n  ],\n  \"spent\": 3\n}\n"
+},
+{
+"args": [
+"carry",
+"old-book.json",
+"new-book.json",
+"receipt.json",
+"w-carry/bridge.json",
+"w-carry/trust.json",
+"review-conflict.json"
+],
+"exit": 2,
+"id": "carry conflict",
+"stderr": "",
+"stdout": "{\n  \"status\": \"hold\",\n  \"reason\": \"missing or conflicting observation\",\n  \"needs\": {\n    \"fact\": \"evening\",\n    \"source\": \"rota.evening\",\n    \"owner\": \"scheduler\"\n  },\n  \"reads\": [\n    {\n      \"fact\": \"evening\",\n      \"source\": \"rota.evening\",\n      \"owner\": \"scheduler\",\n      \"cost\": 2\n    }\n  ],\n  \"spent\": 3\n}\n"
+},
+{
+"args": [
+"carry",
+"old-book.json",
+"new-book.json",
+"receipt.json",
+"w-carry/bridge.json",
+"w-carry/trust.json",
+"review-late.json"
+],
+"exit": 2,
+"id": "carry expired",
+"stderr": "",
+"stdout": "{\n  \"status\": \"hold\",\n  \"reason\": \"no applicable authority for this correspondence\"\n}\n"
+},
+{
+"args": [
+"carry",
+"old-book.json",
+"new-book.json",
+"receipt.json",
+"w-carry/bridge.json",
+"w-carry/trust.json",
+"review-subject.json"
+],
+"exit": 2,
+"id": "carry wrong subject",
+"stderr": "",
+"stdout": "{\n  \"status\": \"hold\",\n  \"reason\": \"wrong subject, event or review time\"\n}\n"
+},
+{
+"args": [
+"carry",
+"new-book.json",
+"old-book.json",
+"receipt.json",
+"w-carry/bridge.json",
+"w-carry/trust.json",
+"w-carry/at-review.json"
+],
+"exit": 2,
+"id": "carry swapped books",
+"stderr": "",
+"stdout": "{\n  \"status\": \"hold\",\n  \"reason\": \"missing capture or wrong predecessor codebook\"\n}\n"
+},
+{
+"args": [],
+"exit": 0,
+"id": "no command",
+"stderr": "",
+"stdout": "phaseline init DIRECTORY [inquiry|plant|course|plans|retention|carry]   create a new working directory\nphaseline compare OLD.phase NEW.phase    print changed guarantees and witnesses\nphaseline check OLD.phase NEW.phase      exit 0 preserved, 2 review, 1 error\nphaseline analyze RULES.phase OBSERVER.phase HISTORIES.json   distinguish histories with the declared observations\nphaseline retain RULES.phase REGIME.json [REVISED.phase]   minimize retained distinctions and check migration\nphaseline challenge RULES.phase REGIME.json TRACE.json   check a separately recorded sequence\nphaseline decide RULES.phase CASE.json   evaluate one subject from its records\nphaseline book RULES.phase REGIME.json   create a versioned codebook\nphaseline capture BOOK.json CASE.json   obtain a code from available records\nphaseline carry OLD-BOOK.json NEW-BOOK.json RECEIPT.json BRIDGE.json TRUST.json CASE.json   check a carry across regimes\nphaseline --version\n"
+},
+{
+"args": [
+"--help"
+],
+"exit": 0,
+"id": "help",
+"stderr": "",
+"stdout": "phaseline init DIRECTORY [inquiry|plant|course|plans|retention|carry]   create a new working directory\nphaseline compare OLD.phase NEW.phase    print changed guarantees and witnesses\nphaseline check OLD.phase NEW.phase      exit 0 preserved, 2 review, 1 error\nphaseline analyze RULES.phase OBSERVER.phase HISTORIES.json   distinguish histories with the declared observations\nphaseline retain RULES.phase REGIME.json [REVISED.phase]   minimize retained distinctions and check migration\nphaseline challenge RULES.phase REGIME.json TRACE.json   check a separately recorded sequence\nphaseline decide RULES.phase CASE.json   evaluate one subject from its records\nphaseline book RULES.phase REGIME.json   create a versioned codebook\nphaseline capture BOOK.json CASE.json   obtain a code from available records\nphaseline carry OLD-BOOK.json NEW-BOOK.json RECEIPT.json BRIDGE.json TRUST.json CASE.json   check a carry across regimes\nphaseline --version\n"
+},
+{
+"args": [
+"--version"
+],
+"exit": 0,
+"id": "version",
+"stderr": "",
+"stdout": "0.4.1\n"
+},
+{
+"args": [
+"bogus"
+],
+"exit": 1,
+"id": "unknown command",
+"stderr": "{\"status\":\"hold\",\"reason\":\"phaseline init DIRECTORY [inquiry|plant|course|plans|retention|carry]   create a new working directory\\nphaseline compare OLD.phase NEW.phase    print changed guarantees and witnesses\\nphaseline check OLD.phase NEW.phase      exit 0 preserved, 2 review, 1 error\\nphaseline analyze RULES.phase OBSERVER.phase HISTORIES.json   distinguish histories with the declared observations\\nphaseline retain RULES.phase REGIME.json [REVISED.phase]   minimize retained distinctions and check migration\\nphaseline challenge RULES.phase REGIME.json TRACE.json   check a separately recorded sequence\\nphaseline decide RULES.phase CASE.json   evaluate one subject from its records\\nphaseline book RULES.phase REGIME.json   create a versioned codebook\\nphaseline capture BOOK.json CASE.json   obtain a code from available records\\nphaseline carry OLD-BOOK.json NEW-BOOK.json RECEIPT.json BRIDGE.json TRUST.json CASE.json   check a carry across regimes\\nphaseline --version\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare"
+],
+"exit": 1,
+"id": "compare no files",
+"stderr": "{\"status\":\"hold\",\"reason\":\"phaseline init DIRECTORY [inquiry|plant|course|plans|retention|carry]   create a new working directory\\nphaseline compare OLD.phase NEW.phase    print changed guarantees and witnesses\\nphaseline check OLD.phase NEW.phase      exit 0 preserved, 2 review, 1 error\\nphaseline analyze RULES.phase OBSERVER.phase HISTORIES.json   distinguish histories with the declared observations\\nphaseline retain RULES.phase REGIME.json [REVISED.phase]   minimize retained distinctions and check migration\\nphaseline challenge RULES.phase REGIME.json TRACE.json   check a separately recorded sequence\\nphaseline decide RULES.phase CASE.json   evaluate one subject from its records\\nphaseline book RULES.phase REGIME.json   create a versioned codebook\\nphaseline capture BOOK.json CASE.json   obtain a code from available records\\nphaseline carry OLD-BOOK.json NEW-BOOK.json RECEIPT.json BRIDGE.json TRUST.json CASE.json   check a carry across regimes\\nphaseline --version\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase"
+],
+"exit": 1,
+"id": "compare one file",
+"stderr": "{\"status\":\"hold\",\"reason\":\"phaseline init DIRECTORY [inquiry|plant|course|plans|retention|carry]   create a new working directory\\nphaseline compare OLD.phase NEW.phase    print changed guarantees and witnesses\\nphaseline check OLD.phase NEW.phase      exit 0 preserved, 2 review, 1 error\\nphaseline analyze RULES.phase OBSERVER.phase HISTORIES.json   distinguish histories with the declared observations\\nphaseline retain RULES.phase REGIME.json [REVISED.phase]   minimize retained distinctions and check migration\\nphaseline challenge RULES.phase REGIME.json TRACE.json   check a separately recorded sequence\\nphaseline decide RULES.phase CASE.json   evaluate one subject from its records\\nphaseline book RULES.phase REGIME.json   create a versioned codebook\\nphaseline capture BOOK.json CASE.json   obtain a code from available records\\nphaseline carry OLD-BOOK.json NEW-BOOK.json RECEIPT.json BRIDGE.json TRUST.json CASE.json   check a carry across regimes\\nphaseline --version\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"or.phase",
+"xor.phase"
+],
+"exit": 1,
+"id": "compare three files",
+"stderr": "{\"status\":\"hold\",\"reason\":\"phaseline init DIRECTORY [inquiry|plant|course|plans|retention|carry]   create a new working directory\\nphaseline compare OLD.phase NEW.phase    print changed guarantees and witnesses\\nphaseline check OLD.phase NEW.phase      exit 0 preserved, 2 review, 1 error\\nphaseline analyze RULES.phase OBSERVER.phase HISTORIES.json   distinguish histories with the declared observations\\nphaseline retain RULES.phase REGIME.json [REVISED.phase]   minimize retained distinctions and check migration\\nphaseline challenge RULES.phase REGIME.json TRACE.json   check a separately recorded sequence\\nphaseline decide RULES.phase CASE.json   evaluate one subject from its records\\nphaseline book RULES.phase REGIME.json   create a versioned codebook\\nphaseline capture BOOK.json CASE.json   obtain a code from available records\\nphaseline carry OLD-BOOK.json NEW-BOOK.json RECEIPT.json BRIDGE.json TRUST.json CASE.json   check a carry across regimes\\nphaseline --version\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide"
+],
+"exit": 1,
+"id": "decide no files",
+"stderr": "{\"status\":\"hold\",\"reason\":\"phaseline init DIRECTORY [inquiry|plant|course|plans|retention|carry]   create a new working directory\\nphaseline compare OLD.phase NEW.phase    print changed guarantees and witnesses\\nphaseline check OLD.phase NEW.phase      exit 0 preserved, 2 review, 1 error\\nphaseline analyze RULES.phase OBSERVER.phase HISTORIES.json   distinguish histories with the declared observations\\nphaseline retain RULES.phase REGIME.json [REVISED.phase]   minimize retained distinctions and check migration\\nphaseline challenge RULES.phase REGIME.json TRACE.json   check a separately recorded sequence\\nphaseline decide RULES.phase CASE.json   evaluate one subject from its records\\nphaseline book RULES.phase REGIME.json   create a versioned codebook\\nphaseline capture BOOK.json CASE.json   obtain a code from available records\\nphaseline carry OLD-BOOK.json NEW-BOOK.json RECEIPT.json BRIDGE.json TRUST.json CASE.json   check a carry across regimes\\nphaseline --version\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"no-such.phase",
+"and.phase"
+],
+"exit": 1,
+"id": "compare missing file",
+"stderr": "{\"status\":\"hold\",\"reason\":\"ENOENT: no such file or directory, open 'no-such.phase'\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"no-such.json"
+],
+"exit": 1,
+"id": "decide missing case",
+"stderr": "{\"status\":\"hold\",\"reason\":\"ENOENT: no such file or directory, open 'no-such.json'\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"compare",
+"and.phase",
+"w-default"
+],
+"exit": 1,
+"id": "compare a directory",
+"stderr": "{\"status\":\"hold\",\"reason\":\"EISDIR: illegal operation on a directory, read\"}\n",
+"stdout": ""
+},
+{
+"args": [
+"decide",
+"and.phase",
+"and.phase"
+],
+"exit": 1,
+"id": "decide rules as case",
+"stderr": "{\"status\":\"hold\",\"reason\":\"Unexpected token 'c', \\\"fact a from \\\"... is not valid JSON\"}\n",
+"stdout": ""
+}
+],
+"version": "0.4.1"
+}

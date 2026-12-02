@@ -9,7 +9,17 @@ The released package is on npm. From the project that will use it, run:
     npm install --save-dev @verifyrun/phaseline
     npx --no-install phaseline --version
 
-For an unpublished candidate, install its local .tgz file. After publication under the next tag, use npm install --save-dev @verifyrun/phaseline@next. For a reproducible installation, pin the exact version. The checker runs locally. To explore the archive without installing it, extract it and run from the package directory:
+For a reproducible installation, pin the exact version:
+
+    npm install --save-dev --save-exact @verifyrun/phaseline@0.5.0
+
+Release candidates are published under the next tag. For an unpublished candidate, install its local .tgz file. The checker runs locally and has no dependencies.
+
+CONTRACT.md, shipped with the package, states exactly what compare, check and decide read and
+print, how they refuse, what they do not establish, and how 0.5 differs from 0.4.1. CHANGELOG.md
+lists what changed and how to migrate.
+
+To explore the archive without installing it, extract it and run from the package directory:
 
   node phase.mjs init inquiry
   node phase.mjs analyze inquiry/proposed.phase inquiry/observer.phase inquiry/histories.json
@@ -133,14 +143,72 @@ that carries across requests, declare `standing` and keep the source’s effecti
 
 ## Use it as a library
 
-    import {decide, gate, compare} from "@verifyrun/phaseline";
+    import {decide, gate, compare, directions} from "@verifyrun/phaseline";
 
     if (gate(rules, subjectCase, "refund")) issueRefund();       // true only on release
     const {refund} = decide(rules, subjectCase);                 // status, and needs when held
     const {status, changes} = compare(oldRules, newRules);       // "preserved" or "review"
+    const {guarantees} = directions(oldRules, newRules);         // lost and gained inputs, counted
 
 rules is the rule file text and subjectCase is the case object. TypeScript types
 ship with the package. Each function throws an Error with a plain reason on bad input.
+
+compare returns {status, changes, bindings}. The compare command prints the same three
+fields and adds a warnings list only when a newly used fact has no fact line and is one
+edit away from a known name or was a guarantee before. Every change carries all five of
+id, kind, witness, before and after:
+
+    kind        witness      before          after
+    changed     an input     true or false   the opposite answer
+    added       an input     "absent"        true
+    added       null         "absent"        false    the new guarantee is true on no input
+    withdrawn   an input     true            "absent"
+    withdrawn   null         false           "absent" the old guarantee was true on no input
+
+An input is one value for each fact the guarantee reads, and {} when it reads none.
+witness is null, never missing, when there is no input to show, and "absent" is text, not a
+yes-or-no. Test kind, or compare witness with null, before reading the other fields; the
+shipped types make a strict TypeScript build refuse a reading that skips the test. Each
+entry of bindings is {id, before, after} with the fact's declared source, owner and
+optional words on each side; before is null for a fact only the new file declares and
+after is null for one only the old file declares.
+
+## Count what an edit takes away and what it adds
+
+compare shows one input for each changed guarantee, the first on which the two files differ.
+One input cannot say whether an edit only widens a guarantee, only narrows it, or does both.
+To read an edit one way, ask for the counts:
+
+    npx --no-install phaseline compare --directions OLD.phase NEW.phase
+
+    {"status": "review",
+     "guarantees": [{"id": "serve", "kind": "changed", "inputs": "4",
+       "lost":   {"count": "1", "witness": {"right": false, "left": true}},
+       "gained": {"count": "1", "witness": {"right": true, "left": false}}}],
+     "bindings": []}
+
+lost counts the inputs the old file released and the new one does not: promises taken away.
+gained counts the inputs the new file releases and the old one did not: new effects. Every
+existing promise survives the edit exactly when no entry has lost inputs, so an edit that
+only adds a guarantee, or only widens one, keeps them all. An added guarantee loses nothing
+and a withdrawn one gains nothing.
+
+inputs is the size of the guarantee's declared domain: every combination of the yes/no
+facts, and every whole number in the declared range of each quantity, that either file's
+condition reads. Counts are exact and written as text, because a quantity range can hold
+more inputs than a JSON number carries; witness is null exactly when the count is "0". Each
+witness is the first input of its kind in the order compare lists facts. It is not claimed
+to be the smallest or shortest by any other measure.
+
+status and bindings are the ones compare reports, and guarantees has one entry for each
+entry of compare's changes, in the same order. A change of source or owner alone moves no
+input and is still "review", because the evidence behind every release changed.
+check --directions prints the same report and exits 2 on review. From a program, call
+directions(oldRules, newRules). --directions takes no --solver.
+
+The counts cover the declared inputs. They do not say how often an input occurs, and they
+say nothing about an input the rule files do not declare. Run node directions-check.mjs to
+compare 940 counted guarantees with decisions on every input of their domains.
 
 ## Check rule edits in CI
 
@@ -159,11 +227,13 @@ example input for each, and 1 on a mistake in either file.
 starts a service on this computer only (127.0.0.1). It reads no files and keeps
 nothing between requests. Send JSON with content-type application/json:
 
-  POST /decide    {"rules": "<rule file text>", "case": {...}, "explain": false}
-  POST /compare   {"old": "<rule file text>", "new": "<rule file text>"}
+  POST /decide       {"rules": "<rule file text>", "case": {...}, "explain": false}
+  POST /compare      {"old": "<rule file text>", "new": "<rule file text>"}
+  POST /directions   {"old": "<rule file text>", "new": "<rule file text>"}
   GET  /health
 
-A reply with HTTP 200 is the same JSON the command prints. Any other status carries
+A reply with HTTP 200 is the JSON the library function returns: what the command prints,
+without the compare command's warnings list. Any other status carries
 {"status":"hold","reason":"..."}. From Python, with no extra packages:
 
     import json, urllib.request, urllib.error
@@ -208,6 +278,50 @@ Experiments, source packages and scope: https://phaseline.dev/evidence
 
 Cross-regime handoff, trust inputs and runnable terminal example: https://phaseline.dev/install.html#carry
 Run node carry-check.mjs to replay signed and missing evidence, budget and stale-codebook controls.
+
+## What capture, carry and encode read
+
+capture, carry and encode settle one code for a subject from the records in the case. The
+regime names free observations (observe), priced ones (offers) and a budget.
+
+- Free observations are read first. One the records do not supply narrows nothing: no record
+  from the declared owner, records that disagree, a value outside the declared type, or
+  records older than the fact's within N allows.
+- A priced reading is made only when the remaining histories disagree on it and it lies on a
+  sequence of readings that could settle the case with what is left. When one sequence is
+  sure to settle the case within the budget, that sequence is followed and the charge never
+  exceeds its worst case. Otherwise the cheapest reading that could settle the case is made.
+  A reading that cannot help is never bought.
+- A code is issued only when every remaining history has it. unobserved then lists each
+  free observation that separates admitted histories and was not supplied.
+- A priced record that was never needed is not read. If it contradicts the code that was
+  issued, nothing here notices; records that are read and fit no admitted history give the
+  hold "the permitted records contradict all admitted histories".
+
+A hold says which of three things stopped it:
+
+    capture and carry reason                                encode status   what it establishes
+    missing or conflicting observation                      (needs is set)  a declared reading was not supplied; needs names its
+                                                                            fact, source and owner, and how the records disagree
+    observation budget exhausted                            over_budget     a reading could settle the case and costs more than
+                                                                            what is left; neededAtLeast (leastAdditionalCost) is
+                                                                            the cheapest that could
+    available observations cannot distinguish these codes   unresolved      no offered reading and reply leaves one code
+
+neededWorstCase (worstCaseAdditionalCost from encode) is present only when some sequence is
+sure to settle the case. With an enumerated codebook, capture and carry stop at a priced
+reading that comes back empty and ask for it. With finite variables, capture, carry and
+encode charge it and go on with the other readings, and report the encode status as the
+hold's reason. Each call is a pure replay: a hold reports what it spent and stores nothing,
+and only an issued receipt carries the amount into a later carry. Run
+node settlement-check.mjs to replay more than 11,000 cases against a reference that
+enumerates every set of offered facts and every reading order.
+
+carry checks the receipt, both codebooks, the dates and the signature on the bridge against
+the key you pin. It does not check that a signed successor map is complete. A signed map
+that lists only some successors yields a code under that premise, and an independent current
+record can say the opposite; carry-check.mjs shows both. The application establishes who
+may sign, that the map covers every admitted successor, and that anything was delivered.
 
 For larger comparisons, install the Z3 executable on PATH, then run
 
@@ -345,7 +459,7 @@ A counterexample gives two raw inputs with the same retained record. Where a rea
 is missing, the checker can exhibit two possible sources that match every reading.
 A positive result covers the declared fixed finite port and demand.
 
-Private candidate. A record lookup with time "at_use" asks for a current decision
+Candidate interface, not yet held fixed. A record lookup with time "at_use" asks for a current decision
 at the destination's first visible use. The record owner enrolls a live source
 and a price. The source signs a reservation for the exact ticket. Its writers must
 preserve the approved version, field, audience and unique title until a signed
@@ -353,7 +467,10 @@ receiving outcome arrives. An unresponsive receiver can delay a withdrawal.
 Reserve this contract for sources whose owners accept that tradeoff.
 
 In an embedding application, use reserveCurrentSource(), activateCheckedRelease()
-and settleCurrentSource() for the same issued ticket. If the original return and
+and settleCurrentSource() for the same issued ticket. The functions of this and the next
+sections are imported by file: the source side from "@verifyrun/phaseline/current-source.mjs"
+and the receiving side from "@verifyrun/phaseline/guarded-receiver.mjs". They have no type
+declarations. If the original return and
 its prepaid replay were both lost, the receiver can issue recover_terminal through
 handoff step and pass the funded ticket to readTerminalReceipt(). Each new read
 uses the same project account and returns only an existing signed outcome.
