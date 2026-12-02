@@ -53,6 +53,18 @@ const loop=id=>({go:id});
     [["encoded",1],["unresolved",1]]);
 }
 
+// Records that fit no admitted history are reported as such, with what was spent finding out.
+{
+  const rules="fact level in steps range 0..9 from gauge.level owner clerk\nguarantee high when level >= 2 steps\n";
+  const states=[{id:"low",facts:{level:1}},{id:"high",facts:{level:2}}].map(s=>({...s,next:loop(s.id)}));
+  const paid=await makeBook(rules,{questions:["high"],actions:["go"],observe:[],offers:{level:1},budget:2,states});
+  // The gauge reads 7, a valid level that no admitted history has.
+  assert.deepEqual(await captureRecord(paid,packet([record("gauge.level",7)])),{status:"hold",reason:"the permitted records contradict all admitted histories",
+    reads:[{fact:"level",source:"gauge.level",owner:"clerk",cost:1}],spent:1});
+  const free=await makeBook(rules,{questions:["high"],actions:["go"],observe:["level"],offers:{},budget:0,states});
+  assert.deepEqual(await captureRecord(free,packet([record("gauge.level",7)])),{status:"hold",reason:"the permitted records contradict all admitted histories",reads:[],spent:0});
+}
+
 // A read that cannot help is never bought. The label varies but decides nothing; left costs 2 and
 // right costs 3. With 2 to spend, left is read and settles the case only when it is false.
 {

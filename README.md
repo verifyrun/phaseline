@@ -294,6 +294,9 @@ regime names free observations (observe), priced ones (offers) and a budget.
   A reading that cannot help is never bought.
 - A code is issued only when every remaining history has it. unobserved then lists each
   free observation that separates admitted histories and was not supplied.
+- A priced record that was never needed is not read. If it contradicts the code that was
+  issued, nothing here notices; records that are read and fit no admitted history give the
+  hold "the permitted records contradict all admitted histories".
 
 A hold says which of three things stopped it:
 

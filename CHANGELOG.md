@@ -31,9 +31,10 @@ exported from that file.
   fact, source and owner, with `conflicting_evidence` and the two records when they
   disagree. Before, the hold said the available observations could not distinguish the
   codes. A code issued without such an observation lists it under `unobserved`.
-- Every hold from capture and carry reports `spent`. A budget hold adds `neededAtLeast`, the
-  cheapest readings that could settle the case; `neededWorstCase` appears only when some
-  sequence is sure to. From encode, `over_budget` adds `leastAdditionalCost` and now also
+- A hold that capture or carry issues while reading the case reports `spent`. A hold issued
+  before any record is read, such as a bridge that does not apply, has nothing to report.
+  A budget hold adds `neededAtLeast`, the cheapest readings that could settle the case;
+  `neededWorstCase` appears only when some sequence is sure to. From encode, `over_budget` adds `leastAdditionalCost` and now also
   covers a case that could be settled only by a reading costing more than what is left,
   which was `unresolved`; `unresolved` now means no offered reading and reply leaves one code.
 

@@ -97,7 +97,7 @@ async function obtain(book, packet, rows, account) {
     if (value === undefined) return hold("missing or conflicting observation",{needs:need(next),reads,spent:account.spent+charge});
     remaining = remaining.filter(row=>row.facts[next]===value);
   }
-  return hold("the permitted records contradict all admitted histories",{reads});
+  return hold("the permitted records contradict all admitted histories",{reads,spent:account.spent+charge});
 }
 
 async function obtainVariables(book,compiled,packet,region,account) {
