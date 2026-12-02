@@ -5,6 +5,27 @@ each change that can alter an existing result is marked **Changed behavior**.
 
 ## 0.5.0
 
+### Changed behavior
+- capture, carry and encode no longer stop before reading when no sequence of readings is
+  sure to settle the case. If one affordable offered reading could settle it, that reading
+  is made and charged, and the code is issued when the record settles it. Before, they held
+  without reading, with "available observations cannot distinguish these codes" or
+  "observation budget exhausted" (`unresolved` or `over_budget` from encode), even when the
+  supplied record ruled out both histories the hold named. A reading on which the remaining
+  histories agree, or after which no reply leaves one code, is still never bought. A case
+  that one sequence is sure to settle within the budget gets the same reads, charge and
+  receipt as in 0.5.0-rc.54.
+- A declared free observation that the records do not supply is named. When it could settle
+  the case the hold has reason "missing or conflicting observation" and `needs` gives its
+  fact, source and owner, with `conflicting_evidence` and the two records when they
+  disagree. Before, the hold said the available observations could not distinguish the
+  codes. A code issued without such an observation lists it under `unobserved`.
+- Every hold from capture and carry reports `spent`. A budget hold adds `neededAtLeast`, the
+  cheapest readings that could settle the case; `neededWorstCase` appears only when some
+  sequence is sure to. From encode, `over_budget` adds `leastAdditionalCost` and now also
+  covers a case that could be settled only by a reading costing more than what is left,
+  which was `unresolved`; `unresolved` now means no offered reading and reply leaves one code.
+
 ### Fixed
 - The TypeScript types now describe every result compare returns. In 0.5.0-rc.54 the Change
   type marked witness, before and after as optional and typed before and after as boolean.

@@ -230,6 +230,47 @@ Experiments, source packages and scope: https://phaseline.dev/evidence
 Cross-regime handoff, trust inputs and runnable terminal example: https://phaseline.dev/install.html#carry
 Run node carry-check.mjs to replay signed and missing evidence, budget and stale-codebook controls.
 
+## What capture, carry and encode read
+
+capture, carry and encode settle one code for a subject from the records in the case. The
+regime names free observations (observe), priced ones (offers) and a budget.
+
+- Free observations are read first. One the records do not supply narrows nothing: no record
+  from the declared owner, records that disagree, a value outside the declared type, or
+  records older than the fact's within N allows.
+- A priced reading is made only when the remaining histories disagree on it and it lies on a
+  sequence of readings that could settle the case with what is left. When one sequence is
+  sure to settle the case within the budget, that sequence is followed and the charge never
+  exceeds its worst case. Otherwise the cheapest reading that could settle the case is made.
+  A reading that cannot help is never bought.
+- A code is issued only when every remaining history has it. unobserved then lists each
+  free observation that separates admitted histories and was not supplied.
+
+A hold says which of three things stopped it:
+
+    capture and carry reason                                encode status   what it establishes
+    missing or conflicting observation                      (needs is set)  a declared reading was not supplied; needs names its
+                                                                            fact, source and owner, and how the records disagree
+    observation budget exhausted                            over_budget     a reading could settle the case and costs more than
+                                                                            what is left; neededAtLeast (leastAdditionalCost) is
+                                                                            the cheapest that could
+    available observations cannot distinguish these codes   unresolved      no offered reading and reply leaves one code
+
+neededWorstCase (worstCaseAdditionalCost from encode) is present only when some sequence is
+sure to settle the case. With an enumerated codebook, capture and carry stop at a priced
+reading that comes back empty and ask for it. With finite variables, capture, carry and
+encode charge it and go on with the other readings, and report the encode status as the
+hold's reason. Each call is a pure replay: a hold reports what it spent and stores nothing,
+and only an issued receipt carries the amount into a later carry. Run
+node settlement-check.mjs to replay more than 11,000 cases against a reference that
+enumerates every set of offered facts and every reading order.
+
+carry checks the receipt, both codebooks, the dates and the signature on the bridge against
+the key you pin. It does not check that a signed successor map is complete. A signed map
+that lists only some successors yields a code under that premise, and an independent current
+record can say the opposite; carry-check.mjs shows both. The application establishes who
+may sign, that the map covers every admitted successor, and that anything was delivered.
+
 For larger comparisons, install the Z3 executable on PATH, then run
 
   node phase.mjs check --solver z3 OLD.phase NEW.phase

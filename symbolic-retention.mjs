@@ -191,12 +191,21 @@ export function symbolicEncode(source,spec,packet) {
 
 export function encodeRegion(book,packet,region,limit) {
   const {machine:mach,quotient:q}=book, {d,equality,slots,axes,offers,observed,edition}=mach;
-  const records=[];
-  const read=recordReader(edition,packet,(fact,binding,items)=>records.push({fact,binding,records:items.map(row=>observationTimes(row,binding))}));
+  const records=[],problems=new Map();
+  const read=recordReader(edition,packet,(fact,binding,items,problem)=>{
+    records.push({fact,binding,records:items.map(row=>observationTimes(row,binding))});
+    if(problem) problems.set(fact,problem);
+  });
   const budget=Math.min(mach.budget,limit);
-  const names=Object.keys(offers),evidence=[],memo=new Map();
-  let possible=region,spent=0,edges=0;
+  const names=Object.keys(offers),evidence=[],memo=new Map(),chances=new Map(),unseen=[];
+  let possible=region,spent=0,edges=0,tried=0;
   function eligible(region) {return q.leaves.filter(cell=>d.and(cell.region,region));}
+  const groupsOf=(region,name)=>{
+    const slot=slots.get(name);
+    return axes[slot][1].map(v=>d.and(region,equality(slot,v))).filter(Boolean);
+  };
+  // What to ask for: the fact, its declared source and owner, and why the records did not settle it.
+  const need=name=>({fact:name,...edition.bindings.get(name),...problems.get(name)});
   function plan(region,remaining) {
     const key=region+":"+remaining;
     if(memo.has(key)) return memo.get(key);
@@ -206,8 +215,7 @@ export function encodeRegion(book,packet,region,limit) {
     let best={cost:Infinity};
     for(const [i,name] of names.entries()) {
       if(!(remaining&(1<<i)) || offers[name]>=best.cost) continue;
-      const slot=slots.get(name);
-      const groups=axes[slot][1].map(v=>d.and(region,equality(slot,v))).filter(Boolean);
+      const groups=groupsOf(region,name);
       if(groups.length<2) continue;
       let worst=0;
       for(const g of groups) {
@@ -220,23 +228,65 @@ export function encodeRegion(book,packet,region,limit) {
     memo.set(key,best);
     return best;
   }
+  // The cheapest readings after which one code could remain, whatever the worst case. plan()
+  // asks whether one sequence is sure to settle the case; this asks whether any could. A
+  // reading on which the possible states agree, or after which no reply leaves one code, is
+  // never chosen.
+  function chance(region,remaining) {
+    const key=region+":"+remaining;
+    if(chances.has(key)) return chances.get(key);
+    if(++tried>100000) throw Error("Symbolic observation planning budget exhausted.");
+    let best={cost:Infinity};
+    if(eligible(region).length<=1) best={cost:0};
+    else for(const [i,name] of names.entries()) {
+      if(!(remaining&(1<<i)) || offers[name]>=best.cost) continue;
+      const groups=groupsOf(region,name);
+      if(groups.length<2) continue;
+      let least=Infinity;
+      for(const g of groups) {
+        least=Math.min(least,chance(g,remaining & ~(1<<i)).cost);
+        if(least===0) break;
+      }
+      if(offers[name]+least<best.cost) best={cost:offers[name]+least,i};
+    }
+    chances.set(key,best);
+    return best;
+  }
   function consume(name,charge) {
     const value=read(name);
     spent+=charge;
     evidence.push({fact:name,cost:charge,obtained:value!==undefined,...(value===undefined?{}:{value})});
     if(value!==undefined) possible=d.and(possible,equality(slots.get(name),value));
+    else unseen.push(name);
   }
+  // A free observation the records did not supply is named in every result it could have changed.
+  const unobserved=observed.filter(name=>groupsOf(region,name).length>1);
   for(const name of observed) consume(name,0);
+  const absent=unobserved.filter(name=>unseen.includes(name)).map(need);
   let available=(1<<names.length)-1;
   for(;;) {
-    const base={scope:"source_bound_packet_and_declared_reachable_states",spent,remaining:budget-spent,evidence,records};
+    const base={scope:"source_bound_packet_and_declared_reachable_states",spent,remaining:budget-spent,evidence,records,
+      ...(absent.length?{unobserved:absent}:{})};
     if(!possible) return {...base,status:"inconsistent"};
     const op=plan(possible,available);
     if(op.cost===0) return {...base,status:"encoded",code:op.code};
-    if(!Number.isFinite(op.cost)) return {...base,status:"unresolved",possibleCodes:eligible(possible).map(c=>c.code)};
-    if(op.cost>budget-spent) return {...base,status:"over_budget",worstCaseAdditionalCost:op.cost};
-    const name=names[op.i];
-    consume(name,offers[name]);available &=~(1<<op.i);
+    let choice=op.i;
+    if(!(op.cost<=budget-spent)) {
+      // No sequence of readings is sure to settle the case with what is left. One affordable
+      // reading may still settle it, so make that reading; stop only when none remains.
+      const hope=chance(possible,available);
+      if(!(hope.cost<=budget-spent)) {
+        // The first reading the records did not supply that could still narrow the codes.
+        const missing=unseen.find(name=>groupsOf(possible,name).length>1);
+        const needs=missing===undefined?{}:{needs:need(missing)};
+        if(!Number.isFinite(hope.cost)) return {...base,status:"unresolved",possibleCodes:eligible(possible).map(c=>c.code),...needs};
+        return {...base,status:"over_budget",...(Number.isFinite(op.cost)?{worstCaseAdditionalCost:op.cost}:{}),
+          leastAdditionalCost:hope.cost,...needs};
+      }
+      choice=hope.i;
+    }
+    const name=names[choice];
+    consume(name,offers[name]);available &=~(1<<choice);
   }
 }
 
