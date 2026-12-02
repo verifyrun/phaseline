@@ -34,7 +34,11 @@ each change that can alter an existing result is marked **Changed behavior**.
   guarantee from one that also takes releases away. Counts are exact decimal text. status,
   bindings and the order of entries are compare's, and compare itself is unchanged.
   `check --directions` prints the same report and exits 2 on review.
-- `directions-check.mjs` and `settlement-check.mjs` join the packaged checks.
+- Three packaged checks: `directions-check.mjs`, `settlement-check.mjs` and
+  `policy-replay-check.mjs`. The last follows every policy `knowledge --plan` and
+  `knowledge --achieve` report through each branching continuation, continues saved
+  policies in a fresh process, and rejects a first-edition policy that the revised rules
+  make stale. It found no defect in either planner.
 
 ### Fixed
 - The TypeScript types now describe every result compare returns. In 0.5.0-rc.54 the Change
