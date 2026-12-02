@@ -1,28 +1,44 @@
 #!/usr/bin/env bash
+# Install one packed archive into a newly created empty project and test what a consumer gets.
+#   bash scripts/test-package.sh ARCHIVE.tgz
+# The project directory is removed afterwards. Set PHASELINE_KEEP_CONSUMER=1 to keep it for
+# inspection; its path is printed either way. A run never reuses or touches an earlier directory.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 archive=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 consumer=$(mktemp -d)
-trap 'rm -rf "$consumer"' EXIT
+echo "consumer project: $consumer"
+if [ -z "${PHASELINE_KEEP_CONSUMER:-}" ]; then trap 'rm -rf "$consumer"' EXIT; fi
 cd "$consumer"
 echo '{"private":true,"type":"module"}' > package.json
 npm install --offline --ignore-scripts --no-audit --no-fund "$archive"
 pkg="$consumer/node_modules/@verifyrun/phaseline"
-test "$(node_modules/.bin/phaseline --version)" = "$(node -p "require('$root/package.json').version")"
+cli="$consumer/node_modules/.bin/phaseline"
+test "$("$cli" --version)" = "$(node -p "require('$root/package.json').version")"
 (cd "$pkg" && node "$root/scripts/run-checks.mjs")
-# The frozen outside examiner drives the installed command: 75 decisions and three comparisons.
-python3 "$root/tests/independent-decisions.py" "$consumer/node_modules/.bin/phaseline"
+
+# Frozen outside examiners, run unmodified against the installed command. Their expectations are
+# not edited to make a candidate pass.
+python3 "$root/tests/independent-decisions.py" "$cli"
+python3 "$root/tests/standalone-qualification/release-semantics.py" "$cli"
+node "$root/tests/standalone-qualification/restart-consumer.mjs" "$cli"
+python3 "$root/tests/standalone-qualification/two-edition-reader.py" "$cli"
+
 cp "$root/tests/types.ts" "$root/tests/compare-consumer.ts" "$root/tests/compare-unsafe.ts" \
   "$root/tests/tsconfig.json" "$root/tests/tsconfig.unsafe.json" \
+  "$root/tests/standalone-qualification/old-types.mts" \
   "$root/tests/output-shapes.mjs" "$root/tests/property.mjs" .
 tsc="$root/node_modules/typescript/bin/tsc"
 node "$tsc" -p tsconfig.json
 # The strict consumer also runs against the installed package: a guarantee added and withdrawn in
-# both directions, a changed guarantee, an equivalent rewording and an owner-only change.
+# both directions, a changed guarantee, a retained one, an equivalent rewording and an owner-only change.
 node "$tsc" -p tsconfig.json --noEmit false --outDir built
 node built/compare-consumer.js
-# The narrowing the earlier types allowed must not compile against the installed types.
-node "$root/scripts/expect-rejected.mjs" "$tsc" tsconfig.unsafe.json compare-unsafe.ts
+# The narrowing the earlier types allowed must not compile against the installed types: first the
+# frozen negative example with the command its README gives, then both directions of the edit.
+node "$root/scripts/expect-rejected.mjs" "$tsc" old-types.mts 7:TS2322 8:TS2769 -- \
+  --strict --module nodenext --target es2022 old-types.mts
+node "$root/scripts/expect-rejected.mjs" "$tsc" compare-unsafe.ts -- -p tsconfig.unsafe.json
 # Every generated compare and decide result is one of the declared shapes, and each is reached.
 node output-shapes.mjs
 ln -s "$root/node_modules/fast-check" node_modules/fast-check

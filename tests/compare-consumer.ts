@@ -58,8 +58,19 @@ const issued = "fact a from desk.a owner lead\nfact b from desk.b owner lead\ngu
 const neverTrue = issued + "guarantee archive when false\n";
 const sometimesTrue = issued + "guarantee archive when a\n";
 const alwaysTrue = issued + "guarantee archive when true\n";
+// The rule text of the frozen public reproducer (issue #22 and tests/standalone-qualification/old-types.mts).
+const reported = "fact ok from desk.ok owner lead missing hold_dependents\nguarantee admit when ok";
+const reportedAmended = reported + "\nguarantee archive when false";
 
+// In every added and withdrawn case below admit is retained: it is declared the same way in both
+// rule files, so it must not appear in changes. The exact comparison of the whole result checks that.
 const cases: {label: string; old: string; new: string; expected: Comparison; reads: string[]}[] = [
+  {label: "the reported edit: added, true on no input", old: reported, new: reportedAmended, reads: ["archive added, absent -> false, true on no input"],
+    expected: {status: "review", changes: [{id: "archive", kind: "added", witness: null, before: "absent", after: false}], bindings: []}},
+  {label: "the reported edit reversed: withdrawn, was true on no input", old: reportedAmended, new: reported, reads: ["archive withdrawn, false -> absent, was true on no input"],
+    expected: {status: "review", changes: [{id: "archive", kind: "withdrawn", witness: null, before: false, after: "absent"}], bindings: []}},
+  {label: "retained: the same rule file twice", old: issued, new: issued, reads: [],
+    expected: {status: "preserved", changes: [], bindings: []}},
   {label: "added, true on no input", old: issued, new: neverTrue, reads: ["archive added, absent -> false, true on no input"],
     expected: {status: "review", changes: [{id: "archive", kind: "added", witness: null, before: "absent", after: false}], bindings: []}},
   {label: "withdrawn, was true on no input", old: neverTrue, new: issued, reads: ["archive withdrawn, false -> absent, was true on no input"],
@@ -94,5 +105,16 @@ same(declared.bindings.map(owners), ["c: undeclared -> lead"], "a fact declared 
 const removed = compare(issued + "fact c from desk.c owner lead\n", issued);
 same(removed.bindings.map(owners), ["c: lead -> undeclared"], "a fact declared only in the old rule file");
 
-console.log(JSON.stringify({strict_compare_consumer: "passed", comparisons: cases.length + 3,
+// The reported loop, written safely: absence and a null witness are handled, not assumed away.
+const handled: string[] = [];
+for (const [older, newer] of [[reported, reportedAmended], [reportedAmended, reported]] as const) {
+  for (const change of compare(older, newer).changes) {
+    const previous: boolean | "absent" = change.before;
+    const inputs: string[] = change.witness === null ? [] : Object.keys(change.witness);
+    handled.push(change.kind + ": previous " + previous + ", inputs " + JSON.stringify(inputs));
+  }
+}
+same(handled, ["added: previous absent, inputs []", "withdrawn: previous false, inputs []"], "the reported loop, written safely");
+
+console.log(JSON.stringify({strict_compare_consumer: "passed", comparisons: cases.length + 5,
   added_without_witness: cases[0]!.expected.changes[0], withdrawn_without_witness: cases[1]!.expected.changes[0]}));
