@@ -40,7 +40,7 @@ assert.deepEqual(manifest.bin, {phaseline: "phase.mjs"});
 assert.deepEqual(manifest.engines, {node: ">=22"});
 assert.equal(manifest.repository.url, "git+https://github.com/verifyrun/phaseline.git");
 assert.ok(text("phase.mjs").startsWith("#!/usr/bin/env node\n") && (statSync(join(root, "phase.mjs")).mode & 0o111) !== 0, "the command is executable");
-assert.match(text("CHANGELOG.md"), new RegExp("^## " + manifest.version.replaceAll(".", "\\.") + "$", "m"), "the changelog has an entry for this version");
+assert.ok(text("CHANGELOG.md").split("\n").includes("## " + manifest.version), "the changelog has an entry for this version");
 
 // The library entry exports what the README and CONTRACT.md name, and the types declare the same.
 const entry = await import(pathToFileURL(join(root, "index.mjs")).href);
@@ -51,7 +51,7 @@ const embedding = {"current-source.mjs": ["reserveCurrentSource", "settleCurrent
   "enableChosenRecordUse", "raiseSourceCapacity", "seedCurrentRecords", "eligibleRankedRecords"],
   "guarded-receiver.mjs": ["activateCheckedRelease", "readTerminalReceipt", "honorSourceFence"]};
 for (const [file, functions] of Object.entries(embedding)) {
-  assert.match(text("README.md"), new RegExp("@verifyrun/phaseline/" + file.replace(".", "\\.")));
+  assert.ok(text("README.md").includes("@verifyrun/phaseline/" + file), "README does not say which file to import: " + file);
   const module = await import(pathToFileURL(join(root, file)).href);
   for (const name of functions) {
     assert.equal(typeof module[name], "function", file + " does not export " + name);

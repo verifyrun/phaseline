@@ -81,9 +81,9 @@ const quantityCase = value => ({subject: "s", at: 1, asOf: 1, records: [{subject
 const ranged = amount("fact n in items range 0..9 from desk.n owner lead", "n < 5 items");
 stated(decide(ranged, quantityCase(9)).g.status === "withhold" && decide(ranged, quantityCase(10)).g.needs[0].reason === "invalid_evidence" &&
   decide(ranged, quantityCase(2.5)).g.needs[0].reason === "invalid_evidence" && decide(ranged, quantityCase("3")).g.needs[0].reason === "invalid_evidence", "a quantity is a whole number in its range");
-const legacy = "guarantee review when order_total > 5000 USD_cents\n";
-stated(plain(compare(legacy, legacy.replace(">", ">="))).changes[0].witness.order_total === 5000 && !reads("guarantee review when order_total > 1000000000 USD_cents\n"), "order_total is read without a fact line, up to 999999999");
-assert.throws(() => decide(legacy, quantityCase(1)), /order_total/); statements++;
+const legacy = (operator, amount) => "guarantee review when order_total " + operator + " " + amount + " USD_cents\n";
+stated(plain(compare(legacy(">", 5000), legacy(">=", 5000))).changes[0].witness.order_total === 5000 && !reads(legacy(">", 1000000000)), "order_total is read without a fact line, up to 999999999");
+assert.throws(() => decide(legacy(">", 5000), quantityCase(1)), /order_total/); statements++;
 stated(plain(compare("guarantee g when signed_in\n", "guarantee g when false\n")).changes[0].witness.signed_in === true, "a name with no fact line is a yes/no fact to compare");
 assert.throws(() => decide("guarantee g when signed_in\n", quantityCase(1)), /signed_in/); statements++;
 
