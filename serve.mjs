@@ -1,8 +1,8 @@
-// A small local service so a program in any language can ask for a decision or a comparison.
+// A small local service so a program in any language can ask for a decision, a comparison or its counts.
 // It listens on this computer only, reads no files and keeps nothing between requests.
 import {createServer} from "node:http";
 import {readFileSync} from "node:fs";
-import {compareContracts, decide} from "./evidence-source.mjs";
+import {compareContracts, compareDirections, decide} from "./evidence-source.mjs";
 import {readJSON} from "./exact-json.mjs";
 
 const LIMIT = 1048576;
@@ -22,6 +22,7 @@ function answer(path, body) {
   }
   fields(["old", "new"]);
   if (typeof body.old !== "string" || typeof body.new !== "string") throw Error("Send both rule file texts as old and new.");
+  if (path === "/directions") return compareDirections(body.old, body.new);
   const {result, bindings} = compareContracts(body.old, body.new);
   return {status: result.changes.length || bindings.length ? "review" : "preserved", changes: result.changes, bindings};
 }
@@ -39,7 +40,7 @@ export function serve(port = 8787) {
     if (!["127.0.0.1", "localhost", "[::1]"].includes(host)) return refuse(403, "Call this service as 127.0.0.1 or localhost.");
     const path = new URL(request.url, "http://127.0.0.1").pathname;
     if (request.method === "GET" && path === "/health") return send(200, {status: "ok", version});
-    if (!["/decide", "/compare"].includes(path)) return refuse(404, "Use POST /decide, POST /compare or GET /health.");
+    if (!["/decide", "/compare", "/directions"].includes(path)) return refuse(404, "Use POST /decide, POST /compare, POST /directions or GET /health.");
     if (request.method !== "POST") return refuse(405, "Use POST for " + path + ".");
     if (!/^application\/json\b/i.test(request.headers["content-type"] ?? "")) return refuse(415, "Send content-type: application/json.");
     const parts = [];

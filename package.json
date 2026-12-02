@@ -37,6 +37,7 @@
     "*.phase",
     "*.json",
     "CHANGELOG.md",
+    "CONTRACT.md",
     "LICENSE",
     "NOTICE",
     "!package-lock.json"

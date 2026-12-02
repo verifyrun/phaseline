@@ -16,6 +16,9 @@ pkg="$consumer/node_modules/@verifyrun/phaseline"
 cli="$consumer/node_modules/.bin/phaseline"
 test "$("$cli" --version)" = "$(node -p "require('$root/package.json').version")"
 (cd "$pkg" && node "$root/scripts/run-checks.mjs")
+# What the archive ships: the approved license, the documented entry points, the samples the
+# commands use, and nothing else.
+node "$root/tests/package-contents.mjs" "$pkg" "$cli"
 
 # Frozen outside examiners, run unmodified against the installed command. Their expectations are
 # not edited to make a candidate pass.
@@ -34,7 +37,7 @@ python3 "$root/tests/qualification/examine.py" "$cli" --grammar 0.5
 cp "$root/tests/types.ts" "$root/tests/compare-consumer.ts" "$root/tests/compare-unsafe.ts" \
   "$root/tests/tsconfig.json" "$root/tests/tsconfig.unsafe.json" \
   "$root/tests/standalone-qualification/old-types.mts" \
-  "$root/tests/output-shapes.mjs" "$root/tests/property.mjs" .
+  "$root/tests/output-shapes.mjs" "$root/tests/contract-statements.mjs" "$root/tests/property.mjs" .
 tsc="$root/node_modules/typescript/bin/tsc"
 node "$tsc" -p tsconfig.json
 # The strict consumer also runs against the installed package: a guarantee added and withdrawn in
@@ -48,5 +51,7 @@ node "$root/scripts/expect-rejected.mjs" "$tsc" old-types.mts 7:TS2322 8:TS2769 
 node "$root/scripts/expect-rejected.mjs" "$tsc" compare-unsafe.ts -- -p tsconfig.unsafe.json
 # Every generated compare and decide result is one of the declared shapes, and each is reached.
 node output-shapes.mjs
+# CONTRACT.md, statement by statement: limits, names, witness order, exit codes and refusals.
+node contract-statements.mjs "$cli"
 ln -s "$root/node_modules/fast-check" node_modules/fast-check
 node property.mjs

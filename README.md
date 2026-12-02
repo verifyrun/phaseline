@@ -9,7 +9,17 @@ The released package is on npm. From the project that will use it, run:
     npm install --save-dev @verifyrun/phaseline
     npx --no-install phaseline --version
 
-For an unpublished candidate, install its local .tgz file. After publication under the next tag, use npm install --save-dev @verifyrun/phaseline@next. For a reproducible installation, pin the exact version. The checker runs locally. To explore the archive without installing it, extract it and run from the package directory:
+For a reproducible installation, pin the exact version:
+
+    npm install --save-dev --save-exact @verifyrun/phaseline@0.5.0
+
+Release candidates are published under the next tag. For an unpublished candidate, install its local .tgz file. The checker runs locally and has no dependencies.
+
+CONTRACT.md, shipped with the package, states exactly what compare, check and decide read and
+print, how they refuse, what they do not establish, and how 0.5 differs from 0.4.1. CHANGELOG.md
+lists what changed and how to migrate.
+
+To explore the archive without installing it, extract it and run from the package directory:
 
   node phase.mjs init inquiry
   node phase.mjs analyze inquiry/proposed.phase inquiry/observer.phase inquiry/histories.json
@@ -217,8 +227,9 @@ example input for each, and 1 on a mistake in either file.
 starts a service on this computer only (127.0.0.1). It reads no files and keeps
 nothing between requests. Send JSON with content-type application/json:
 
-  POST /decide    {"rules": "<rule file text>", "case": {...}, "explain": false}
-  POST /compare   {"old": "<rule file text>", "new": "<rule file text>"}
+  POST /decide       {"rules": "<rule file text>", "case": {...}, "explain": false}
+  POST /compare      {"old": "<rule file text>", "new": "<rule file text>"}
+  POST /directions   {"old": "<rule file text>", "new": "<rule file text>"}
   GET  /health
 
 A reply with HTTP 200 is the JSON the library function returns: what the command prints,
@@ -445,7 +456,7 @@ A counterexample gives two raw inputs with the same retained record. Where a rea
 is missing, the checker can exhibit two possible sources that match every reading.
 A positive result covers the declared fixed finite port and demand.
 
-Private candidate. A record lookup with time "at_use" asks for a current decision
+Candidate interface, not yet held fixed. A record lookup with time "at_use" asks for a current decision
 at the destination's first visible use. The record owner enrolls a live source
 and a price. The source signs a reservation for the exact ticket. Its writers must
 preserve the approved version, field, audience and unique title until a signed
@@ -453,7 +464,10 @@ receiving outcome arrives. An unresponsive receiver can delay a withdrawal.
 Reserve this contract for sources whose owners accept that tradeoff.
 
 In an embedding application, use reserveCurrentSource(), activateCheckedRelease()
-and settleCurrentSource() for the same issued ticket. If the original return and
+and settleCurrentSource() for the same issued ticket. The functions of this and the next
+sections are imported by file: the source side from "@verifyrun/phaseline/current-source.mjs"
+and the receiving side from "@verifyrun/phaseline/guarded-receiver.mjs". They have no type
+declarations. If the original return and
 its prepaid replay were both lost, the receiver can issue recover_terminal through
 handoff step and pass the funded ticket to readTerminalReceipt(). Each new read
 uses the same project account and returns only an existing signed outcome.

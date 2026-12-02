@@ -170,5 +170,17 @@ assert.ok(bothWays>20 && oneWay>20);
   const refused=run("compare","--directions","--solver","z3",sample("plans-issued.phase"),sample("plans-proposed.phase"));
   assert.equal(refused.status,1);assert.equal(JSON.parse(refused.stderr).status,"hold");
 }
+// The local service answers POST /directions with what the library returns, and refuses what compare refuses.
+{
+  const {serve}=await import("./index.mjs");
+  const server=await serve(0), url="http://127.0.0.1:"+server.address().port+"/directions";
+  const post=body=>fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(async reply=>[reply.status,await reply.json()]);
+  const older=declarations+"guarantee admit when a and b\n", newer=declarations+"guarantee admit when a or n < 2 items\n";
+  assert.deepEqual(await post({old:older,new:newer}),[200,plain(directions(older,newer))]);
+  const refusedPair=await post({old:older,new:older.replaceAll("items","boxes")+"guarantee extra when n < 2 boxes\n"});
+  assert.deepEqual([refusedPair[0],refusedPair[1].status],[400,"hold"]);
+  assert.deepEqual((await post({old:older}))[0],400);
+  server.close();
+}
 console.log(JSON.stringify({editionPairs:pairs,guaranteesCounted:entries,inputsDecidedByReference:inputsDecided,changedBothWays:bothWays,changedOneWay:oneWay,
   frozenControlEdits:4,wideDomainInputs:String(2n**40n)}));
