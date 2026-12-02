@@ -1,0 +1,98 @@
+// A strict TypeScript consumer of the installed package. It compiles only while the published
+// types describe every real compare result, and it then runs each branch: a guarantee added and
+// withdrawn with and without a witness, a changed guarantee, an equivalent rewording and an
+// owner-only change. The expected values are the established compare output, compared as JSON text.
+import {compare, type BindingChange, type Change, type Comparison, type Witness} from "@verifyrun/phaseline";
+
+function same(actual: unknown, expected: unknown, label: string): void {
+  const got = JSON.stringify(actual), want = JSON.stringify(expected);
+  if (got !== want) throw new Error(label + "\n  got      " + got + "\n  expected " + want);
+}
+
+// The safe reading. Every field is used only after its branch is established, and the final
+// assignment to never fails to compile if the type ever gains a branch this does not handle.
+function describe(change: Change): string {
+  switch (change.kind) {
+    case "changed": {
+      const facts: string[] = Object.keys(change.witness);
+      const before: boolean = change.before, after: boolean = change.after;
+      return change.id + " changed on " + JSON.stringify(facts) + ": " + before + " -> " + after;
+    }
+    case "added": {
+      const before: "absent" = change.before;
+      if (change.witness === null) { const after: false = change.after; return change.id + " added, " + before + " -> " + after + ", true on no input"; }
+      const after: true = change.after, witness: Witness = change.witness;
+      return change.id + " added, " + before + " -> " + after + " on " + JSON.stringify(witness);
+    }
+    case "withdrawn": {
+      const after: "absent" = change.after;
+      if (change.witness === null) { const before: false = change.before; return change.id + " withdrawn, " + before + " -> " + after + ", was true on no input"; }
+      const before: true = change.before, witness: Witness = change.witness;
+      return change.id + " withdrawn, " + before + " -> " + after + " on " + JSON.stringify(witness);
+    }
+    default: { const unhandled: never = change; return unhandled; }
+  }
+}
+
+function owners(change: BindingChange): string {
+  const name = (side: BindingChange["before"]) => side === null ? "undeclared" : side.owner;
+  return change.id + ": " + name(change.before) + " -> " + name(change.after);
+}
+
+// The unsafe narrowings the 0.5.0-rc.54 types allowed. Each directive fails the build if the
+// line below it ever compiles again. This function is never called.
+export function unsafe(change: Change, binding: BindingChange): void {
+  // @ts-expect-error witness is null when there is no input, so a test for undefined does not make it an object.
+  if (change.witness !== undefined) Object.keys(change.witness);
+  // @ts-expect-error before is "absent" for an added guarantee, so it is not a boolean.
+  if (change.before !== undefined) { const before: boolean = change.before; void before; }
+  // @ts-expect-error after is "absent" for a withdrawn guarantee, so it is not a boolean.
+  if (change.after !== undefined) { const after: boolean = change.after; void after; }
+  // @ts-expect-error a fact declared in only the new rule file has no earlier binding.
+  void binding.before.owner;
+  // @ts-expect-error a fact declared in only the old rule file has no later binding.
+  void binding.after.owner;
+}
+
+const issued = "fact a from desk.a owner lead\nfact b from desk.b owner lead\nguarantee admit when a and b\n";
+const neverTrue = issued + "guarantee archive when false\n";
+const sometimesTrue = issued + "guarantee archive when a\n";
+const alwaysTrue = issued + "guarantee archive when true\n";
+
+const cases: {label: string; old: string; new: string; expected: Comparison; reads: string[]}[] = [
+  {label: "added, true on no input", old: issued, new: neverTrue, reads: ["archive added, absent -> false, true on no input"],
+    expected: {status: "review", changes: [{id: "archive", kind: "added", witness: null, before: "absent", after: false}], bindings: []}},
+  {label: "withdrawn, was true on no input", old: neverTrue, new: issued, reads: ["archive withdrawn, false -> absent, was true on no input"],
+    expected: {status: "review", changes: [{id: "archive", kind: "withdrawn", witness: null, before: false, after: "absent"}], bindings: []}},
+  {label: "added with a witness", old: issued, new: sometimesTrue, reads: ["archive added, absent -> true on {\"a\":true}"],
+    expected: {status: "review", changes: [{id: "archive", kind: "added", witness: {a: true}, before: "absent", after: true}], bindings: []}},
+  {label: "withdrawn with a witness", old: sometimesTrue, new: issued, reads: ["archive withdrawn, true -> absent on {\"a\":true}"],
+    expected: {status: "review", changes: [{id: "archive", kind: "withdrawn", witness: {a: true}, before: true, after: "absent"}], bindings: []}},
+  {label: "added, reads no fact", old: issued, new: alwaysTrue, reads: ["archive added, absent -> true on {}"],
+    expected: {status: "review", changes: [{id: "archive", kind: "added", witness: {}, before: "absent", after: true}], bindings: []}},
+  {label: "withdrawn, read no fact", old: alwaysTrue, new: issued, reads: ["archive withdrawn, true -> absent on {}"],
+    expected: {status: "review", changes: [{id: "archive", kind: "withdrawn", witness: {}, before: true, after: "absent"}], bindings: []}},
+  {label: "changed", old: issued, new: issued.replace("a and b", "a or b"), reads: ["admit changed on [\"a\",\"b\"]: false -> true"],
+    expected: {status: "review", changes: [{id: "admit", kind: "changed", witness: {a: false, b: true}, before: false, after: true}], bindings: []}},
+  {label: "changed, reads no fact", old: alwaysTrue, new: neverTrue, reads: ["archive changed on []: true -> false"],
+    expected: {status: "review", changes: [{id: "archive", kind: "changed", witness: {}, before: true, after: false}], bindings: []}},
+  {label: "equivalent rewording", old: issued, new: issued.replace("a and b", "b and a"), reads: [],
+    expected: {status: "preserved", changes: [], bindings: []}},
+  {label: "owner-only change", old: issued, new: issued.replace("desk.a owner lead", "desk.a owner successor"), reads: [],
+    expected: {status: "review", changes: [], bindings: [{id: "a", before: {source: "desk.a", owner: "lead"}, after: {source: "desk.a", owner: "successor"}}]}},
+];
+
+for (const item of cases) {
+  const result: Comparison = compare(item.old, item.new);
+  same(result, item.expected, item.label);
+  same(result.changes.map(describe), item.reads, item.label + ", read through the safe narrowing");
+}
+const ownerOnly = compare(issued, issued.replace("desk.a owner lead", "desk.a owner successor"));
+same(ownerOnly.bindings.map(owners), ["a: lead -> successor"], "owner-only change, read through the safe narrowing");
+const declared = compare(issued, issued + "fact c from desk.c owner lead\n");
+same(declared.bindings.map(owners), ["c: undeclared -> lead"], "a fact declared only in the new rule file");
+const removed = compare(issued + "fact c from desk.c owner lead\n", issued);
+same(removed.bindings.map(owners), ["c: lead -> undeclared"], "a fact declared only in the old rule file");
+
+console.log(JSON.stringify({strict_compare_consumer: "passed", comparisons: cases.length + 3,
+  added_without_witness: cases[0]!.expected.changes[0], withdrawn_without_witness: cases[1]!.expected.changes[0]}));

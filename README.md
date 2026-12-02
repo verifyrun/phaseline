@@ -142,6 +142,26 @@ that carries across requests, declare `standing` and keep the source’s effecti
 rules is the rule file text and subjectCase is the case object. TypeScript types
 ship with the package. Each function throws an Error with a plain reason on bad input.
 
+compare returns {status, changes, bindings}. The compare command prints the same three
+fields and adds a warnings list only when a newly used fact has no fact line and is one
+edit away from a known name or was a guarantee before. Every change carries all five of
+id, kind, witness, before and after:
+
+    kind        witness      before          after
+    changed     an input     true or false   the opposite answer
+    added       an input     "absent"        true
+    added       null         "absent"        false    the new guarantee is true on no input
+    withdrawn   an input     true            "absent"
+    withdrawn   null         false           "absent" the old guarantee was true on no input
+
+An input is one value for each fact the guarantee reads, and {} when it reads none.
+witness is null, never missing, when there is no input to show, and "absent" is text, not a
+yes-or-no. Test kind, or compare witness with null, before reading the other fields; the
+shipped types make a strict TypeScript build refuse a reading that skips the test. Each
+entry of bindings is {id, before, after} with the fact's declared source, owner and
+optional words on each side; before is null for a fact only the new file declares and
+after is null for one only the old file declares.
+
 ## Check rule edits in CI
 
 Fail a pull request that changes what a rule file promises until someone reviews it:
@@ -163,7 +183,8 @@ nothing between requests. Send JSON with content-type application/json:
   POST /compare   {"old": "<rule file text>", "new": "<rule file text>"}
   GET  /health
 
-A reply with HTTP 200 is the same JSON the command prints. Any other status carries
+A reply with HTTP 200 is the JSON the library function returns: what the command prints,
+without the compare command's warnings list. Any other status carries
 {"status":"hold","reason":"..."}. From Python, with no extra packages:
 
     import json, urllib.request, urllib.error

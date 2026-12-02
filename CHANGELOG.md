@@ -1,11 +1,33 @@
 # Changelog
 
+Phaseline follows semantic versioning. Before 1.0, a minor version may change behavior;
+each change that can alter an existing result is marked **Changed behavior**.
+
+## 0.5.0
+
+### Fixed
+- The TypeScript types now describe every result compare returns. In 0.5.0-rc.54 the Change
+  type marked witness, before and after as optional and typed before and after as boolean.
+  A guarantee added by the new rule file that is true on no input, such as
+  `guarantee archive when false`, really returns
+  `{id, kind: "added", witness: null, before: "absent", after: false}`, and the reverse edit
+  returns `kind: "withdrawn"` with `before: false, after: "absent"`. A strict build accepted
+  `if (change.witness !== undefined) Object.keys(change.witness)` and then threw a TypeError.
+  Change is now a union of the five real shapes, so that reading no longer compiles. What
+  compare returns and prints is unchanged.
+- bindings is typed as a list of {id, before, after} instead of unknown[], and a held
+  guarantee's needs list is typed as always present. Need gains unit and range, which were
+  already returned for a quantity.
+
+### Migrating TypeScript code from 0.5.0-rc.54
+- Code that read witness, before or after without first testing kind, or comparing witness
+  with null, stops compiling. That code could already fail at run time; add the test.
+- Change is a type alias, not an interface. Replace `interface X extends Change` with an
+  intersection type.
+
 ## 0.5.0-rc.54
 
 Correct the standing-approval example to preserve source timestamps. Test the installed release archive before publication.
-
-Phaseline follows semantic versioning. Before 1.0, a minor version may change behavior;
-each change that can alter an existing result is marked **Changed behavior**.
 
 ## 0.5.0 release candidates
 
