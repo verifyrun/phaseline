@@ -181,7 +181,8 @@ assert.throws(()=>readEdition("// note\nguarantee g when a"),/Line 1: Start each
 assert.throws(()=>readEdition("guarantee g when a\nguarantee g when b"),/Line 2: Repeated guarantee: g/);
 assert.throws(()=>readEdition("guarantee g when a AND b"),/Write and in lowercase/);
 assert.throws(()=>readEdition("guarantee g when n != 3 items"),/Line 1: Unexpected "!"\. .*no !=/);
-assert.throws(()=>readEdition("guarantee g when a + b <= 3 items"),/Unexpected "\+"/);
+assert.throws(()=>readEdition("guarantee g when a + b <= 3 items"),/only when each is a declared whole-number fact in the same unit/);
+assert.throws(()=>readEdition("guarantee g when a * b <= 3 items"),/Unexpected "\*"\. .*other than the sum of two facts/);
 assert.throws(()=>readEdition("guarantee g when amount <= limit"),/only when each is a declared whole-number fact in the same unit/);
 assert.throws(()=>readEdition("guarantee g when amount <= 3"),/cannot be compared with text/);
 assert.match(refusal("bogus"),/--help all/);

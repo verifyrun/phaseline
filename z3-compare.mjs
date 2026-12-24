@@ -45,7 +45,8 @@ function queryFor(id, before, after, axes, allowed) {
           const {variable, values} = variables.get(fact);
           return values.slice(0,-1).reduceRight((rest, v, i) => `(ite (= ${variable} ${integer(i)}) ${amount(v)} ${rest})`, amount(values.at(-1)));
         };
-        return `(${n.operator} ${value(n.sum[0])} ${value(n.fact)})`;
+        const left = n.sum.length === 1 ? value(n.sum[0]) : `(+ ${value(n.sum[0])} ${value(n.sum[1])})`;
+        return `(${n.operator} ${left} ${n.fact === undefined ? amount(n.amount) : value(n.fact)})`;
       }
       const {variable, values} = variables.get(n.id);
       if (n.op === "name") return `(= ${variable} 1)`;

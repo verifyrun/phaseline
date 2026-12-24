@@ -20,12 +20,12 @@ function validId(id) { return identifier.test(id) && !reserved.has(id); }
 function syntax(message) { throw Error(message); }
 
 function expression(text) {
-  const lex = /\s*(>=|<=|[()=<>]|[A-Za-z_][A-Za-z_0-9]*|-?[0-9]+)/y;
+  const lex = /\s*(>=|<=|[()=<>+]|[A-Za-z_][A-Za-z_0-9]*|-?[0-9]+)/y;
   const tokens=[];
   while (lex.lastIndex < text.length) {
     const from=lex.lastIndex, part=lex.exec(text);
     if (tokens.length>=4096) syntax("A condition can have at most 4,096 words and symbols.");
-    if (!part) syntax("Unexpected "+JSON.stringify(text.slice(from).trim()[0]??"")+". A condition uses names, and, or, not, unless, parentheses and comparisons with a whole number such as amount <= 100 USD_cents. There is no !=, arithmetic or list.");
+    if (!part) syntax("Unexpected "+JSON.stringify(text.slice(from).trim()[0]??"")+". A condition uses names, and, or, not, unless, parentheses and comparisons with a whole number such as amount <= 100 USD_cents. There is no !=, list or arithmetic other than the sum of two facts.");
     tokens.push(part[1]);
   }
   let pos=0;
@@ -40,14 +40,22 @@ function expression(text) {
     const id=tokens[pos++];
     if(id==="true" || id==="false") return {op:"literal",value:id==="true"};
     if(!id || !validId(id)) syntax("Expected a fact, a guarantee, or a parenthesized condition.");
-    if(!operators.has(tokens[pos])) return {op:"name",id};
+    const sum=[id];
+    if(tokens[pos]==="+") {
+      pos++;
+      const second=tokens[pos++];
+      if(!validId(second??"")) syntax("After +, name a second whole-number fact. Only the sum of two facts can be compared.");
+      if(tokens[pos]==="+") syntax("Add two facts at most.");
+      if(!operators.has(tokens[pos])) syntax("Compare the sum with a whole number and its unit, or with another fact.");
+      sum.push(second);
+    } else if(!operators.has(tokens[pos])) return {op:"name",id};
     const operator=tokens[pos++], raw=tokens[pos++];
     // Another whole-number fact in the same unit. Its unit is declared once, on its fact line.
-    if(validId(raw??"")) return {op:"relate",sum:[id],operator,fact:raw};
+    if(validId(raw??"")) return {op:"relate",sum,operator,fact:raw};
     const unit=tokens[pos++];
     if(!/^-?[0-9]+$/.test(raw??"") || !Number.isSafeInteger(Number(raw)) || !unitName.test(unit??""))
       syntax("Compare with an exact whole number and its declared unit, such as amount <= 100 USD_cents, or with another fact in the same unit. A fact cannot be compared with text.");
-    return {op:"compare",id,operator,amount:Number(raw),unit};
+    return sum.length===1 ? {op:"compare",id,operator,amount:Number(raw),unit} : {op:"relate",sum,operator,amount:Number(raw),unit};
   }
   function joined(next,word) {
     let terms=[next()];
@@ -169,10 +177,12 @@ export function readEdition(source) {
       if(["=","<=",">"].includes(operator) && amount<max) cuts.push(amount+1);
       add(fact,cuts);
     } else if(node.op==="relate") {
-      const facts=[...node.sum,node.fact], unit=type(facts[0]);
-      if(new Set(facts).size!==facts.length) syntax("Compare two different facts.");
+      const facts=relatedFacts(node), unit=type(facts[0]);
+      if(new Set(facts).size!==facts.length) syntax("Add and compare two different facts.");
       if(!unit || !facts.every(fact=>bindings.has(fact) && type(fact)===unit))
-        syntax("Compare "+facts.join(" and ")+" only when each is a declared whole-number fact in the same unit.");
+        syntax("Compare "+node.sum.join(" + ")+(node.fact===undefined?"":" with "+node.fact)+" only when each is a declared whole-number fact in the same unit.");
+      if(node.amount!==undefined && node.unit!==unit)
+        syntax("Compare "+node.sum.join(" + ")+" with a whole number in the same unit, "+unit+".");
       for(const fact of facts) add(fact,[]);
       // The answer depends on the order of these amounts, so their values are chosen together.
       add.related.push(node);
@@ -214,9 +224,13 @@ export function holds(edition,n,inputs,cache=new Map()) {
   }
 }
 
-// One amount against another. Every engine uses this one reading.
+export function relatedFacts(n) { return n.fact===undefined ? n.sum : [...n.sum,n.fact]; }
+
+// One amount, or the sum of two, against another amount or a whole number. Every engine uses
+// this one reading. A sum beyond the largest exact whole number is rounded, never below
+// 2^53, so it still compares correctly with any amount, all of which are smaller.
 export function related(n,inputs) {
-  const a=inputs[n.sum[0]], b=inputs[n.fact];
+  const a=n.sum.length===1?inputs[n.sum[0]]:inputs[n.sum[0]]+inputs[n.sum[1]], b=n.fact===undefined?n.amount:inputs[n.fact];
   switch(n.operator) {case "<":return a<b; case "<=":return a<=b; case ">":return a>b; case ">=":return a>=b; case "=":return a===b;}
 }
 
@@ -247,38 +261,102 @@ export function partitions(id,editions,known=new Map(),extra=[]) {
   // thresholds of the whole group and in which order they fall between two thresholds, so a
   // group of n unsettled amounts gets n+1 consecutive values from the start of every interval:
   // enough to place them in any order, and to move one while the others stay.
-  const group=new Map();
-  for(const parts of sources) for(const node of parts.related??[]) {
-    const facts=[...node.sum,node.fact], merged=new Set(facts.flatMap(fact=>[...(group.get(fact)??[fact])]));
+  const nodes=sources.flatMap(parts=>parts.related??[]), group=new Map();
+  for(const node of nodes) {
+    const merged=new Set(relatedFacts(node).flatMap(fact=>[...(group.get(fact)??[fact])]));
     for(const fact of merged) group.set(fact,merged);
   }
-  const marks=new Map();
-  function groupMarks(members) {
-    if(marks.has(members)) return marks.get(members);
-    const points=new Set();
-    let open=0;
-    for(const fact of members) {
-      if(known.has(fact)) { const value=known.get(fact); points.add(value); if(value<maxInteger) points.add(value+1); continue; }
-      open++;
-      const [low,high]=rangeOf(fact);
-      points.add(low); if(high<maxInteger) points.add(high+1);
+  const plans=new Map(), open=fact=>!known.has(fact);
+  function plan(members) {
+    if(plans.has(members)) return plans.get(members);
+    const values=new Map(), mine=nodes.filter(node=>members.has(node.sum[0])), pairs=new Map(), totalCuts=new Map();
+    plans.set(members,values);
+    for(const node of mine) if(node.sum.length===2) {
+      const pair=[...node.sum].sort(), key=pair.join("+");
+      pairs.set(key,pair);
+      if(!totalCuts.has(key)) totalCuts.set(key,new Set());
+      if(node.amount!==undefined) {
+        if(["=","<",">="].includes(node.operator)) totalCuts.get(key).add(node.amount);
+        if(["=","<=",">"].includes(node.operator)) totalCuts.get(key).add(node.amount+1);
+      }
+    }
+    const added=new Set([...pairs.values()].flat());
+    // The method below for sums needs each added fact to be in one sum and otherwise compared
+    // only with whole numbers. Anything else is settled by listing every declared value.
+    const apart=[...pairs.values()].flat().length===added.size &&
+      mine.every(node=>!added.has(node.fact) && (node.sum.length===2 || !added.has(node.sum[0])));
+    if(!apart) {
+      const wide=[...members].filter(fact=>open(fact) && rangeOf(fact)[1]-rangeOf(fact)[0]>=64);
+      if(wide.length) throw Error("A fact that is added to another and also compared with a fact, or added in two sums, is checked by listing every value. Declare a range of at most 64 values for "+wide.sort().join(", ")+", such as fact "+wide[0]+" in unit range 0..40 from …");
+      for(const fact of members) if(open(fact)) {
+        const [low,high]=rangeOf(fact);
+        values.set(fact,Array.from({length:high-low+1},(_,i)=>low+i));
+      }
+      return values;
+    }
+    // Every sum above the largest amount compares alike, so 2^53 stands for all of them.
+    const limit=2**53, capped=value=>Math.min(value,limit), points=new Set();
+    const span=fact=>open(fact)?rangeOf(fact):[known.get(fact),known.get(fact)];
+    // The stretches of one added amount between its own thresholds, as [first,last].
+    function stretches(fact) {
+      const [low,high]=span(fact);
+      const starts=[low,...(open(fact)?[...cuts.get(fact)].filter(x=>x>low && x<=high).sort((a,b)=>a-b):[])];
+      return starts.map((start,i)=>[start,i+1<starts.length?starts[i+1]-1:high]);
+    }
+    let unsettled=0;
+    for(const fact of members) if(!added.has(fact)) {
+      const [low,high]=span(fact);
+      points.add(low); points.add(high+1);
+      if(!open(fact)) continue;
+      unsettled++;
       for(const value of cuts.get(fact)) points.add(value);
     }
-    const result={points:[...points].sort((a,b)=>a-b),each:open>1?open+1:1};
-    marks.set(members,result); return result;
+    const totals=[];
+    for(const [key,[x,y]] of pairs) {
+      const xs=stretches(x), ys=stretches(y);
+      if(open(x) || open(y)) unsettled++;
+      // A total can start a new answer wherever two stretches begin together, and one above.
+      for(const [a,b] of xs) for(const [c,d] of ys) {
+        points.add(capped(a+c));
+        if(a<b || c<d || !(open(x) || open(y))) points.add(capped(a+c+1));
+      }
+      for(const value of totalCuts.get(key)) points.add(value);
+      totals.push({x,y,xs,ys,low:xs[0][0]+ys[0][0],high:capped(xs.at(-1)[1]+ys.at(-1)[1])});
+    }
+    const marks=[...points].sort((a,b)=>a-b), each=pairs.size || unsettled>1 ? unsettled+1 : 1;
+    // From every interval between marks: its first values, and where sums are involved its
+    // last value too, since one more than that begins the next interval.
+    function representatives(low,high) {
+      const starts=[low,...marks.filter(x=>x>low && x<=high)], chosen=new Set();
+      for(const [i,start] of starts.entries()) {
+        const last=i+1<starts.length?starts[i+1]-1:high;
+        for(let step=0;step<each && start+step<=last;step++) chosen.add(start+step);
+        if(pairs.size && i+1<starts.length) chosen.add(last);
+      }
+      return [...chosen].sort((a,b)=>a-b);
+    }
+    for(const fact of members) if(!added.has(fact) && open(fact)) values.set(fact,representatives(...rangeOf(fact)));
+    for(const {x,y,xs,ys,low,high} of totals) {
+      const reached=representatives(low,high);
+      // Each added amount takes the ends of its own stretches and what is left of every
+      // representative total after an end of the other amount's stretches.
+      function parts(fact,own,other) {
+        if(!open(fact)) return;
+        const [min,max]=rangeOf(fact), chosen=new Set();
+        const keep=value=>{ if(Number.isSafeInteger(value) && value>=min && value<=max) chosen.add(value); };
+        for(const [first,last] of own) { keep(first); keep(last); keep(last-1); }
+        for(const total of reached) for(const [first,last] of other) { keep(total-first); keep(total-last); }
+        values.set(fact,[...chosen].sort((a,b)=>a-b));
+      }
+      parts(x,xs,ys); parts(y,ys,xs);
+    }
+    return values;
   }
   return keys.map(key=>{
     if(known.has(key)) return [key,[known.get(key)]];
     if(!editions.some(e=>e.type(key))) return [key,[false,true]];
+    if(group.has(key)) return [key,plan(group.get(key)).get(key)];
     const [low,high]=rangeOf(key);
-    if(group.has(key)) {
-      const {points,each}=groupMarks(group.get(key)), starts=points.filter(x=>x>=low && x<=high), values=[];
-      for(const [i,start] of starts.entries()) {
-        const last=Math.min(i+1<starts.length?starts[i+1]-1:high,high);
-        for(let value=start;value<=last && value-start<each;value++) values.push(value);
-      }
-      return [key,values];
-    }
     const values=new Set([low,...[...cuts.get(key)].filter(x=>x>=low && x<=high)]);
     return [key,[...values].sort((a,b)=>a-b)];
   });

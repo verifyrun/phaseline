@@ -153,13 +153,27 @@ from > to >=). Decide holds and names every amount it still needs, and releases 
 record only when no value of the missing amount could change the answer. A constraint can
 relate amounts as well: constraint fits requires stock <= capacity.
 
+The sum of two such facts can be compared with a whole number or with a third fact:
+
+    guarantee refund when days_since <= 14 days and pre_minutes + post_minutes < 120 minutes
+    guarantee accept when first + second <= allowance
+
+The sum stands on the left, has exactly two facts, and takes the unit once, after the
+number. For a fact with no declared range, any whole number from 0 up is possible, and the
+checker is exact about that: the refund edit from post_minutes < 120 minutes to the sum is
+reported with 0 minutes after release and 120 before. One case needs declared ranges: when
+a fact that is added is also compared with another fact, or is added in two sums, every
+value is listed, so each fact in that group needs a range of at most 64 values, and the
+file is refused with that instruction otherwise.
+
 ## What a rule cannot say
 
 These need a yes-or-no or a number worked out by the caller before the case is sent:
 
 - Text and lists (region is one of EU, UK). Send region_allowed as true or false.
 - Dates and durations other than within (the embargo ends on a date).
-- Arithmetic (a + b) and !=. Write not (n = 3 items).
+- Arithmetic other than the sum of two facts, and !=. Write not (n = 3 items).
+- A computed amount as the result. A guarantee is yes or no.
 - Counting records (two different approvers). Send the count as a number.
 - A record written before the case's event time, or about another event, is not read.
   Stamp a standing fact such as a completed training with the case's own at.

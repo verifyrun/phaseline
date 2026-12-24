@@ -1,4 +1,4 @@
-import {related} from "./contract-language.mjs";
+import {related,relatedFacts} from "./contract-language.mjs";
 // Reduced ordered multi-valued decision diagrams. Terminals 0 and 1 denote
 // false and true. Each level tests a declared input with a fixed finite domain.
 // Equal successor lists have one node. A test with all equal results disappears.
@@ -117,7 +117,7 @@ export function compileAnswers(diagram, edition, axes, levelOf=i=>i) {
   }
   // A comparison between amounts tests each of them in turn, in the order of their levels.
   function relation(n) {
-    const facts=[...n.sum,n.fact].sort((a,b)=>level(a)-level(b)), inputs=Object.create(null);
+    const facts=[...relatedFacts(n)].sort((a,b)=>level(a)-level(b)), inputs=Object.create(null);
     function level(fact) {
       const axis=variables.get(fact);
       if (!axis) throw Error("Undeclared diagram input "+fact);
