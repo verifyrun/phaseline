@@ -20,6 +20,7 @@ const help = [
   "phaseline decide [--explain] [--gate GUARANTEE] RULES.phase CASE.json   evaluate a subject; --explain also counts records from undeclared sources; --gate exits 2 unless GUARANTEE is released",
   "", "Evidence, observers and future actions",
   "phaseline analyze RULES.phase OBSERVER.phase HISTORIES.json   distinguish histories with the declared observations",
+  "phaseline frontier OBSERVER.phase --mistakes N   whether an observer can promise at most N mistakes, with a procedure or the play that breaks it",
   "phaseline knowledge RULES.phase SYSTEM.json ROLE [TRACE.json | --plan DEMANDS.json]   check knowledge, follow records or price a sequence",
   "phaseline knowledge --sequence SOURCE.json [TERMS.json]   construct a strong plan with no observation-dependent choices",
   "phaseline knowledge --synthesize SOURCE.json [TERMS.json]   construct and verify a signal-only controller",
@@ -109,6 +110,11 @@ try {
     const result=await fundedCommand(args);
     console.log(JSON.stringify(result,null,2));
     if (["hold","different","occurrence_unknown","delivery_absent","delivery_superseded","historical_plan","over_budget","unachievable","withdrawal_pending","withdrawal_disputed","port_unknown","observed_change","needs_observation","intent_mismatch","question_open","release_withheld"].includes(result.status)) process.exitCode=2;
+  } else if (command === "frontier" && args.length === 3 && args[1] === "--mistakes" && /^\d{1,4}$/.test(args[2])) {
+    const {frontier}=await import("./frontier.mjs");
+    const result=frontier(readFileSync(args[0],"utf8"),Number(args[2]));
+    console.log(JSON.stringify(result,null,2));
+    if (result.status!=="attainable") process.exitCode=2;
   } else if (command === "book" && args.length === 2) {
     console.log(JSON.stringify(await makeBook(readFileSync(args[0],"utf8"),readJSON(readFileSync(args[1],"utf8"))), null, 2));
   } else if ((command === "capture" && args.length === 2) || (command === "carry" && args.length === 6)) {
