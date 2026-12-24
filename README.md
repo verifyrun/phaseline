@@ -59,6 +59,7 @@ When records were offered and none can be read, the need says which. "untimely_e
 the owner's record was written after the review time, before the event, or (standing) takes
 effect later. "wrong_owner_evidence": only someone other than the declared owner signed.
 Its setAside list names each such record by signer, at, recorded and why, never by value.
+"expired_evidence" and "invalid_evidence" list the owner's records the same way.
 A record about another subject or another event is not about this case and is not listed.
 
 Add --witness (library: {witness: true}) and each hold also carries verdict "refuse_info" and

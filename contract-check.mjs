@@ -56,7 +56,8 @@ assert.deepEqual(review([withdrawn]),{status:"withhold"});
 assert.deepEqual(review([signed,{...signed,recorded:7}]),{status:"release"});
 const simultaneous={...withdrawn,recorded:signed.recorded};
 assert.deepEqual(review([signed,simultaneous]),review([simultaneous,signed]));
-assert.deepEqual(review([signed,{...withdrawn,value:"false"}]).needs,[{...approvalNeed,reason:"invalid_evidence"}]);
+assert.deepEqual(review([signed,{...withdrawn,value:"false"}]).needs,[{...approvalNeed,reason:"invalid_evidence",
+  setAside:[{by:"ops",at:5,recorded:7,why:"invalid_value"}]}]);
 for (const changes of [{by:"other"},{subject:"other"},{at:4},{recorded:9}]) {
   assert.deepEqual(review([signed,{...withdrawn,...changes}]),{status:"release"});
 }

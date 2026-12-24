@@ -21,7 +21,9 @@ each change that can alter an existing result is marked **Changed behavior**.
   as a fact with no record. The need gains reason `untimely_evidence` (the owner's record was
   written after the review, before the event, or is not yet in force) or
   `wrong_owner_evidence` (signed by someone other than the owner), with a `setAside` list of
-  those records. Statuses, and needs with no record or with an existing reason, are unchanged.
+  those records. `expired_evidence` and `invalid_evidence` gain the same list, naming the
+  records that were too old or carried a value the fact cannot take. Statuses, needs with no
+  record and needs with `conflicting_evidence` are unchanged.
 
 ### Added
 - `latest`: the most recently written eligible record settles a fact.

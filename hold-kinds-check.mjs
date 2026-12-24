@@ -54,11 +54,14 @@ for (const value of [true, false, "yes", 7]) {
 assert.deepEqual(held([record({subject: "bob"}), record({at: 90, recorded: 95}), record({by: "mallory", at: 101})]), plain);
 // A reason the checker already gave is unchanged by records set aside next to it.
 assert.deepEqual(held([record(), record({value: false}), record({by: "mallory"})]), held([record(), record({value: false})]));
-assert.deepEqual(held([record({value: "yes"}), record({recorded: 250})]), {...plain, reason: "invalid_evidence"});
+// A value the owner wrote that the fact cannot take, and records too old for "within", are named the same way.
+assert.deepEqual(held([record({value: "yes"}), record({recorded: 250})]), {...plain, reason: "invalid_evidence",
+  setAside: [{by: "hr", at: 100, recorded: 150, why: "invalid_value"}]});
 {
   const fresh = "fact approved from hr.approval owner hr within 10\nguarantee ship when approved";
-  assert.deepEqual(decide(fresh, review([record(), record({by: "mallory"})])).ship.needs,
-    [{...plain, within: 10, reason: "expired_evidence"}]);
+  assert.deepEqual(decide(fresh, review([record(), record({recorded: 120, value: false}), record({by: "mallory"})])).ship.needs,
+    [{...plain, within: 10, reason: "expired_evidence", setAside: [
+      {by: "hr", at: 100, recorded: 120, why: "older_than_within"}, {by: "hr", at: 100, recorded: 150, why: "older_than_within"}]}]);
 }
 // Two facts may share a source under different owners. One owner's record is never the other's stranger.
 {
@@ -94,7 +97,7 @@ function model() {
   const count = 1 + rnd(4), facts = [];
   for (let i = 0; i < count; i++) {
     const typed = rnd(4) === 0, mode = ["", "", "latest", "standing", "standing at event"][rnd(5)], within = rnd(4) === 0 ? 1 + rnd(40) : undefined;
-    facts.push({name: "f" + i, source: `s${i}.v`, owner: "o" + i, typed, standing: mode.startsWith("standing"), atEvent: mode === "standing at event",
+    facts.push({name: "f" + i, source: `s${i}.v`, owner: "o" + i, typed, latest: mode === "latest", within, standing: mode.startsWith("standing"), atEvent: mode === "standing at event",
       line: `fact f${i}${typed ? " in units range 0..9" : ""} from s${i}.v owner o${i}${mode ? " " + mode : ""}${within ? " within " + within : ""}`});
   }
   const atom = () => { const f = facts[rnd(count)]; return f.typed ? `${f.name} ${["<", ">=", "="][rnd(3)]} ${rnd(10)} units` : f.name; };
@@ -106,7 +109,23 @@ function expectedKind(fact, packet) {
   const about = packet.records.filter(r => r.subject === packet.subject && r.source === fact.source && (fact.standing || r.at === packet.at));
   const readable = r => r.recorded <= packet.asOf && (fact.standing ? r.at <= (fact.atEvent ? packet.at : packet.asOf) : r.recorded >= packet.at);
   const owners = about.filter(r => r.by === fact.owner);
-  if (owners.some(readable)) return {offered: true};
+  const listed = (rows, why) => rows.map(r => ({by: r.by, at: r.at, recorded: r.recorded, why}))
+    .sort((a, b) => a.recorded - b.recorded || a.at - b.at || (a.by < b.by ? -1 : a.by > b.by ? 1 : 0));
+  let rows = owners.filter(readable);
+  if (rows.length) {
+    // README, "Which records count": the newest effective period, then "within", then the latest written.
+    if (fact.standing) { const effective = Math.max(...rows.map(r => r.at)); rows = rows.filter(r => r.at === effective); }
+    if (fact.within !== undefined) {
+      const fresh = rows.filter(r => packet.asOf - r.recorded <= fact.within);
+      if (!fresh.length) return {reason: "expired_evidence", setAside: listed(rows, "older_than_within")};
+      rows = fresh;
+    }
+    if (fact.latest || fact.standing) { const last = Math.max(...rows.map(r => r.recorded)); rows = rows.filter(r => r.recorded === last); }
+    const invalid = rows.filter(r => fact.typed ? !(Number.isSafeInteger(r.value) && r.value >= 0 && r.value <= 9) : typeof r.value !== "boolean");
+    if (invalid.length) return {reason: "invalid_evidence", setAside: listed(invalid, "invalid_value")};
+    if (rows.some(r => r.value !== rows[0].value)) return {reason: "conflicting_evidence", rows};
+    return {known: true};
+  }
   const why = r => r.by !== fact.owner ? "wrong_owner" : r.recorded > packet.asOf ? "recorded_after_review" : fact.standing ? "not_yet_effective" : "recorded_before_event";
   const setAside = about.map(r => ({by: r.by, at: r.at, recorded: r.recorded, why: why(r)}))
     .sort((a, b) => a.recorded - b.recorded || a.at - b.at || (a.by < b.by ? -1 : a.by > b.by ? 1 : 0));
@@ -131,13 +150,15 @@ for (let t = 0; t < 4000; t++) {
     holds++;
     for (const need of action.needs) {
       const fact = m.facts.find(f => f.name === need.fact), expected = expectedKind(fact, packet);
-      if (expected.offered) {
-        assert.ok(["conflicting_evidence", "invalid_evidence", "expired_evidence"].includes(need.reason), JSON.stringify([m.text, packet, need]));
-        assert.equal(need.setAside, undefined);
-      } else {
-        assert.equal(need.reason, expected.reason, JSON.stringify([m.text, packet, need]));
-        assert.deepEqual(need.setAside, expected.setAside);
-      }
+      assert.ok(!expected.known, "a fact whose value was read is not needed"); // and so is never asked for again
+      assert.equal(need.reason, expected.reason, JSON.stringify([m.text, packet, need]));
+      assert.deepEqual(need.setAside, expected.setAside);
+      if (need.reason === "conflicting_evidence") {
+        // Two of the records that count, with different values.
+        assert.equal(need.observations.length, 2);
+        assert.notEqual(need.observations[0].value, need.observations[1].value);
+        for (const seenRow of need.observations) assert.ok(expected.rows.some(r => r.recorded === seenRow.recorded && r.value === seenRow.value && (!fact.standing || r.at === seenRow.at)));
+      } else assert.equal(need.observations, undefined);
       seen.set(need.reason ?? "no record offered", (seen.get(need.reason ?? "no record offered") ?? 0) + 1);
     }
     // The certificate: the hold is a refusal for want of information, shown by two completions that

@@ -214,8 +214,9 @@ export function recordReader(edition,packet,onRead) {
     let problem;
     // No readable record at all: say whether the owner's own record was unreadable, or only
     // someone else's was offered. With nothing set aside the need stays the ordinary request.
+    const order=(a,b)=>a.recorded-b.recorded || a.at-b.at || (a.by<b.by?-1:a.by>b.by?1:0);
+    const unused=(items,why)=>items.map(row=>({by:row.by,at:row.at,recorded:row.recorded,why})).sort(order);
     if (!rows.length && aside.has(fact)) {
-      const order=(a,b)=>a.recorded-b.recorded || a.at-b.at || (a.by<b.by?-1:a.by>b.by?1:0);
       const listed=aside.get(fact).map(item=>({...item})).sort(order);
       problem = {reason:listed.some(item=>item.why!=="wrong_owner")?"untimely_evidence":"wrong_owner_evidence",setAside:listed};
     }
@@ -226,8 +227,9 @@ export function recordReader(edition,packet,onRead) {
     }
     // "within N" counts only records written in the last N time units before the review.
     if (binding.within!==undefined && rows.length) {
-      rows=rows.filter(row=>packet.asOf-row.recorded<=binding.within);
-      if (!rows.length) problem = {reason:"expired_evidence"};
+      const fresh=rows.filter(row=>packet.asOf-row.recorded<=binding.within);
+      if (!fresh.length) problem = {reason:"expired_evidence",setAside:unused(rows,"older_than_within")};
+      rows=fresh;
     }
     // "latest" lets the most recently written record replace earlier ones. Records written at
     // the same time that disagree still conflict.
@@ -237,7 +239,7 @@ export function recordReader(edition,packet,onRead) {
     }
     if (rows.length) {
       if (!rows.every(row=>validObservation(fact,binding,row.value))) {
-        problem = {reason:"invalid_evidence"};
+        problem = {reason:"invalid_evidence",setAside:unused(rows.filter(row=>!validObservation(fact,binding,row.value)),"invalid_value")};
       } else if (rows.some(row=>row.value!==rows[0].value)) {
         if (onRead) problem = {reason:"conflicting_evidence",observations:conflictEvidence(rows,binding)};
       } else {

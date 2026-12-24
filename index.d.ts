@@ -32,8 +32,8 @@ export interface Need {
    * wrong_owner_evidence: only records signed by someone other than the owner were offered.
    */
   reason?: string;
-  /** With untimely_evidence or wrong_owner_evidence: every record not read, without its value. */
-  setAside?: {by: string; at: number; recorded: number; why: "wrong_owner" | "recorded_after_review" | "recorded_before_event" | "not_yet_effective"}[];
+  /** With every reason but conflicting_evidence: each record offered for the fact whose value was not used, without that value. */
+  setAside?: {by: string; at: number; recorded: number; why: "wrong_owner" | "recorded_after_review" | "recorded_before_event" | "not_yet_effective" | "older_than_within" | "invalid_value"}[];
   standing?: boolean;
   /** With standing: read what was in force at the request's own time. */
   atEvent?: boolean;
