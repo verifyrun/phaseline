@@ -160,13 +160,13 @@ export function readEdition(source) {
         for(const [key,cuts] of inner) add(key,cuts);
         add.related?.push(...inner.related);
       } else {
-        if(constraint && !bindings.has(node.id)) syntax("Declare fact "+node.id+" before constraint "+constraint+" names it.");
+        if(constraint && !bindings.has(node.id)) syntax("Declare fact "+node.id+", which constraint "+constraint+" names.");
         if(type(node.id)) syntax("Compare "+node.id+" with a quantity in "+type(node.id)+".");
         add(node.id,[]);
       }
     } else if(node.op==="compare") {
       const {id:fact,amount,unit,operator}=node;
-      if(constraint && !bindings.has(fact)) syntax("Declare fact "+fact+" before constraint "+constraint+" names it.");
+      if(constraint && !bindings.has(fact)) syntax("Declare fact "+fact+", which constraint "+constraint+" names.");
       if(type(fact)!==unit) syntax("Use the declared unit for "+fact+" (fact "+fact+" in "+unit+" from …).");
       const [,max]=range(fact);
       // Explicit domains allow thresholds outside the domain (a constant answer).
@@ -227,8 +227,8 @@ export function holds(edition,n,inputs,cache=new Map()) {
 export function relatedFacts(n) { return n.fact===undefined ? n.sum : [...n.sum,n.fact]; }
 
 // One amount, or the sum of two, against another amount or a whole number. Every engine uses
-// this one reading. A sum beyond the largest exact whole number is rounded, never below
-// 2^53, so it still compares correctly with any amount, all of which are smaller.
+// this one reading. A sum beyond the exact whole numbers is rounded, but never back into
+// them, so it still compares correctly with any amount, all of which are exact.
 export function related(n,inputs) {
   const a=n.sum.length===1?inputs[n.sum[0]]:inputs[n.sum[0]]+inputs[n.sum[1]], b=n.fact===undefined?n.amount:inputs[n.fact];
   switch(n.operator) {case "<":return a<b; case "<=":return a<=b; case ">":return a>b; case ">=":return a>=b; case "=":return a===b;}

@@ -123,6 +123,9 @@ export function compileAnswers(diagram, edition, axes, levelOf=i=>i) {
       if (!axis) throw Error("Undeclared diagram input "+fact);
       return axis.level;
     }
+    // Every combination of these few amounts is read once; refuse rather than run long.
+    if (facts.reduce((count,fact)=>count*variables.get(fact).values.length,1)>4000000)
+      throw Error("Comparison budget exceeded: more than 4,000,000 combinations of the amounts in one comparison.");
     const branch=i=>i===facts.length ? Number(related(n,inputs))
       : diagram.make(level(facts[i]),variables.get(facts[i]).values.map(value=>{ inputs[facts[i]]=value; return branch(i+1); }));
     return branch(0);
