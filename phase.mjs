@@ -17,7 +17,7 @@ const help = [
   "phaseline compare --machines OLD.json NEW.json   compare two deterministic transition editions from their origins",
   "phaseline compare --machines OLD.json NEW.json --wallet any|N   least or exact funded observable difference",
   "phaseline check [--solver z3|diagram|enumerate] OLD.phase NEW.phase      exit 0 preserved, 2 review, 1 error",
-  "phaseline decide [--explain] [--gate GUARANTEE] RULES.phase CASE.json   evaluate a subject; --explain also counts records from undeclared sources; --gate exits 2 unless GUARANTEE is released",
+  "phaseline decide [--explain] [--witness] [--gate GUARANTEE] RULES.phase CASE.json   evaluate a subject; --explain also counts records from undeclared sources; --witness adds two opposite completions to each hold; --gate exits 2 unless GUARANTEE is released",
   "", "Evidence, observers and future actions",
   "phaseline analyze RULES.phase OBSERVER.phase HISTORIES.json   distinguish histories with the declared observations",
   "phaseline knowledge RULES.phase SYSTEM.json ROLE [TRACE.json | --plan DEMANDS.json]   check knowledge, follow records or price a sequence",
@@ -222,15 +222,16 @@ try {
       } else throw Error("Supported explicit solvers: z3, diagram, enumerate.");
       args.splice(0,2);
     }
-    let explain = false, gate;
-    while (command==="decide" && ["--explain","--gate"].includes(args[0])) {
+    let explain = false, witness = false, gate;
+    while (command==="decide" && ["--explain","--gate","--witness"].includes(args[0])) {
       if (args[0]==="--explain") { if (explain) throw usage(); explain = true; args.shift(); }
+      else if (args[0]==="--witness") { if (witness) throw usage(); witness = true; args.shift(); }
       else { if (gate!==undefined || args.length<2) throw usage(); gate = args[1]; args.splice(0,2); }
     }
     if (args.length !== 2 || !["compare", "check", "decide"].includes(command)) throw usage();
     const [first, second] = args.map(path => readFileSync(path, "utf8"));
     if (command === "decide") {
-      const result = decide(first, readJSON(second), {explain}), actions = explain ? result.actions : result;
+      const result = decide(first, readJSON(second), {explain, witness}), actions = explain ? result.actions : result;
       if (gate!==undefined && !Object.hasOwn(actions,gate)) throw Error("Name a declared guarantee for --gate: "+gate);
       console.log(JSON.stringify(result, null, 2));
       if (gate!==undefined && actions[gate].status!=="release") process.exitCode = 2;

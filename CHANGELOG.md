@@ -17,6 +17,11 @@ each change that can alter an existing result is marked **Changed behavior**.
 - A case is refused when it has a field other than subject, at, asOf and records, or a
   key repeated in one JSON object.
 - The case error now names the field that is wrong.
+- A held fact whose only records could not be read now says so. Before, it looked the same
+  as a fact with no record. The need gains reason `untimely_evidence` (the owner's record was
+  written after the review, before the event, or is not yet in force) or
+  `wrong_owner_evidence` (signed by someone other than the owner), with a `setAside` list of
+  those records. Statuses, and needs with no record or with an existing reason, are unchanged.
 
 ### Added
 - `latest`: the most recently written eligible record settles a fact.
@@ -26,6 +31,8 @@ each change that can alter an existing result is marked **Changed behavior**.
 - `standing at event`: the same, read as in force at the request's own time, using every
   record known by the review. Use it for audits and historical questions.
 - `decide --gate GUARANTEE`: exit 0 on release and 2 on hold or withhold.
+- `decide --witness` and `{witness: true}`: each hold carries verdict `refuse_info` and two
+  hypothetical completions that decide differently, replayed by the checker before it answers.
 - `serve`: a local HTTP service for decide, gate and compare.
 - A library entry (`import {decide, gate, compare, serve} from "@verifyrun/phaseline"`)
   with TypeScript types that compile without @types/node.

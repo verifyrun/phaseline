@@ -25,8 +25,15 @@ export interface Need {
   fact: string;
   source: string;
   owner: string;
-  /** conflicting_evidence, invalid_evidence or expired_evidence; absent when there is simply no record. */
+  /**
+   * Why the fact is still needed. Absent when no record from the source was offered for this case.
+   * conflicting_evidence, invalid_evidence, expired_evidence: the owner's readable records do not settle it.
+   * untimely_evidence: the owner's record exists but cannot be read at this review.
+   * wrong_owner_evidence: only records signed by someone other than the owner were offered.
+   */
   reason?: string;
+  /** With untimely_evidence or wrong_owner_evidence: every record not read, without its value. */
+  setAside?: {by: string; at: number; recorded: number; why: "wrong_owner" | "recorded_after_review" | "recorded_before_event" | "not_yet_effective"}[];
   standing?: boolean;
   /** With standing: read what was in force at the request's own time. */
   atEvent?: boolean;
@@ -39,14 +46,18 @@ export interface Action {
   /** release: every way of filling the unrecorded facts satisfies the rule. withhold: none does. hold: some do. */
   status: "release" | "withhold" | "hold";
   needs?: Need[];
+  /** With the witness option, on a hold: the checker cannot decide for want of information. */
+  verdict?: "refuse_info";
+  /** With the witness option, on a hold: two ways of filling the open facts that keep every value read and decide differently. Neither is a record or a permission. */
+  witness?: {release: Record<string, boolean | number>; withhold: Record<string, boolean | number>};
 }
 
 export type Actions = Record<string, Action>;
 
 /** Decide every guarantee in the rule file for one case. Throws an Error with a plain reason on bad input. */
-export function decide(rules: string, subjectCase: Case): Actions;
-export function decide(rules: string, subjectCase: Case, options: {explain: true}): {actions: Actions; undeclaredSourceRecords: number};
-export function decide(rules: string, subjectCase: Case, options: {explain?: boolean}): Actions | {actions: Actions; undeclaredSourceRecords: number};
+export function decide(rules: string, subjectCase: Case, options?: {explain?: false; witness?: boolean}): Actions;
+export function decide(rules: string, subjectCase: Case, options: {explain: true; witness?: boolean}): {actions: Actions; undeclaredSourceRecords: number};
+export function decide(rules: string, subjectCase: Case, options: {explain?: boolean; witness?: boolean}): Actions | {actions: Actions; undeclaredSourceRecords: number};
 
 /** True only when the named guarantee is released. Throws if the rule file does not declare it. */
 export function gate(rules: string, subjectCase: Case, guarantee: string): boolean;

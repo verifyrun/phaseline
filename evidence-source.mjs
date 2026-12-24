@@ -126,6 +126,15 @@ function visibleAtReview(record, packet, standing=false, atEvent=false) {
   return record.at === packet.at && record.recorded >= packet.at;
 }
 
+// Why a record about this case and from a fact's declared source cannot be read at this review.
+// Undefined when the record is about another event, which is not this case's business.
+function setAsideWhy(record, packet, binding, owned) {
+  if (!binding.standing && record.at !== packet.at) return undefined;
+  if (!owned) return "wrong_owner";
+  if (record.recorded > packet.asOf) return "recorded_after_review";
+  return binding.standing ? "not_yet_effective" : "recorded_before_event";
+}
+
 export function observationTimes(row, binding) {
   return binding.standing ? {at:row.at, recorded:row.recorded, value:row.value} : {recorded:row.recorded, value:row.value};
 }
@@ -171,14 +180,31 @@ function checkCase(packet) {
 // Index record provenance once. Read values only for the binding the caller requests.
 export function recordReader(edition,packet,onRead) {
   checkCase(packet);
-  const byFact=new Map();
+  const byFact=new Map(), aside=new Map(), bySource=new Map();
+  for(const [fact,binding] of edition.bindings) {
+    if(!bySource.has(binding.source)) bySource.set(binding.source,[]);
+    bySource.get(binding.source).push([fact,binding]);
+  }
+  // A record that is not read is kept by who signed it and when, without its value, so a hold
+  // can say what was offered and why it did not count.
+  function setAside(fact,binding,r,owned) {
+    const why=setAsideWhy(r,packet,binding,owned);
+    if(why===undefined) return;
+    if(!aside.has(fact)) aside.set(fact,[]);
+    aside.get(fact).push({by:r.by,at:r.at,recorded:r.recorded,why});
+  }
   for(const r of packet.records) {
     if (!r || typeof r.source !== "string" || typeof r.by !== "string") continue;
     const fact = edition.fields.get(r.source+"@"+r.by);
     const binding = edition.bindings.get(fact);
-    if (!binding || !visibleAtReview(r,packet,binding.standing,binding.atEvent)) continue;
-    if(!byFact.has(fact)) byFact.set(fact,[]);
-    byFact.get(fact).push(r);
+    if (binding && visibleAtReview(r,packet,binding.standing,binding.atEvent)) {
+      if(!byFact.has(fact)) byFact.set(fact,[]);
+      byFact.get(fact).push(r);
+    } else if (r.subject === packet.subject) {
+      if (binding) setAside(fact,binding,r,true);
+      // A signer who owns no fact of this source is a stranger to every fact that reads it.
+      else for(const [other,declared] of bySource.get(r.source) ?? []) setAside(other,declared,r,false);
+    }
   }
   return fact => {
     const binding=edition.bindings.get(fact);
@@ -186,6 +212,13 @@ export function recordReader(edition,packet,onRead) {
     let rows=byFact.get(fact) ?? [];
     let value;
     let problem;
+    // No readable record at all: say whether the owner's own record was unreadable, or only
+    // someone else's was offered. With nothing set aside the need stays the ordinary request.
+    if (!rows.length && aside.has(fact)) {
+      const order=(a,b)=>a.recorded-b.recorded || a.at-b.at || (a.by<b.by?-1:a.by>b.by?1:0);
+      const listed=aside.get(fact).map(item=>({...item})).sort(order);
+      problem = {reason:listed.some(item=>item.why!=="wrong_owner")?"untimely_evidence":"wrong_owner_evidence",setAside:listed};
+    }
     // A late correction to an older period cannot undo a newer effective decision.
     if (binding.standing && rows.length) {
       const effective = rows.reduce((last,row)=>Math.max(last,row.at),-Infinity);
@@ -216,7 +249,8 @@ export function recordReader(edition,packet,onRead) {
   };
 }
 
-export function decide(source,packet,{explain=false}={}) {
+export function decide(source,packet,{explain=false,witness:certify=false}={}) {
+  if(typeof certify!=="boolean") throw Error("Send witness as true or false.");
   const edition=readEdition(source), known=new Map(), problems=new Map();
   // A misspelled field would otherwise be ignored and leave an unexplained hold.
   if(packet && typeof packet==="object" && !Array.isArray(packet)) {
@@ -232,6 +266,15 @@ export function decide(source,packet,{explain=false}={}) {
     if (value!==undefined) known.set(fact,value);
   }
   const actions=Object.create(null), budget={used:0};
+  // A hold with no further reading granted is a refusal for want of information. Its certificate
+  // is two completions of the case that agree with every value already read and decide differently.
+  function attach(id,release,withhold) {
+    if(evaluate(edition,id,release)!==true || evaluate(edition,id,withhold)!==false) throw Error("Hold witness failed evaluator replay.");
+    for(const [fact,value] of known) if((fact in release && release[fact]!==value) || (fact in withhold && withhold[fact]!==value))
+      throw Error("Hold witness contradicts a value already read.");
+    actions[id].verdict="refuse_info";
+    actions[id].witness={release:{...release},withhold:{...withhold}};
+  }
   for(const id of edition.rules.keys()) {
     const axes=partitions(id,[edition],known), results=[];
     // Past a few hundred combinations the diagram is faster than listing them.
@@ -253,6 +296,23 @@ export function decide(source,packet,{explain=false}={}) {
         }
         const needs=axes.flatMap(([fact],i)=>support.has(i)?[need(fact)]:[]);
         actions[id]={status:"hold",needs};
+        if(certify) {
+          // The first case in axis order on each side: the least value of each input that still leaves one.
+          const first=remaining=>{
+            const world=Object.create(null);
+            for(const [i,[name,values]] of axes.entries()) {
+              let chosen=-1;
+              for(let value=0;value<values.length && chosen<0;value++) {
+                const rest=diagram.restrict(remaining,i,value);
+                if(rest) { chosen=value; remaining=rest; }
+              }
+              if(chosen<0) throw Error("Symbolic witness could not be completed.");
+              world[name]=values[chosen];
+            }
+            return world;
+          };
+          attach(id,first(root),first(diagram.not(root)));
+        }
       }
       continue;
     }
@@ -266,6 +326,14 @@ export function decide(source,packet,{explain=false}={}) {
       stride*=values.length;
     }
     actions[id]=needs.length?{status:"hold",needs}:{status:results[0]?"release":"withhold"};
+    if(certify && needs.length) {
+      const world=row=>{
+        const input=Object.create(null);
+        for(let i=axes.length-1;i>=0;i--) { const [key,values]=axes[i]; input[key]=values[row%values.length]; row=Math.floor(row/values.length); }
+        return input;
+      };
+      attach(id,world(results.indexOf(true)),world(results.indexOf(false)));
+    }
   }
   if (!explain) return actions;
   const sources = new Set([...edition.bindings.values()].map(binding=>binding.source));
