@@ -286,6 +286,58 @@ order holds quickly. Encoding reads source-bound observations and charges any
 purchases. Signed variable bridges bind the old receipt and both codebooks.
 
 
+## Ask what an observer can promise
+
+Before promising "never more than N mistakes", ask whether anyone in this position could keep it.
+Declare the observer in a small file:
+
+    kinds refund, exchange, credit
+    world refund_only: refund yes, exchange no, credit no
+    world exchange_only: refund no, exchange yes, credit no
+    world credit_only: refund no, exchange no, credit yes
+    spares 1
+    questions 0
+    memory 3
+    kinds return
+    given by store_manager
+
+The worlds are every possibility the observer was told of; each one says what is right for every
+kind of case. Spares are the wrong answers it can still correct. Questions are the yes-or-no
+answers it gets before help ends. Memory is the number of states it can be in, or free. Write
+kinds come once when no kind comes back. The last line names who is entitled to give the list.
+
+    node phase.mjs frontier frontier-observer.phase --mistakes 1
+
+This prints "not_attainable" and exits 2. The three worlds can cost only one mistake if
+remembering is free, but with three states two mistakes are the least. The answer shows:
+
+- the play: a procedure with the fewest mistakes, and the cases that make it go wrong twice;
+- the frontier: the least change in each resource alone. Here four states would do, or one
+  question, or a list without one of its worlds. More spares would not, because the promise
+  itself allows one mistake.
+
+When the promise can be kept, the command exits 0 and prints the procedure (what to ask, how to
+answer each kind, where to go after a mistake) and, for each resource, the least amount that
+still works with the cases that break one less. When complete search would take too long, the
+status is not_settled. It never guesses. A part it could not finish says "not settled".
+
+The limits are published results, not Phaseline's own. With free memory a promise can be kept
+exactly when the list splits into at most 2^questions parts, each of rank at most N (or the spares, if fewer), where the
+rank is the most mistakes an opponent can force (Littlestone 1988). When kinds return, no number
+of mistakes is enough for more worlds than memory states, whatever is asked first, because an
+answer must be remembered too. Above that floor a question can save a state, as it does here.
+Everything else is found by complete search. node frontier-check.mjs compares the command with a
+separate brute-force program; add --all for every list over two and three kinds.
+
+What this does not cover:
+
+- Whether the list is true. A case can show that it is not; no number of cases can show that it is.
+- Authority, beyond naming who gave the list. The command does not check that person's right.
+- Prices. Spares, questions and states are counted, and are not weighed against each other.
+- Refused or false answers, mistakes that stay hidden, and help that ends without notice.
+- Procedures that use chance, or that read how many spares are left without paying for a state.
+- More than 6 kinds or 16 worlds. Answers other than yes and no.
+
 ## Test a receiver from observations
 
     npx --no-install phaseline init shelf receiver

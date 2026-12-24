@@ -27,6 +27,9 @@ each change that can alter an existing result is marked **Changed behavior**.
   record known by the review. Use it for audits and historical questions.
 - `decide --gate GUARANTEE`: exit 0 on release and 2 on hold or withhold.
 - `serve`: a local HTTP service for decide, gate and compare.
+- `frontier OBSERVER.phase --mistakes N`: whether a declared observer (listed worlds, spares,
+  questions, memory states) can promise never more than N mistakes, with the procedure, or the
+  play that breaks it and the least change in each single resource.
 - A library entry (`import {decide, gate, compare, serve} from "@verifyrun/phaseline"`)
   with TypeScript types that compile without @types/node.
 - `#` note lines in rule and observer files.

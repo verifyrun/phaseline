@@ -187,28 +187,30 @@ export function someMachine(kinds, states, worlds, e, starts, returning, count =
   return place(0, 0);
 }
 
-// The same for every list over these kinds: least[list] mistakes. Lists are taken from short to
-// long. A machine that serves a list serves every part of it, so a list is not searched again
-// for a number that one of its parts, one world shorter, already could not keep.
-// With a limit, an entry that needed more positions stays undefined and is counted as open.
-export function everyList(kinds, states, starts, returning, highest, limit = Infinity) {
-  const lists = 2 ** (1 << kinds), least = Array(lists), totals = {searched: 0, positions: 0, open: 0};
+// The same for every list over these kinds: least[list] mistakes, or highest + 1 for more. Two
+// plain facts save repeated searches. A machine that serves a list serves every part of it, so
+// what a part cannot keep the list cannot keep. And what fails with more starting states allowed
+// (table "easier") fails with fewer. With a limit, a search that needs more positions leaves the
+// entry undefined, and atLeast[list] still says how many mistakes were shown to be too few.
+export function everyList(kinds, states, starts, returning, highest, {limit = Infinity, easier} = {}) {
+  const lists = 2 ** (1 << kinds), least = Array(lists), atLeast = Array(lists).fill(0);
+  const totals = {searched: 0, positions: 0, open: 0};
   const bits = list => [...Array(1 << kinds).keys()].filter(w => list >> w & 1);
   const order = [...Array(lists).keys()].slice(1).sort((a, b) => bits(a).length - bits(b).length);
   for (const list of order) {
     const worlds = bits(list), parts = worlds.map(w => list & ~(1 << w)).filter(part => part);
-    if (parts.some(part => least[part] === undefined)) { totals.open++; continue; }
-    let e = Math.max(0, ...parts.map(part => least[part]));
+    let e = Math.max(0, easier?.atLeast[list] ?? 0, ...parts.map(part => atLeast[part])), open = false;
     for (; e <= highest; e++) {
       const count = {positions: 0, limit};
       totals.searched++;
       try { if (someMachine(kinds, states, worlds, e, starts, returning, count)) break; }
-      catch (error) { if (!(error instanceof RangeError)) throw error; e = undefined; break; }
-      finally { totals.positions += count.positions; }
+      catch (error) { if (!(error instanceof RangeError)) throw error; open = true; break; }
+      finally { totals.positions += Math.min(count.positions, limit); }
     }
-    if (e === undefined) totals.open++; else least[list] = Math.min(e, highest + 1);
+    atLeast[list] = e;
+    if (open) totals.open++; else least[list] = e;
   }
-  return {least, ...totals};
+  return {least, atLeast, ...totals};
 }
 
 // 4. Replays. These read the calculator's printed answers and nothing else.

@@ -1,6 +1,6 @@
 // The frontier command against a separate brute-force program (frontier-brute.mjs).
 // node frontier-check.mjs         the packaged check: all lists on two kinds, most settings on three
-// node frontier-check.mjs --all   every list on two and three kinds, with counts (about half an hour)
+// node frontier-check.mjs --all   every list on two and three kinds, with counts (see the seconds it prints)
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {readFileSync} from "node:fs";
@@ -85,10 +85,14 @@ function table(kinds, returning, memory, starts) {
       add("machines written out in full", machines);
       least.forEach((row, n) => { if (n) tables.set([kinds, returning, memory, n].join(), row); });
     } else {
-      const {least, searched, positions, open} = brute.everyList(kinds, memory, starts, returning, 3, all ? 50_000_000 : 2_000_000);
+      const easier = starts < memory && all ? table(kinds, returning, memory, starts === 1 ? 2 : memory) : undefined;
+      const {least, atLeast, searched, positions, open} = brute.everyList(kinds, memory, starts, returning, 3,
+        {limit: memory > 4 ? 10_000_000 : Infinity, easier: easier && {atLeast: easier.atLeast}});
+      least.atLeast = atLeast;
       add("lists searched machine by machine", searched);
       add("positions in those searches", positions);
-      if (open) add("lists left open by the brute force with " + memory + " states, " + starts + " starts", open);
+      if (open) add("lists left open by the brute force: " + memory + " states, " + starts + " starts", open);
+      if (all) console.error(key, searched, positions, "open", open, Math.round((Date.now() - started) / 1000) + " s");
       tables.set(key, least);
     }
   }
@@ -104,6 +108,7 @@ function compare(kinds, list, returning, memory, questions, e, changes) {
   const at = [source, "promise " + e].join("\n"), same = (a, b, what) => assert.deepEqual(a, b, what + "\n" + at);
   const starts = 2 ** questions, expected = table(kinds, returning, memory, starts)[list];
   if (expected === undefined) { add("settings the brute force could not settle"); return; }
+  changes ||= memory === "free" && expected > e;   // these need no large machine tables
   const got = frontier(source, e, {changes});
   add("settings compared");
   same(got.status, expected <= e ? "attainable" : "not_attainable", "verdict");
@@ -137,7 +142,8 @@ function compare(kinds, list, returning, memory, questions, e, changes) {
   }
   if (!changes) return;
   // Every change, one resource at a time, from the brute-force tables.
-  const fits = (value, memory, questions, sub = list) => { const v = table(kinds, returning, memory, 2 ** questions)[sub]; return v === undefined ? undefined : v <= value; };
+  const fits = (value, memory, questions, sub = list) => { const t = table(kinds, returning, memory, 2 ** questions);
+    return t[sub] !== undefined ? t[sub] <= value : t.atLeast[sub] > value ? false : undefined; };
   const first = (low, high, ok) => { for (let v = low; v <= high; v++) { const yes = ok(v); if (yes === undefined) return undefined; if (yes) return v; } return null; };
   const check = (mine, theirs, what) => {
     if (theirs === undefined) { add("single changes the brute force could not settle"); return; }
@@ -169,10 +175,15 @@ function compare(kinds, list, returning, memory, questions, e, changes) {
 for (let list = 1; list < 16; list++) assert.equal(brute.everyStrategyTwoKinds(bits(list)), brute.playCases(2, bits(list), 2, false));
 if (all) for (const returning of [true, false]) {
   // Two ways of brute force agree with each other where both can run.
-  for (const [kinds, memory] of [[2, 1], [2, 2], [2, 3], [3, 1], [3, 2]]) for (const starts of [1, 2, 3].filter(n => n <= memory)) {
-    const full = brute.everyMachine(kinds, memory, returning).least[starts], built = brute.everyList(kinds, memory, starts, returning, 3).least;
-    for (let list = 1; list < full.length; list++) assert.equal(Math.min(full[list], 4), built[list]);
-    add("lists where both kinds of brute force agree", full.length - 1);
+  for (const [kinds, memory] of [[2, 1], [2, 2], [2, 3], [3, 1], [3, 2]]) {
+    const {machines, least} = brute.everyMachine(kinds, memory, returning);
+    add("machines written out in full, agreement of the two methods", machines);
+    for (let starts = 1; starts <= memory; starts++) {
+      const built = brute.everyList(kinds, memory, starts, returning, 3).least;
+      for (let list = 1; list < built.length; list++) assert.equal(Math.min(least[starts][list], 4), built[list]);
+      add("lists where the two methods of brute force agree", built.length - 1);
+    }
+    console.error("both methods agree", kinds, memory, returning, Math.round((Date.now() - started) / 1000) + " s");
   }
 }
 for (const kinds of [2, 3]) for (const returning of [true, false])

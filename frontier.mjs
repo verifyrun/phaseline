@@ -11,7 +11,7 @@
 // Between those limits the answer is found by complete search. When the search would be too
 // long the status is not_settled; a guess is never reported.
 
-const LIMIT = {kinds: 6, worlds: 16, count: 1000, positions: 400_000};
+const LIMIT = {kinds: 6, worlds: 16, count: 1000, steps: 1_500_000, total: 4_000_000};
 const NAME = "[a-z][a-z0-9_]*";
 
 export function readObserver(text) {
@@ -66,6 +66,7 @@ export function readObserver(text) {
     returning: seen["whether kinds return"], givenBy: seen["given by"]};
 }
 
+class SearchLimit extends Error {}
 const size = mask => { let n = 0; for (; mask; mask &= mask - 1) n++; return n; };
 const partsFrom = questions => 2 ** Math.min(questions, 5);  // 32 parts is already more than 16 worlds can fill
 
@@ -73,7 +74,9 @@ function solver({kinds, answers, returning}) {
   const count = answers.length, N = kinds.length;
   const members = mask => answers.flatMap((_, i) => mask >> i & 1 ? [i] : []);
   const saysYes = kinds.map((_, x) => answers.reduce((mask, code, i) => mask | (code >> x & 1) << i, 0));
-  const budget = {left: LIMIT.positions, positions: 0};
+  // Every unit of search work is charged, to the question in hand and to the whole run.
+  const budget = {left: LIMIT.steps, total: LIMIT.total, positions: 0};
+  const spend = n => { budget.left -= n; budget.total -= n; if (budget.left < 0 || budget.total < 0) throw new SearchLimit(); };
 
   // The most mistakes an opponent can force when remembering costs nothing (Littlestone 1988).
   const ranks = new Map();
@@ -140,6 +143,7 @@ function solver({kinds, answers, returning}) {
     if (counts.filter(c => c >= 0).length < 2) return true;
     const key = counts.join() + "/" + shown + "/" + e;
     if (hopeless.has(key)) return hopeless.get(key);
+    spend(count);
     const good = kinds.every((_, x) => {
       if (shown >> x & 1) return true;
       const side = (truth, extra) => counts.map((c, i) => c >= 0 && (answers[i] >> x & 1) === truth ? c + extra : -1);
@@ -159,6 +163,7 @@ function solver({kinds, answers, returning}) {
       const pending = [[s, i, shown, made]];
       const touched = new Set();
       while (pending.length) {
+        spend(1);
         const [s, i, shown, made] = pending.pop(), cell = i * shownSets + shown;
         if (made > e) return false;
         if (loads[s][cell] >= made) continue;
@@ -168,6 +173,7 @@ function solver({kinds, answers, returning}) {
           pending.push([after[s * N + x], i, returning ? 0 : shown | 1 << x, made + 1]);
       }
       return [...touched].every(s => {
+        spend(shownSets);
         for (let shown = 0; shown < shownSets; shown++) {
           const counts = answers.map((_, i) => loads[s][i * shownSets + shown]);
           if (!hope(counts, shown, e)) return false;
@@ -182,7 +188,7 @@ function solver({kinds, answers, returning}) {
       return both;
     };
     function fill(loads, say, after, used) {
-      if (--budget.left < 0) return null;
+      spend(1 + (used * count * shownSets >> 3));
       budget.positions++;
       let open = -1;
       for (let s = 0; s < used && open < 0; s++) for (let x = 0; x < N; x++)
@@ -201,12 +207,13 @@ function solver({kinds, answers, returning}) {
         }
         if (!fits) continue;
         const done = fill(nextLoads, nextSay, nextAfter, Math.max(used, to + 1));
-        if (done !== false) return done;
+        if (done) return done;
       }
       return false;
     }
     // Sort the worlds into starting states by the answers to the questions.
     function place(index, parts) {
+      spend(1);
       if (index === list.length) {
         const loads = blank(), say = new Int8Array(S * N).fill(-1), after = new Int8Array(S * N).fill(-1);
         for (let s = 0; s < parts.length; s++) for (const i of members(parts[s])) if (!put(loads, say, after, s, i, 0, 0)) return false;
@@ -218,12 +225,11 @@ function solver({kinds, answers, returning}) {
         if (rank(next[s]) > e) continue;
         start.set(list[index], s);
         const done = place(index + 1, next);
-        if (done !== false) return done;
+        if (done) return done;
       }
       return false;
     }
-    const done = place(0, []);
-    if (!done) return done;
+    if (!place(0, [])) return null;
     const parts = [];
     for (const [i, s] of start) parts[s] = (parts[s] ?? 0) | 1 << i;
     const states = Array.from({length: result.used}, (_, s) => {
@@ -250,8 +256,12 @@ function solver({kinds, answers, returning}) {
       if (memory !== Infinity && returning && size(mask) > memory) return {ok: false, why: "memory"};
       const plan = byRank(parts);
       if (plan.states.length <= memory) return {ok: true, plan};
-      const before = budget.positions, found = machine(mask, memory, e, n);
-      return found === null ? {ok: null} : found ? {ok: true, plan: found} : {ok: false, why: "search", positions: budget.positions - before};
+      const before = budget.positions;
+      budget.left = LIMIT.steps;
+      let found;
+      try { found = machine(mask, memory, e, n); }
+      catch (error) { if (error instanceof SearchLimit) return {ok: null}; throw error; }
+      return found ? {ok: true, plan: found} : {ok: false, why: "search", positions: budget.positions - before};
     })();
     if (result.ok !== null) known.set(key, result);
     return result;
@@ -313,10 +323,10 @@ export function frontier(source, mistakes, {changes = true} = {}) {
     }
     throw Error("No breaking play found for a procedure that should fail.");
   }
-  // With more worlds than states there is no best procedure. Take the plain one: one state per
-  // world it has room for, moving to the next on a mistake.
-  function plain(states) {
-    const list = members(all);
+  // Without a best procedure (none has a bound, or the search for one was stopped) take the plain
+  // one: one state per world there is room for, moving to the next on a mistake.
+  function plain(memory) {
+    const list = members(all), states = Math.min(memory, list.length);
     return {parts: [all], starts: [0], states: Array.from({length: states}, (_, s) => ({mask: all,
       answer: kinds.map((_, x) => answers[list[s]] >> x & 1), after: kinds.map(() => (s + 1) % states)}))};
   }
@@ -333,9 +343,10 @@ export function frontier(source, mistakes, {changes = true} = {}) {
   // The opponent's side, for terms that cannot be kept.
   function play(terms) {
     const {why, positions} = attain(all, terms), limit = terms.e;
-    const best = fewest(terms), plan = best.plan ?? (best.value === null ? plain(terms.memory) : null);
-    const against = plan ? {chosen: best.plan ? "a procedure with the fewest mistakes these terms allow" : "one guess per state; no procedure has a bound here",
-      procedure: printed(plan), ...broken(plan, limit)} : undefined;
+    const best = fewest(terms), plan = best.plan ?? plain(terms.memory);
+    const against = {chosen: best.plan ? "a procedure with the fewest mistakes these terms allow" : best.value === null
+      ? "one guess per state; no procedure has a bound here" : "one guess per state; the best procedure was not found within the search limit",
+      procedure: printed(plan), ...broken(plan, limit)};
     let any;
     if (why === "memory") {
       any = {how: "rounds", worlds: names.slice(0, terms.memory + 1), repeat: kinds, rounds: (terms.memory + 1) * limit + 1,
@@ -404,7 +415,7 @@ export function frontier(source, mistakes, {changes = true} = {}) {
     if (spares < mistakes) result.reason += " Each mistake uses a spare correction, and there " + (spares === 1 ? "is 1." : "are " + spares + ".");
     result.limits = reach;
     result.play = play(now);
-  } else result.reason = "Complete search would need more than " + LIMIT.positions + " positions, so there is no answer.";
+  } else result.reason = "Complete search was stopped at its limit of " + LIMIT.steps + " steps, so there is no answer. Fewer kinds, worlds or memory states can be settled.";
 
   if (changes && verdict.ok === false) {
     const change = result.frontier = {};
@@ -429,7 +440,7 @@ export function frontier(source, mistakes, {changes = true} = {}) {
       cheaper[name] = {now: amount(observer[name]), least: needs, ...bounds};
       if (found.value > (name === "memory" ? 1 : 0)) {
         const {against, anyProcedure} = play(terms(found.value - 1));
-        cheaper[name].oneLessFails = against ? {world: against.world, cases: against.cases, how: anyProcedure.how} : {how: anyProcedure.how};
+        cheaper[name].oneLessFails = {world: against.world, cases: against.cases, how: anyProcedure.how};
       }
     };
     less("spares", best, value => ({...now, e: value}));
