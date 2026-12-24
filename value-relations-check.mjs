@@ -161,4 +161,128 @@ try {
     assert.deepEqual(JSON.parse(solved.stdout),printed);
   }
 } finally { rmSync(root,{recursive:true,force:true}); }
+
+// 2. A whole-number fact compared with another whole-number fact of the same unit.
+const stockFacts=["fact stock in items from warehouse.on_hand owner warehouse",
+  "fact ordered in items from orders.quantity owner sales",
+  "fact paid from billing.paid owner billing"].join("\n");
+const ship=condition=>stockFacts+"\nguarantee ship when "+condition;
+const engines=[undefined,enumeratedDifference,diagramDifference];
+function changeOf(before,after,engine) {
+  const {result}=compareContracts(before,after,engine);
+  return result.changes.map(c=>[c.id,c.witness,c.before,c.after]);
+}
+// Each edit below changes the answer on exactly one ordering of the two amounts. By hand,
+// the smallest such input in alphabetical order of the facts (ordered, then stock):
+for(const [before,after,witness,was,now] of [
+  ["stock > ordered","stock >= ordered",{ordered:0,stock:0},false,true],      // equal amounts
+  ["stock >= ordered","stock = ordered",{ordered:0,stock:1},true,false],      // more than ordered
+  ["stock = ordered","stock <= ordered",{ordered:1,stock:0},false,true],      // less than ordered
+  ["stock < ordered","ordered > stock",null],                                 // the same rule
+  ["stock <= ordered","not (stock > ordered)",null],
+  ["stock = ordered","stock <= ordered and stock >= ordered",null],
+  // From a fixed threshold to the amount ordered: an order of nothing, with nothing on hand.
+  ["stock >= 1 items","stock >= ordered",{ordered:0,stock:0},false,true],
+  // A threshold moves the boundary: nine on hand met an order of ten before "at least ten" was added.
+  ["stock >= ordered or stock >= 9 items","stock >= ordered or stock >= 10 items",{ordered:10,stock:9},true,false],
+  ["paid and stock >= ordered","paid and stock > ordered",{ordered:0,stock:0,paid:true},true,false]])
+  for(const engine of engines)
+    assert.deepEqual(changeOf(ship(before),ship(after),engine),witness?[["ship",witness,was,now]]:[],before+" -> "+after);
+// A declared range bounds the witness: with at least five on hand, "more than ordered" and
+// "at least six" first differ at an order of six with six on hand.
+const ranged=condition=>stockFacts.replace("in items from warehouse","in items range 5..8 from warehouse")+"\nguarantee ship when "+condition;
+for(const engine of engines)
+  assert.deepEqual(changeOf(ranged("stock > ordered"),ranged("stock > ordered or stock >= 6 items"),engine),[["ship",{ordered:6,stock:6},false,true]]);
+// A constraint can relate amounts too: on hand never exceeds capacity, so a rule about capacity
+// is unchanged by a check the constraint already implies.
+const capacity=stockFacts+"\nfact capacity in items from warehouse.capacity owner warehouse\nconstraint fits requires stock <= capacity\nguarantee ship when ";
+for(const engine of engines) {
+  assert.deepEqual(changeOf(capacity+"ordered <= stock",capacity+"ordered <= stock and ordered <= capacity",engine),[]);
+  assert.deepEqual(changeOf(capacity+"ordered <= capacity",capacity+"ordered <= stock",engine),
+    [["ship",{capacity:1,ordered:1,stock:0},true,false]]);
+}
+// Refused: different units, a yes/no fact, an undeclared fact, a fact against itself, text.
+const mixed=stockFacts+"\nfact weight in grams from warehouse.weight owner warehouse\nguarantee ship when ";
+assert.throws(()=>compare(mixed+"stock >= weight",mixed+"true"),/same unit/);
+assert.throws(()=>compare(mixed+"stock >= paid",mixed+"true"),/same unit/);
+assert.throws(()=>compare(mixed+"stock >= missing_fact",mixed+"true"),/same unit/);
+assert.throws(()=>compare(mixed+"stock >= stock",mixed+"true"),/two different facts/);
+assert.throws(()=>compare(mixed+"stock >= ordered items",mixed+"true"),/Unexpected token items/);
+assert.throws(()=>compare(mixed+"stock >= 5",mixed+"true"),/declared unit/);
+
+// decide holds and names every amount it still needs, with its source and owner.
+const amount=(source,by,value,recorded=10)=>({subject:"order7",at:10,recorded,source,by,value});
+const orderCase=(...records)=>({subject:"order7",at:10,asOf:12,records});
+const shipRule=ship("paid and stock >= ordered");
+const paid=amount("billing.paid","billing",true), needStock={fact:"stock",source:"warehouse.on_hand",owner:"warehouse",unit:"items"},
+  needOrdered={fact:"ordered",source:"orders.quantity",owner:"sales",unit:"items"};
+assert.deepEqual(decide(shipRule,orderCase(paid)).ship,{status:"hold",needs:[needOrdered,needStock]});
+assert.deepEqual(decide(shipRule,orderCase(paid,amount("warehouse.on_hand","warehouse",4))).ship,{status:"hold",needs:[needOrdered]});
+assert.deepEqual(decide(shipRule,orderCase(paid,amount("orders.quantity","sales",4))).ship,{status:"hold",needs:[needStock]});
+// Nothing ordered is met by any stock, so the missing stock record is not needed.
+assert.deepEqual(decide(shipRule,orderCase(paid,amount("orders.quantity","sales",0))).ship,{status:"release"});
+assert.deepEqual(decide(shipRule,orderCase(paid,amount("warehouse.on_hand","warehouse",4),amount("orders.quantity","sales",4))).ship,{status:"release"});
+assert.deepEqual(decide(shipRule,orderCase(paid,amount("warehouse.on_hand","warehouse",4),amount("orders.quantity","sales",5))).ship,{status:"withhold"});
+assert.deepEqual(decide(shipRule,orderCase(amount("billing.paid","billing",false))).ship,{status:"withhold"});
+// Two readings of the stock that disagree, a reading from the wrong owner and one written after the review all hold.
+const conflicting=decide(shipRule,orderCase(paid,amount("orders.quantity","sales",4),amount("warehouse.on_hand","warehouse",4),amount("warehouse.on_hand","warehouse",3))).ship;
+assert.deepEqual([conflicting.status,conflicting.needs.map(n=>[n.fact,n.reason])],["hold",[["stock","conflicting_evidence"]]]);
+assert.equal(decide(shipRule,orderCase(paid,amount("orders.quantity","sales",4),amount("warehouse.on_hand","sales",9))).ship.status,"hold");
+assert.equal(decide(shipRule,orderCase(paid,amount("orders.quantity","sales",4),amount("warehouse.on_hand","warehouse",9,13))).ship.status,"hold");
+const stale=decide(shipRule.replace("owner warehouse","owner warehouse within 1"),orderCase(paid,amount("orders.quantity","sales",4),amount("warehouse.on_hand","warehouse",9,10))).ship;
+assert.deepEqual([stale.status,stale.needs.map(n=>[n.fact,n.reason])],["hold",[["stock","expired_evidence"]]]);
+
+// Generated rules over three amounts in 0..4 and one yes/no fact, checked against every
+// combination of values: compare finds a difference exactly when one exists and its input
+// really separates the two rules; decide releases only when every way of filling the missing
+// amounts satisfies the rule, withholds only when none does, and names exactly the facts
+// whose value still matters.
+let state=20261224;
+const next=()=>{ state=(Math.imul(state,1664525)+1013904223)>>>0; return state/4294967296; };
+const choose=list=>list[Math.floor(next()*list.length)];
+const amounts=["x","y","z"], smallFacts=amounts.map(n=>`fact ${n} in u range 0..4 from s.${n} owner o`).join("\n")+"\nfact b from s.b owner o\n";
+function atomOf() {
+  const r=next(), [p,q]=(()=>{ const p=choose(amounts); return [p,choose(amounts.filter(n=>n!==p))]; })(), op=choose(["<","<=","=",">=",">"]);
+  if(r<0.5) return {text:`${p} ${op} ${q}`,test:v=>cmp(v[p],op,v[q])};
+  if(r<0.8) { const k=choose([0,1,2,3,4,5]); return {text:`${p} ${op} ${k} u`,test:v=>cmp(v[p],op,k)}; }
+  return {text:"b",test:v=>v.b};
+}
+const cmp=(l,op,r)=>op==="<"?l<r:op==="<="?l<=r:op==="="?l===r:op===">="?l>=r:l>r;
+function conditionOf(depth) {
+  if(depth===0 || next()<0.3) return atomOf();
+  const l=conditionOf(depth-1), r=conditionOf(depth-1), kind=choose(["and","or","andnot"]);
+  if(kind==="and") return {text:`(${l.text} and ${r.text})`,test:v=>l.test(v) && r.test(v)};
+  if(kind==="or") return {text:`(${l.text} or ${r.text})`,test:v=>l.test(v) || r.test(v)};
+  return {text:`(${l.text} and not ${r.text})`,test:v=>l.test(v) && !r.test(v)};
+}
+const everyValue=[];
+for(const x of [0,1,2,3,4]) for(const y of [0,1,2,3,4]) for(const z of [0,1,2,3,4]) for(const b of [false,true]) everyValue.push({x,y,z,b});
+let pairs=0, differing=0, decisions=0, holds=0;
+for(let trial=0;trial<300;trial++) {
+  const f=conditionOf(2), g=conditionOf(2), differs=everyValue.some(v=>f.test(v)!==g.test(v));
+  for(const engine of engines) {
+    const {result}=compareContracts(smallFacts+"guarantee g when "+f.text,smallFacts+"guarantee g when "+g.text,engine);
+    assert.equal(result.changes.length===1,differs,f.text+" | "+g.text);
+    if(differs) {
+      const w={x:0,y:0,z:0,b:false,...result.changes[0].witness};
+      assert.notEqual(f.test(w),g.test(w)); assert.equal(result.changes[0].before,f.test(w));
+    }
+  }
+  pairs++; differing+=differs;
+  const known={}, records=[];
+  for(const name of [...amounts,"b"]) if(next()<0.5) {
+    known[name]=name==="b"?next()<0.5:choose([0,1,2,3,4]);
+    records.push({subject:"s",at:1,recorded:1,source:"s."+name,by:"o",value:known[name]});
+  }
+  const fits=everyValue.filter(v=>Object.keys(known).every(k=>v[k]===known[k])), truths=new Set(fits.map(f.test));
+  const answer=decide(smallFacts+"guarantee g when "+f.text,{subject:"s",at:1,asOf:1,records}).g;
+  assert.equal(answer.status,truths.size===2?"hold":truths.has(true)?"release":"withhold",f.text+" "+JSON.stringify(known));
+  if(truths.size===2) {
+    const matters=name=>fits.some(v=>fits.some(w=>Object.keys(v).every(k=>k===name || v[k]===w[k]) && f.test(v)!==f.test(w)));
+    assert.deepEqual(answer.needs.map(n=>n.fact).sort(),["b",...amounts].filter(n=>!(n in known) && matters(n)).sort(),f.text+" "+JSON.stringify(known));
+    holds++;
+  }
+  decisions++;
+}
+assert.ok(differing>100 && pairs-differing>20 && holds>60);
 console.log("value relations checks passed");
