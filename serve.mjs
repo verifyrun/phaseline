@@ -22,8 +22,9 @@ function answer(path, body) {
   }
   fields(["old", "new"]);
   if (typeof body.old !== "string" || typeof body.new !== "string") throw Error("Send both rule file texts as old and new.");
-  const {result, bindings} = compareContracts(body.old, body.new);
-  return {status: result.changes.length || bindings.length ? "review" : "preserved", changes: result.changes, bindings};
+  const {result, bindings, constraints} = compareContracts(body.old, body.new);
+  return {status: result.changes.length || bindings.length || constraints.length ? "review" : "preserved", changes: result.changes, bindings,
+    ...(constraints.length ? {constraints} : {})};
 }
 
 export function serve(port = 8787) {

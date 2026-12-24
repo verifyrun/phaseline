@@ -118,5 +118,7 @@ export function compileAnswers(diagram, edition, axes, levelOf=i=>i) {
     if (!names.has(name)) names.set(name,expression(edition.rules.get(name)));
     return names.get(name);
   }
+  // A condition that is not a named guarantee, such as a declared constraint.
+  answer.condition=expression;
   return answer;
 }

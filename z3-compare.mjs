@@ -2,14 +2,14 @@
 // variable ranges over indexes of the exact cut-point partition shared by both editions.
 import {spawnSync} from "node:child_process";
 import {performance} from "node:perf_hooks";
-import {evaluate} from "./contract-language.mjs";
+import {evaluate, holds} from "./contract-language.mjs";
 
 function integer(n) {
   if (!Number.isSafeInteger(n) || n < 0) throw Error("Invalid solver index.");
   return String(n);
 }
 
-function queryFor(id, before, after, axes) {
+function queryFor(id, before, after, axes, allowed) {
   const terms = [];
   const variables = new Map();
   for (const [i, [name, values]] of axes.entries()) {
@@ -54,10 +54,12 @@ function queryFor(id, before, after, axes) {
       if (first === last) return `(= ${variable} ${integer(first)})`;
       return `(and (<= ${integer(first)} ${variable}) (<= ${variable} ${integer(last)}))`;
     }
-    return guarantee(id);
+    return {answer: guarantee(id), expression};
   }
   const left = editionTerm(before, "a"), right = editionTerm(after, "b");
-  terms.push(`(assert (distinct ${left} ${right}))`);
+  terms.push(`(assert (distinct ${left.answer} ${right.answer}))`);
+  // Only inputs the declared constraints allow are cases.
+  for (const c of allowed) terms.push(`(assert ${(c.edition === before ? left : right).expression(c.tree)})`);
   return terms.join("\n");
 }
 
@@ -77,9 +79,9 @@ export function z3Differences() {
     return run.stdout.trim();
   }
 
-  return function findDifference(id, before, after, axes) {
+  return function findDifference(id, before, after, axes, budget, allowed = []) {
     if (!axes.length) return evaluate(before,id,{}) === evaluate(after,id,{}) ? undefined : {};
-    const base = queryFor(id, before, after, axes);
+    const base = queryFor(id, before, after, axes, allowed);
     const status = solve(base,"(check-sat)");
     if (status === "unsat") return undefined;
     if (status !== "sat") throw Error("Z3 did not settle whether the rules differ.");
@@ -122,7 +124,8 @@ export function z3Differences() {
     }
     const witness = Object.create(null);
     for (const [i, [name, domain]] of axes.entries()) witness[name] = domain[indexes.get(symbols[i])];
-    if (evaluate(before,id,witness) === evaluate(after,id,witness)) throw Error("Z3 witness failed evaluator replay.");
+    if (evaluate(before,id,witness) === evaluate(after,id,witness) || !allowed.every(c => holds(c.edition,c.tree,witness)))
+      throw Error("Z3 witness failed evaluator replay.");
     return Object.fromEntries(axes.map(([name]) => [name,witness[name]]));
   };
 }

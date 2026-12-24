@@ -25,8 +25,10 @@ export interface Need {
   fact: string;
   source: string;
   owner: string;
-  /** conflicting_evidence, invalid_evidence or expired_evidence; absent when there is simply no record. */
+  /** conflicting_evidence, invalid_evidence, expired_evidence or contradicts_constraint; absent when there is simply no record. */
   reason?: string;
+  /** With contradicts_constraint: the declared constraint the records contradict. */
+  constraint?: string;
   standing?: boolean;
   /** With standing: read what was in force at the request's own time. */
   atEvent?: boolean;
@@ -60,8 +62,15 @@ export interface Change {
   after?: boolean;
 }
 
-/** What a rule edit changes. "preserved" means no guarantee and no evidence source changed. */
-export function compare(oldRules: string, newRules: string): {status: "preserved" | "review"; changes: Change[]; bindings: unknown[]};
+/** A declared constraint that one file has and the other lacks or words differently. */
+export interface ConstraintChange {
+  id: string;
+  before: string | null;
+  after: string | null;
+}
+
+/** What a rule edit changes. "preserved" means no guarantee, evidence source or constraint changed. */
+export function compare(oldRules: string, newRules: string): {status: "preserved" | "review"; changes: Change[]; bindings: unknown[]; constraints?: ConstraintChange[]};
 
 /** Start the local service on 127.0.0.1. Port 0 picks a free port; read it from server.address(). */
 /** The running local service: a Node http.Server, described here without requiring @types/node. */

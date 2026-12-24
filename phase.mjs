@@ -235,11 +235,11 @@ try {
       console.log(JSON.stringify(result, null, 2));
       if (gate!==undefined && actions[gate].status!=="release") process.exitCode = 2;
     } else {
-      const {before, after, result, bindings} = compareContracts(first, second, findDifference);
-      const review = result.changes.length > 0 || bindings.length > 0;
+      const {before, after, result, bindings, constraints} = compareContracts(first, second, findDifference);
+      const review = result.changes.length > 0 || bindings.length > 0 || constraints.length > 0;
       const warnings = introducedInputs(before,after).filter(item=>!after.bindings.has(item.fact) && (item.previousGuarantee || item.suggestions.length));
       console.log(JSON.stringify({status: review ? "review" : "preserved", changes: result.changes, bindings,
-        ...(warnings.length?{warnings}:{})}, null, 2));
+        ...(constraints.length?{constraints}:{}), ...(warnings.length?{warnings}:{})}, null, 2));
       if (command === "check" && review) process.exitCode = 2;
     }
   }

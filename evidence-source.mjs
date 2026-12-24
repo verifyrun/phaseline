@@ -1,11 +1,32 @@
-import {readEdition,evaluate,partitions,worlds,validObservation} from "./contract-language.mjs";
+import {readEdition,evaluate,holds,partitions,worlds,validObservation} from "./contract-language.mjs";
 import {DecisionDiagram,compileAnswers} from "./decision-diagram.mjs";
 export {readEdition};
 
-export function enumeratedDifference(id,before,after,axes,budget) {
+// The constraints of the given editions that bear on these facts, directly or through the
+// facts of another constraint that does. One with no fact at all bears on everything.
+function bearingConstraints(editions,facts) {
+  const reached=new Set(facts), chosen=[], seen=new Set();
+  const all=editions.flatMap(edition=>[...edition.constraints.values()].map(c=>({edition,tree:c.tree,parts:c.parts,key:JSON.stringify(c.tree)})));
+  for(let grew=true;grew;) {
+    grew=false;
+    for(const item of all) {
+      if(seen.has(item.key) || (item.parts.size && ![...item.parts.keys()].some(fact=>reached.has(fact)))) continue;
+      seen.add(item.key); chosen.push(item); grew=true;
+      for(const fact of item.parts.keys()) reached.add(fact);
+    }
+  }
+  return chosen;
+}
+
+// An input the author has declared impossible is never a case.
+function permitted(allowed,input) {
+  return allowed.every(c=>holds(c.edition,c.tree,input));
+}
+
+export function enumeratedDifference(id,before,after,axes,budget,allowed=[]) {
   let witness;
   worlds(axes,budget,input=>{
-    if(evaluate(before,id,input)===evaluate(after,id,input)) return;
+    if(evaluate(before,id,input)===evaluate(after,id,input) || !permitted(allowed,input)) return;
     witness={...input};
     return false;
   });
@@ -51,7 +72,17 @@ function appearanceOrder(id,editions,axes) {
   return order;
 }
 
-export function diagramDifference(id,before,after,axes,budget) {
+function somePermitted(axes,allowed,budget) {
+  if(affordableEnumeration(axes,budget)) {
+    let found=false;
+    worlds(axes,budget,input=>{ if(permitted(allowed,input)) { found=true; return false; } });
+    return found;
+  }
+  const diagram=buildDiagram(axes,budget);
+  return allowed.reduce((all,c)=>diagram.and(all,compileAnswers(diagram,c.edition,axes).condition(c.tree)),1)!==0;
+}
+
+export function diagramDifference(id,before,after,axes,budget,allowed=[]) {
   budget.symbolic ??= {nodes:0,edges:0,calls:0};
   const order=appearanceOrder(id,[after,before],axes), level=Array(axes.length);
   order.forEach((axis,place)=>{level[axis]=place;});
@@ -59,6 +90,7 @@ export function diagramDifference(id,before,after,axes,budget) {
   const old=compileAnswers(diagram,before,axes,i=>level[i]);
   const next=compileAnswers(diagram,after,axes,i=>level[i]);
   let remaining=diagram.xor(old(id),next(id));
+  for(const c of allowed) remaining=diagram.and(remaining,(c.edition===before?old:next).condition(c.tree));
   if (!remaining) return undefined;
   // The first case in axis order: the least value of each input in turn that still leaves a difference.
   const witness=Object.create(null);
@@ -71,14 +103,14 @@ export function diagramDifference(id,before,after,axes,budget) {
     if(chosen<0) throw Error("Symbolic witness could not be completed.");
     witness[name]=values[chosen];
   }
-  if(evaluate(before,id,witness)===evaluate(after,id,witness)) throw Error("Symbolic witness failed evaluator replay.");
+  if(evaluate(before,id,witness)===evaluate(after,id,witness) || !permitted(allowed,witness)) throw Error("Symbolic witness failed evaluator replay.");
   return {...witness};
 }
 
-function adaptiveDifference(id,before,after,axes,budget) {
+function adaptiveDifference(id,before,after,axes,budget,allowed) {
   return affordableEnumeration(axes,budget)
-    ? enumeratedDifference(id,before,after,axes,budget)
-    : diagramDifference(id,before,after,axes,budget);
+    ? enumeratedDifference(id,before,after,axes,budget,allowed)
+    : diagramDifference(id,before,after,axes,budget,allowed);
 }
 
 export function compareContracts(a,b,findDifference=adaptiveDifference) {
@@ -105,16 +137,27 @@ export function compareContracts(a,b,findDifference=adaptiveDifference) {
        left?.latest!==right?.latest || left?.standing!==right?.standing || left?.atEvent!==right?.atEvent || left?.within!==right?.within)
       bindings.push({id,before:left,after:right});
   }
+  // A constraint that is added, removed or reworded is listed, so a change cannot be hidden
+  // by declaring its inputs impossible. Only inputs both editions allow are compared.
+  const constraints=[];
+  for(const id of new Set([...before.constraints.keys(),...after.constraints.keys()])) {
+    const left=before.constraints.get(id), right=after.constraints.get(id);
+    if(JSON.stringify(left?.tree)!==JSON.stringify(right?.tree)) constraints.push({id,before:left?.text??null,after:right?.text??null});
+  }
   for(const id of ids) {
     const was=before.rules.has(id), now=after.rules.has(id);
     const kind=!was?"added":!now?"withdrawn":"changed";
-    const witness=findDifference(id,before,after,partitions(id,[before,after]),budget);
+    const allowed=bearingConstraints([before,after],[before,after].flatMap(edition=>[...edition.dependencies.get(id)?.keys()??[]]));
+    const axes=partitions(id,[before,after],undefined,allowed.map(c=>c.parts));
+    if(allowed.length && !somePermitted(axes,allowed,budget))
+      throw Error("The declared constraints leave no possible input for "+id+". Correct or remove one.");
+    const witness=findDifference(id,before,after,axes,budget,allowed);
     if(witness!==undefined) changes.push({id,kind,witness,
       before:was?evaluate(before,id,witness):"absent",after:now?evaluate(after,id,witness):"absent"});
     else if(was!==now) changes.push({id,kind,witness:null,before:was?false:"absent",after:now?false:"absent"});
   }
   const counted=(findDifference===enumeratedDifference || findDifference===adaptiveDifference) && !budget.symbolic;
-  return {before,after,result:{ids,changes,combinations:counted?budget.used:null},bindings};
+  return {before,after,result:{ids,changes,combinations:counted?budget.used:null},bindings,constraints};
 }
 
 function visibleAtReview(record, packet, standing=false, atEvent=false) {
@@ -227,11 +270,26 @@ export function decide(source,packet,{explain=false}={}) {
     if (problem) problems.set(fact,problem);
   });
   const need=fact=>({fact,...edition.bindings.get(fact),...problems.get(fact)});
-  for (const fact of edition.used) {
+  const constrained=[...edition.constraints.values()].flatMap(c=>[...c.parts.keys()]);
+  for (const fact of new Set([...edition.used,...constrained])) {
     const value=read(fact);
     if (value!==undefined) known.set(fact,value);
   }
   const actions=Object.create(null), budget={used:0};
+  // A constraint is never used in place of a record. When the records contradict one, at
+  // least one of them is wrong, so none of its facts is settled.
+  const contradicted=[...edition.constraints].filter(([,c])=>{
+    const axes=partitions(undefined,[edition],known,[c.parts]);
+    if(!affordableEnumeration(axes,budget,DECIDE_ENUMERATION))
+      return compileAnswers(buildDiagram(axes,budget),edition,axes).condition(c.tree)===0;
+    let possible=false;
+    worlds(axes,budget,input=>{ if(holds(edition,c.tree,input)) { possible=true; return false; } });
+    return !possible;
+  });
+  for(const [constraint,c] of contradicted) for(const fact of c.parts.keys()) if(known.has(fact)) {
+    known.delete(fact);
+    problems.set(fact,{reason:"contradicts_constraint",constraint});
+  }
   for(const id of edition.rules.keys()) {
     const axes=partitions(id,[edition],known), results=[];
     // Past a few hundred combinations the diagram is faster than listing them.

@@ -119,6 +119,25 @@ node scenarios-check.mjs runs ten everyday gates written this way (refunds, depl
 outbound email, wire release, loan pre-approval, production access, shipping,
 publishing, data deletion and model release). Copy one and change the names.
 
+## Facts that constrain each other
+
+Some combinations of facts cannot occur. Say so, and compare stops reporting them:
+
+    constraint owner_is_local requires is_owner implies same_location
+    constraint one_plan requires not (subscriber and free_member)
+
+A constraint has a name and a condition over declared facts. a implies b means not a or b;
+write one implies per condition and use parentheses for more. Compare considers only the
+inputs that the constraints of both files allow, and lists a constraint that was added,
+removed or reworded under "constraints" with status "review", so an edit cannot be hidden
+by declaring its inputs impossible. Constraints that leave no possible input are refused.
+
+Decide never uses a constraint in place of a record: a missing fact is still asked for
+from its owner. When the records contradict a constraint, at least one of them is wrong,
+so every guarantee that needs one of its facts holds with reason "contradicts_constraint"
+and the constraint's name. Analyze, retain, knowledge and the other commands read a file
+that has constraints but do not apply them.
+
 ## What a rule cannot say
 
 These need a yes-or-no or a number worked out by the caller before the case is sent:

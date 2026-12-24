@@ -12,6 +12,7 @@ export function gate(rules, subjectCase, guarantee) {
 
 // What a rule edit changes, with an example input for each changed guarantee.
 export function compare(oldRules, newRules) {
-  const {result, bindings} = compareContracts(oldRules, newRules);
-  return {status: result.changes.length || bindings.length ? "review" : "preserved", changes: result.changes, bindings};
+  const {result, bindings, constraints} = compareContracts(oldRules, newRules);
+  return {status: result.changes.length || bindings.length || constraints.length ? "review" : "preserved", changes: result.changes, bindings,
+    ...(constraints.length ? {constraints} : {})};
 }

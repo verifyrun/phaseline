@@ -62,7 +62,10 @@ function expression(text) {
   const disjunction=()=>joined(conjunction,"or");
   function condition() {
     const left=disjunction();
-    return take("unless") ? {op:"and",left,right:{op:"not",left:disjunction()}} : left;
+    if(take("unless")) return {op:"and",left,right:{op:"not",left:disjunction()}};
+    // implies is not a reserved word. It is read this way only here, where a name cannot stand.
+    if(take("implies")) return {op:"or",left:{op:"not",left},right:disjunction()};
+    return left;
   }
   const tree=condition();
   if(pos!==tokens.length) syntax("Unexpected token "+tokens[pos]+"."+(/^(and|or|not|unless)$/i.test(tokens[pos])&&tokens[pos]!==tokens[pos].toLowerCase()?" Write "+tokens[pos].toLowerCase()+" in lowercase.":""));
@@ -72,7 +75,7 @@ function expression(text) {
 export function readEdition(source) {
   if(typeof source!=="string" || !source.trim() || source.length>200000)
     syntax("Supply an edition of 1–200,000 characters.");
-  const rules=new Map(), bindings=new Map(), used=new Set();
+  const rules=new Map(), bindings=new Map(), used=new Set(), constraints=new Map();
   for(const [index,raw] of source.split(/\r?\n/).entries()) {
     const line=raw.trim();
     // A line that starts with # is a note for readers and changes nothing.
@@ -91,6 +94,14 @@ export function readEdition(source) {
         if(range && (!range.every(Number.isSafeInteger) || range[0]>range[1]))
           syntax("Supply an inclusive range of exact safe integers in ascending order.");
         bindings.set(id,{source:record+"."+field,owner,...(unit?{unit}:{}),...(range?{range}:{}),...(mode?{[mode]:true}:{}),...(atEvent?{atEvent:true}:{}),...(within!==undefined?{within:Number(within)}:{})});
+      } else if(line.startsWith("constraint ")) {
+        // A constraint states which combinations of facts can occur. It is the author's
+        // assumption about the world, never evidence for a fact.
+        const match=/^constraint (\w+) requires (.+)$/.exec(line);
+        if(!match || !validId(match[1])) syntax("Use constraint name requires condition.");
+        if(constraints.has(match[1])) syntax("Repeated constraint: "+match[1]);
+        if(constraints.size>=64) syntax("Use at most 64 constraints per edition.");
+        constraints.set(match[1],{text:match[2].trim(),tree:expression(match[2]),line:index+1});
       } else {
         if(!line.startsWith("guarantee "))
           syntax("Start each line with fact, guarantee or # for a note, in lowercase and separated by single spaces.");
@@ -110,6 +121,8 @@ export function readEdition(source) {
     if(fields.has(key)) syntax("Use one fact name for "+key+"; "+fields.get(key)+" already names it.");
     fields.set(key,id);
   }
+  for(const id of constraints.keys())
+    if(rules.has(id) || bindings.has(id)) syntax("A constraint and a fact or guarantee share the name "+id);
   const dependencies=new Map(), visiting=new Set();
   const type=id=>(bindings.get(id) ?? legacyQuantities.get(id))?.unit;
   const range=id=>quantityRange(id,bindings.get(id));
@@ -123,58 +136,76 @@ export function readEdition(source) {
       if(!parts.has(fact)) parts.set(fact,new Set());
       for(const value of cuts) parts.get(fact).add(value);
     }
-    function visit(node) {
-      if(node.op==="name") {
-        if(rules.has(node.id)) for(const [key,cuts] of forRule(node.id)) add(key,cuts);
-        else {
-          if(type(node.id)) syntax("Compare "+node.id+" with a quantity in "+type(node.id)+".");
-          add(node.id,[]);
-        }
-      } else if(node.op==="compare") {
-        const {id:fact,amount,unit,operator}=node;
-        if(type(fact)!==unit) syntax("Use the declared unit for "+fact+" (fact "+fact+" in "+unit+" from …).");
-        const [,max]=range(fact);
-        // Explicit domains allow thresholds outside the domain (a constant answer).
-        // Legacy quantity checks preserve their historical source-validation behavior.
-        if(!bindings.get(fact)?.range && (amount>max || amount<0)) syntax("Threshold exceeds the supported range for "+fact+".");
-        const cuts=[];
-        if(["=","<",">="].includes(operator)) cuts.push(amount);
-        if(["=","<=",">"].includes(operator) && amount<max) cuts.push(amount+1);
-        add(fact,cuts);
+    collect(rules.get(id),add); visiting.delete(id); dependencies.set(id,parts); return parts;
+  }
+  // Record each fact a condition reads and the amounts at which a comparison changes its answer.
+  function collect(node,add,constraint) {
+    if(node.op==="name") {
+      if(rules.has(node.id)) {
+        if(constraint) syntax("Constraint "+constraint+" can name facts only; "+node.id+" is a guarantee.");
+        for(const [key,cuts] of forRule(node.id)) add(key,cuts);
       } else {
-        if(node.left) visit(node.left);
-        if(node.right) visit(node.right);
+        if(constraint && !bindings.has(node.id)) syntax("Declare fact "+node.id+" before constraint "+constraint+" names it.");
+        if(type(node.id)) syntax("Compare "+node.id+" with a quantity in "+type(node.id)+".");
+        add(node.id,[]);
       }
+    } else if(node.op==="compare") {
+      const {id:fact,amount,unit,operator}=node;
+      if(constraint && !bindings.has(fact)) syntax("Declare fact "+fact+" before constraint "+constraint+" names it.");
+      if(type(fact)!==unit) syntax("Use the declared unit for "+fact+" (fact "+fact+" in "+unit+" from …).");
+      const [,max]=range(fact);
+      // Explicit domains allow thresholds outside the domain (a constant answer).
+      // Legacy quantity checks preserve their historical source-validation behavior.
+      if(!bindings.get(fact)?.range && (amount>max || amount<0)) syntax("Threshold exceeds the supported range for "+fact+".");
+      const cuts=[];
+      if(["=","<",">="].includes(operator)) cuts.push(amount);
+      if(["=","<=",">"].includes(operator) && amount<max) cuts.push(amount+1);
+      add(fact,cuts);
+    } else {
+      if(node.left) collect(node.left,add,constraint);
+      if(node.right) collect(node.right,add,constraint);
     }
-    visit(rules.get(id)); visiting.delete(id); dependencies.set(id,parts); return parts;
   }
   for(const id of rules.keys()) forRule(id);
-  return {rules,bindings,fields,used,dependencies,type,range};
+  for(const [id,constraint] of constraints) {
+    const parts=new Map();
+    try {
+      collect(constraint.tree,(fact,cuts)=>{
+        if(!parts.has(fact)) parts.set(fact,new Set());
+        for(const value of cuts) parts.get(fact).add(value);
+      },id);
+    } catch(error) {throw Error("Line "+constraint.line+": "+error.message);}
+    constraint.parts=parts;
+  }
+  return {rules,bindings,fields,used,dependencies,type,range,constraints};
+}
+
+// The truth of one condition for one complete assignment of the facts it reads.
+export function holds(edition,n,inputs,cache=new Map()) {
+  switch(n.op) {
+    case "literal": return n.value;
+    case "and": return holds(edition,n.left,inputs,cache) && holds(edition,n.right,inputs,cache);
+    case "or": return holds(edition,n.left,inputs,cache) || holds(edition,n.right,inputs,cache);
+    case "not": return !holds(edition,n.left,inputs,cache);
+    case "name": return edition.rules.has(n.id)?evaluate(edition,n.id,inputs,cache):inputs[n.id];
+    case "compare": {
+      const a=inputs[n.id],b=n.amount;
+      switch(n.operator) {case "<":return a<b; case "<=":return a<=b; case ">":return a>b; case ">=":return a>=b; case "=":return a===b;}
+    }
+  }
 }
 
 export function evaluate(edition,id,inputs,cache=new Map()) {
   if(!edition.rules.has(id)) return false;
   if(cache.has(id)) return cache.get(id);
-  function resolve(n) {
-    switch(n.op) {
-      case "literal": return n.value;
-      case "and": return resolve(n.left) && resolve(n.right);
-      case "or": return resolve(n.left) || resolve(n.right);
-      case "not": return !resolve(n.left);
-      case "name": return edition.rules.has(n.id)?evaluate(edition,n.id,inputs,cache):inputs[n.id];
-      case "compare": {
-        const a=inputs[n.id],b=n.amount;
-        switch(n.operator) {case "<":return a<b; case "<=":return a<=b; case ">":return a>b; case ">=":return a>=b; case "=":return a===b;}
-      }
-    }
-  }
-  const value=resolve(edition.rules.get(id));
+  const value=holds(edition,edition.rules.get(id),inputs,cache);
   cache.set(id,value); return value;
 }
 
-export function partitions(id,editions,known=new Map()) {
+export function partitions(id,editions,known=new Map(),extra=[]) {
   const cuts=new Map();
-  for(const edition of editions) for(const [key,points] of edition.dependencies.get(id)??[]) {
+  // extra holds the facts and amounts of the constraints that bear on this guarantee.
+  for(const parts of [...editions.map(edition=>edition.dependencies.get(id)??[]),...extra]) for(const [key,points] of parts) {
     if(!cuts.has(key)) cuts.set(key,new Set());
     for(const value of points) cuts.get(key).add(value);
   }
