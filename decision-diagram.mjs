@@ -1,3 +1,4 @@
+import {related} from "./contract-language.mjs";
 // Reduced ordered multi-valued decision diagrams. Terminals 0 and 1 denote
 // false and true. Each level tests a declared input with a fixed finite domain.
 // Equal successor lists have one node. A test with all equal results disappears.
@@ -99,6 +100,7 @@ export function compileAnswers(diagram, edition, axes, levelOf=i=>i) {
     if (n.op==="and") return diagram.and(expression(n.left),expression(n.right));
     if (n.op==="or") return diagram.or(expression(n.left),expression(n.right));
     if (n.op==="name" && edition.rules.has(n.id)) return answer(n.id);
+    if (n.op==="relate") return relation(n);
     const axis=variables.get(n.id);
     if (!axis) throw Error("Undeclared diagram input "+n.id);
     return diagram.make(axis.level,axis.values.map(value=>{
@@ -112,6 +114,18 @@ export function compileAnswers(diagram, edition, axes, levelOf=i=>i) {
         default: throw Error("Unknown predicate in decision diagram.");
       }
     }));
+  }
+  // A comparison between amounts tests each of them in turn, in the order of their levels.
+  function relation(n) {
+    const facts=[...n.sum,n.fact].sort((a,b)=>level(a)-level(b)), inputs=Object.create(null);
+    function level(fact) {
+      const axis=variables.get(fact);
+      if (!axis) throw Error("Undeclared diagram input "+fact);
+      return axis.level;
+    }
+    const branch=i=>i===facts.length ? Number(related(n,inputs))
+      : diagram.make(level(facts[i]),variables.get(facts[i]).values.map(value=>{ inputs[facts[i]]=value; return branch(i+1); }));
+    return branch(0);
   }
   function answer(name) {
     if (!edition.rules.has(name)) return 0;

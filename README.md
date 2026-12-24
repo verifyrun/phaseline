@@ -138,11 +138,25 @@ so every guarantee that needs one of its facts holds with reason "contradicts_co
 and the constraint's name. Analyze, retain, knowledge and the other commands read a file
 that has constraints but do not apply them.
 
+## One amount against another
+
+Two whole-number facts declared in the same unit can be compared directly:
+
+    fact stock in items from warehouse.on_hand owner warehouse
+    fact ordered in items from orders.quantity owner sales
+    guarantee ship when paid and stock >= ordered
+
+Use <, <=, =, >= or >. The unit is written once, on each fact line; facts in different
+units, a yes-or-no fact and an undeclared fact are refused. Compare reports the smallest
+amounts on which two rule files differ (here an order of 0 with 0 on hand for a change
+from > to >=). Decide holds and names every amount it still needs, and releases without a
+record only when no value of the missing amount could change the answer. A constraint can
+relate amounts as well: constraint fits requires stock <= capacity.
+
 ## What a rule cannot say
 
 These need a yes-or-no or a number worked out by the caller before the case is sent:
 
-- A fact compared with another fact (stock >= quantity ordered).
 - Text and lists (region is one of EU, UK). Send region_allowed as true or false.
 - Dates and durations other than within (the embargo ends on a date).
 - Arithmetic (a + b) and !=. Write not (n = 3 items).

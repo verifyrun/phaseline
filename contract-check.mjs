@@ -182,7 +182,8 @@ assert.throws(()=>readEdition("guarantee g when a\nguarantee g when b"),/Line 2:
 assert.throws(()=>readEdition("guarantee g when a AND b"),/Write and in lowercase/);
 assert.throws(()=>readEdition("guarantee g when n != 3 items"),/Line 1: Unexpected "!"\. .*no !=/);
 assert.throws(()=>readEdition("guarantee g when a + b <= 3 items"),/Unexpected "\+"/);
-assert.throws(()=>readEdition("guarantee g when amount <= limit"),/cannot be compared with another fact/);
+assert.throws(()=>readEdition("guarantee g when amount <= limit"),/only when each is a declared whole-number fact in the same unit/);
+assert.throws(()=>readEdition("guarantee g when amount <= 3"),/cannot be compared with text/);
 assert.match(refusal("bogus"),/--help all/);
 const helpRun=words=>spawnSync(process.execPath,[path("phase.mjs"),...words],{encoding:"utf8"}).stdout.trim().split("\n").length;
 assert.ok(helpRun(["--help"])<=12 && helpRun(["--help","all"])>30);

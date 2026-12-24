@@ -4,6 +4,11 @@ import {spawnSync} from "node:child_process";
 import {performance} from "node:perf_hooks";
 import {evaluate, holds} from "./contract-language.mjs";
 
+function amount(n) {
+  if (!Number.isSafeInteger(n)) throw Error("Invalid solver amount.");
+  return n < 0 ? `(- ${-n})` : String(n);
+}
+
 function integer(n) {
   if (!Number.isSafeInteger(n) || n < 0) throw Error("Invalid solver index.");
   return String(n);
@@ -34,6 +39,14 @@ function queryFor(id, before, after, axes, allowed) {
       if (n.op === "and" || n.op === "or") return `(${n.op} ${expression(n.left)} ${expression(n.right)})`;
       if (n.op === "not") return `(not ${expression(n.left)})`;
       if (n.op === "name" && edition.rules.has(n.id)) return guarantee(n.id);
+      if (n.op === "relate") {
+        // The amount a variable stands for, read from its position among the representatives.
+        const value = fact => {
+          const {variable, values} = variables.get(fact);
+          return values.slice(0,-1).reduceRight((rest, v, i) => `(ite (= ${variable} ${integer(i)}) ${amount(v)} ${rest})`, amount(values.at(-1)));
+        };
+        return `(${n.operator} ${value(n.sum[0])} ${value(n.fact)})`;
+      }
       const {variable, values} = variables.get(n.id);
       if (n.op === "name") return `(= ${variable} 1)`;
       if (n.op !== "compare") throw Error("Unsupported Phaseline expression.");

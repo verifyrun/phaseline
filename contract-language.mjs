@@ -41,9 +41,12 @@ function expression(text) {
     if(id==="true" || id==="false") return {op:"literal",value:id==="true"};
     if(!id || !validId(id)) syntax("Expected a fact, a guarantee, or a parenthesized condition.");
     if(!operators.has(tokens[pos])) return {op:"name",id};
-    const operator=tokens[pos++], raw=tokens[pos++], unit=tokens[pos++];
+    const operator=tokens[pos++], raw=tokens[pos++];
+    // Another whole-number fact in the same unit. Its unit is declared once, on its fact line.
+    if(validId(raw??"")) return {op:"relate",sum:[id],operator,fact:raw};
+    const unit=tokens[pos++];
     if(!/^-?[0-9]+$/.test(raw??"") || !Number.isSafeInteger(Number(raw)) || !unitName.test(unit??""))
-      syntax("Compare with an exact whole number and its declared unit, such as amount <= 100 USD_cents. A fact cannot be compared with another fact or with text.");
+      syntax("Compare with an exact whole number and its declared unit, such as amount <= 100 USD_cents, or with another fact in the same unit. A fact cannot be compared with text.");
     return {op:"compare",id,operator,amount:Number(raw),unit};
   }
   function joined(next,word) {
@@ -131,11 +134,13 @@ export function readEdition(source) {
     if(visiting.has(id)) syntax("Guarantees contain a circular reference at "+id);
     visiting.add(id);
     const parts=new Map();
+    parts.related=[];
     function add(fact,cuts) {
       used.add(fact);
       if(!parts.has(fact)) parts.set(fact,new Set());
       for(const value of cuts) parts.get(fact).add(value);
     }
+    add.related=parts.related;
     collect(rules.get(id),add); visiting.delete(id); dependencies.set(id,parts); return parts;
   }
   // Record each fact a condition reads and the amounts at which a comparison changes its answer.
@@ -143,7 +148,9 @@ export function readEdition(source) {
     if(node.op==="name") {
       if(rules.has(node.id)) {
         if(constraint) syntax("Constraint "+constraint+" can name facts only; "+node.id+" is a guarantee.");
-        for(const [key,cuts] of forRule(node.id)) add(key,cuts);
+        const inner=forRule(node.id);
+        for(const [key,cuts] of inner) add(key,cuts);
+        add.related?.push(...inner.related);
       } else {
         if(constraint && !bindings.has(node.id)) syntax("Declare fact "+node.id+" before constraint "+constraint+" names it.");
         if(type(node.id)) syntax("Compare "+node.id+" with a quantity in "+type(node.id)+".");
@@ -161,6 +168,14 @@ export function readEdition(source) {
       if(["=","<",">="].includes(operator)) cuts.push(amount);
       if(["=","<=",">"].includes(operator) && amount<max) cuts.push(amount+1);
       add(fact,cuts);
+    } else if(node.op==="relate") {
+      const facts=[...node.sum,node.fact], unit=type(facts[0]);
+      if(new Set(facts).size!==facts.length) syntax("Compare two different facts.");
+      if(!unit || !facts.every(fact=>bindings.has(fact) && type(fact)===unit))
+        syntax("Compare "+facts.join(" and ")+" only when each is a declared whole-number fact in the same unit.");
+      for(const fact of facts) add(fact,[]);
+      // The answer depends on the order of these amounts, so their values are chosen together.
+      add.related.push(node);
     } else {
       if(node.left) collect(node.left,add,constraint);
       if(node.right) collect(node.right,add,constraint);
@@ -169,11 +184,14 @@ export function readEdition(source) {
   for(const id of rules.keys()) forRule(id);
   for(const [id,constraint] of constraints) {
     const parts=new Map();
+    parts.related=[];
     try {
-      collect(constraint.tree,(fact,cuts)=>{
+      const add=(fact,cuts)=>{
         if(!parts.has(fact)) parts.set(fact,new Set());
         for(const value of cuts) parts.get(fact).add(value);
-      },id);
+      };
+      add.related=parts.related;
+      collect(constraint.tree,add,id);
     } catch(error) {throw Error("Line "+constraint.line+": "+error.message);}
     constraint.parts=parts;
   }
@@ -192,7 +210,14 @@ export function holds(edition,n,inputs,cache=new Map()) {
       const a=inputs[n.id],b=n.amount;
       switch(n.operator) {case "<":return a<b; case "<=":return a<=b; case ">":return a>b; case ">=":return a>=b; case "=":return a===b;}
     }
+    case "relate": return related(n,inputs);
   }
+}
+
+// One amount against another. Every engine uses this one reading.
+export function related(n,inputs) {
+  const a=inputs[n.sum[0]], b=inputs[n.fact];
+  switch(n.operator) {case "<":return a<b; case "<=":return a<=b; case ">":return a>b; case ">=":return a>=b; case "=":return a===b;}
 }
 
 export function evaluate(edition,id,inputs,cache=new Map()) {
@@ -205,7 +230,8 @@ export function evaluate(edition,id,inputs,cache=new Map()) {
 export function partitions(id,editions,known=new Map(),extra=[]) {
   const cuts=new Map();
   // extra holds the facts and amounts of the constraints that bear on this guarantee.
-  for(const parts of [...editions.map(edition=>edition.dependencies.get(id)??[]),...extra]) for(const [key,points] of parts) {
+  const sources=[...editions.map(edition=>edition.dependencies.get(id)??[]),...extra];
+  for(const parts of sources) for(const [key,points] of parts) {
     if(!cuts.has(key)) cuts.set(key,new Set());
     for(const value of points) cuts.get(key).add(value);
   }
@@ -216,11 +242,43 @@ export function partitions(id,editions,known=new Map(),extra=[]) {
     return editions[0].used.has(key)?2:1;
   }
   const keys=[...cuts.keys()].sort((a,b)=>priority(a)-priority(b) || a.localeCompare(b,"en"));
+  const rangeOf=key=>editions.find(e=>e.type(key)).range(key);
+  // Amounts compared with each other form a group. What matters is where each lies among the
+  // thresholds of the whole group and in which order they fall between two thresholds, so a
+  // group of n unsettled amounts gets n+1 consecutive values from the start of every interval:
+  // enough to place them in any order, and to move one while the others stay.
+  const group=new Map();
+  for(const parts of sources) for(const node of parts.related??[]) {
+    const facts=[...node.sum,node.fact], merged=new Set(facts.flatMap(fact=>[...(group.get(fact)??[fact])]));
+    for(const fact of merged) group.set(fact,merged);
+  }
+  const marks=new Map();
+  function groupMarks(members) {
+    if(marks.has(members)) return marks.get(members);
+    const points=new Set();
+    let open=0;
+    for(const fact of members) {
+      if(known.has(fact)) { const value=known.get(fact); points.add(value); if(value<maxInteger) points.add(value+1); continue; }
+      open++;
+      const [low,high]=rangeOf(fact);
+      points.add(low); if(high<maxInteger) points.add(high+1);
+      for(const value of cuts.get(fact)) points.add(value);
+    }
+    const result={points:[...points].sort((a,b)=>a-b),each:open>1?open+1:1};
+    marks.set(members,result); return result;
+  }
   return keys.map(key=>{
     if(known.has(key)) return [key,[known.get(key)]];
     if(!editions.some(e=>e.type(key))) return [key,[false,true]];
-    const typed=editions.find(e=>e.type(key));
-    const [low,high]=typed.range(key);
+    const [low,high]=rangeOf(key);
+    if(group.has(key)) {
+      const {points,each}=groupMarks(group.get(key)), starts=points.filter(x=>x>=low && x<=high), values=[];
+      for(const [i,start] of starts.entries()) {
+        const last=Math.min(i+1<starts.length?starts[i+1]-1:high,high);
+        for(let value=start;value<=last && value-start<each;value++) values.push(value);
+      }
+      return [key,values];
+    }
     const values=new Set([low,...[...cuts.get(key)].filter(x=>x>=low && x<=high)]);
     return [key,[...values].sort((a,b)=>a-b)];
   });

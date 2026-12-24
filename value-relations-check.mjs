@@ -168,6 +168,9 @@ const stockFacts=["fact stock in items from warehouse.on_hand owner warehouse",
   "fact paid from billing.paid owner billing"].join("\n");
 const ship=condition=>stockFacts+"\nguarantee ship when "+condition;
 const engines=[undefined,enumeratedDifference,diagramDifference];
+// The optional Z3 backend is checked on the hand-worked cases when Z3 is installed.
+const z3=spawnSync("z3",["-version"]).status===0 ? (await import("./z3-compare.mjs")).z3Differences : null;
+const handEngines=()=>[...engines,...(z3?[z3()]:[])];
 function changeOf(before,after,engine) {
   const {result}=compareContracts(before,after,engine);
   return result.changes.map(c=>[c.id,c.witness,c.before,c.after]);
@@ -186,17 +189,17 @@ for(const [before,after,witness,was,now] of [
   // A threshold moves the boundary: nine on hand met an order of ten before "at least ten" was added.
   ["stock >= ordered or stock >= 9 items","stock >= ordered or stock >= 10 items",{ordered:10,stock:9},true,false],
   ["paid and stock >= ordered","paid and stock > ordered",{ordered:0,stock:0,paid:true},true,false]])
-  for(const engine of engines)
+  for(const engine of handEngines())
     assert.deepEqual(changeOf(ship(before),ship(after),engine),witness?[["ship",witness,was,now]]:[],before+" -> "+after);
 // A declared range bounds the witness: with at least five on hand, "more than ordered" and
 // "at least six" first differ at an order of six with six on hand.
 const ranged=condition=>stockFacts.replace("in items from warehouse","in items range 5..8 from warehouse")+"\nguarantee ship when "+condition;
-for(const engine of engines)
+for(const engine of handEngines())
   assert.deepEqual(changeOf(ranged("stock > ordered"),ranged("stock > ordered or stock >= 6 items"),engine),[["ship",{ordered:6,stock:6},false,true]]);
 // A constraint can relate amounts too: on hand never exceeds capacity, so a rule about capacity
 // is unchanged by a check the constraint already implies.
 const capacity=stockFacts+"\nfact capacity in items from warehouse.capacity owner warehouse\nconstraint fits requires stock <= capacity\nguarantee ship when ";
-for(const engine of engines) {
+for(const engine of handEngines()) {
   assert.deepEqual(changeOf(capacity+"ordered <= stock",capacity+"ordered <= stock and ordered <= capacity",engine),[]);
   assert.deepEqual(changeOf(capacity+"ordered <= capacity",capacity+"ordered <= stock",engine),
     [["ship",{capacity:1,ordered:1,stock:0},true,false]]);
@@ -259,7 +262,9 @@ const everyValue=[];
 for(const x of [0,1,2,3,4]) for(const y of [0,1,2,3,4]) for(const z of [0,1,2,3,4]) for(const b of [false,true]) everyValue.push({x,y,z,b});
 let pairs=0, differing=0, decisions=0, holds=0;
 for(let trial=0;trial<300;trial++) {
-  const f=conditionOf(2), g=conditionOf(2), differs=everyValue.some(v=>f.test(v)!==g.test(v));
+  // One pair in four is the same rule in other words, which must be reported as unchanged.
+  const f=conditionOf(2), g=next()<0.25?{text:`not (not ${f.text}) and (b or not b)`,test:f.test}:conditionOf(2);
+  const differs=everyValue.some(v=>f.test(v)!==g.test(v));
   for(const engine of engines) {
     const {result}=compareContracts(smallFacts+"guarantee g when "+f.text,smallFacts+"guarantee g when "+g.text,engine);
     assert.equal(result.changes.length===1,differs,f.text+" | "+g.text);
@@ -284,5 +289,5 @@ for(let trial=0;trial<300;trial++) {
   }
   decisions++;
 }
-assert.ok(differing>100 && pairs-differing>20 && holds>60);
+assert.ok(differing>100 && pairs-differing>60 && holds>60,[pairs,differing,holds].join(" "));
 console.log("value relations checks passed");
