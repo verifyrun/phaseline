@@ -144,6 +144,7 @@ export function compareContracts(a,b,findDifference=adaptiveDifference) {
     const left=before.constraints.get(id), right=after.constraints.get(id);
     if(JSON.stringify(left?.tree)!==JSON.stringify(right?.tree)) constraints.push({id,before:left?.text??null,after:right?.text??null});
   }
+  const tested=new Set();
   for(const id of ids) {
     const was=before.rules.has(id), now=after.rules.has(id);
     const kind=!was?"added":!now?"withdrawn":"changed";
@@ -151,10 +152,19 @@ export function compareContracts(a,b,findDifference=adaptiveDifference) {
     const axes=partitions(id,[before,after],undefined,allowed.map(c=>c.parts));
     if(allowed.length && !somePermitted(axes,allowed,budget))
       throw Error("The declared constraints leave no possible input for "+id+". Correct or remove one.");
+    for(const c of allowed) tested.add(c.key);
     const witness=findDifference(id,before,after,axes,budget,allowed);
     if(witness!==undefined) changes.push({id,kind,witness,
       before:was?evaluate(before,id,witness):"absent",after:now?evaluate(after,id,witness):"absent"});
     else if(was!==now) changes.push({id,kind,witness:null,before:was?false:"absent",after:now?false:"absent"});
+  }
+  // Constraints that no guarantee's facts reach are tested too, so an impossible one is not missed.
+  for(const edition of [before,after]) for(const [name,c] of edition.constraints) {
+    if(tested.has(JSON.stringify(c.tree))) continue;
+    const allowed=bearingConstraints([before,after],[...c.parts.keys()]);
+    if(!somePermitted(partitions(undefined,[before,after],undefined,allowed.map(c=>c.parts)),allowed,budget))
+      throw Error("The declared constraints leave no possible input; see "+name+". Correct or remove one.");
+    for(const c of allowed) tested.add(c.key);
   }
   const counted=(findDifference===enumeratedDifference || findDifference===adaptiveDifference) && !budget.symbolic;
   return {before,after,result:{ids,changes,combinations:counted?budget.used:null},bindings,constraints};
