@@ -1,0 +1,11 @@
+# A shop bot. The manager says exactly one of three requests is allowed, but not which.
+# The bot answers each request, and a wrong answer is corrected at once from its spares.
+kinds refund, exchange, credit
+world refund_only: refund yes, exchange no, credit no
+world exchange_only: refund no, exchange yes, credit no
+world credit_only: refund no, exchange no, credit yes
+spares 1
+questions 0
+memory 3
+kinds return
+given by store_manager
