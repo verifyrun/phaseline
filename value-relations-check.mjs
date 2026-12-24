@@ -101,6 +101,10 @@ assert.equal(compare(chain+"\nguarantee g when c",chain+"\nguarantee g when a an
 // Constraints that leave no possible input are refused rather than reported as "preserved".
 assert.throws(()=>compare(chain+"\nconstraint never_a requires not a\nconstraint always_a requires a\nguarantee g when a",
   chain+"\nconstraint never_a requires not a\nconstraint always_a requires a\nguarantee g when b"),/no possible input/);
+// The same when no guarantee reads the facts of the impossible constraints.
+assert.throws(()=>compare(chain+"\nconstraint never_b requires not b\nconstraint always_b requires b\nfact d from s.d owner o\nguarantee g when d",
+  chain+"\nconstraint never_b requires not b\nconstraint always_b requires b\nfact d from s.d owner o\nguarantee g when not d"),/no possible input/);
+assert.throws(()=>compare(chain+"\nconstraint nothing requires false\nguarantee g when true",chain+"\nguarantee g when true"),/no possible input/);
 // A constraint names declared facts only.
 assert.throws(()=>compare(chain+"\nconstraint x requires a implies d\nguarantee g when a",chain+"\nguarantee g when a"),/Line 6: Declare fact d/);
 assert.throws(()=>compare(chain+"\nguarantee g when a\nconstraint x requires g implies b",chain+"\nguarantee g when a"),/facts only/);
