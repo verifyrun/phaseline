@@ -235,59 +235,166 @@ assert.equal(decide(shipRule,orderCase(paid,amount("orders.quantity","sales",4),
 const stale=decide(shipRule.replace("owner warehouse","owner warehouse within 1"),orderCase(paid,amount("orders.quantity","sales",4),amount("warehouse.on_hand","warehouse",9,10))).ship;
 assert.deepEqual([stale.status,stale.needs.map(n=>[n.fact,n.reason])],["hold",[["stock","expired_evidence"]]]);
 
-// Generated rules over three amounts in 0..4 and one yes/no fact, checked against every
-// combination of values: compare finds a difference exactly when one exists and its input
-// really separates the two rules; decide releases only when every way of filling the missing
-// amounts satisfies the rule, withholds only when none does, and names exactly the facts
-// whose value still matters.
+// Generated rules, checked against every combination of values. compare must find a
+// difference whenever one exists, and its input must really separate the two rules. decide
+// must release only when every way of filling the missing amounts satisfies the rule,
+// withhold only when none does, and name exactly the facts whose value still matters.
+// Where every amount has a declared range the listing is complete and the test is exact
+// both ways. Where amounts are unbounded the listing covers values up to a limit, so only
+// a difference or dependence it finds, and every witness the checker gives, are checked.
 let state=20261224;
 const next=()=>{ state=(Math.imul(state,1664525)+1013904223)>>>0; return state/4294967296; };
 const choose=list=>list[Math.floor(next()*list.length)];
-const amounts=["x","y","z"], smallFacts=amounts.map(n=>`fact ${n} in u range 0..4 from s.${n} owner o`).join("\n")+"\nfact b from s.b owner o\n";
-function atomOf() {
-  const r=next(), [p,q]=(()=>{ const p=choose(amounts); return [p,choose(amounts.filter(n=>n!==p))]; })(), op=choose(["<","<=","=",">=",">"]);
-  if(r<0.5) return {text:`${p} ${op} ${q}`,test:v=>cmp(v[p],op,v[q])};
-  if(r<0.8) { const k=choose([0,1,2,3,4,5]); return {text:`${p} ${op} ${k} u`,test:v=>cmp(v[p],op,k)}; }
-  return {text:"b",test:v=>v.b};
-}
 const cmp=(l,op,r)=>op==="<"?l<r:op==="<="?l<=r:op==="="?l===r:op===">="?l>=r:l>r;
-function conditionOf(depth) {
-  if(depth===0 || next()<0.3) return atomOf();
-  const l=conditionOf(depth-1), r=conditionOf(depth-1), kind=choose(["and","or","andnot"]);
-  if(kind==="and") return {text:`(${l.text} and ${r.text})`,test:v=>l.test(v) && r.test(v)};
-  if(kind==="or") return {text:`(${l.text} or ${r.text})`,test:v=>l.test(v) || r.test(v)};
-  return {text:`(${l.text} and not ${r.text})`,test:v=>l.test(v) && !r.test(v)};
-}
-const everyValue=[];
-for(const x of [0,1,2,3,4]) for(const y of [0,1,2,3,4]) for(const z of [0,1,2,3,4]) for(const b of [false,true]) everyValue.push({x,y,z,b});
-let pairs=0, differing=0, decisions=0, holds=0;
-for(let trial=0;trial<300;trial++) {
-  // One pair in four is the same rule in other words, which must be reported as unchanged.
-  const f=conditionOf(2), g=next()<0.25?{text:`not (not ${f.text}) and (b or not b)`,test:f.test}:conditionOf(2);
-  const differs=everyValue.some(v=>f.test(v)!==g.test(v));
-  for(const engine of engines) {
-    const {result}=compareContracts(smallFacts+"guarantee g when "+f.text,smallFacts+"guarantee g when "+g.text,engine);
-    assert.equal(result.changes.length===1,differs,f.text+" | "+g.text);
-    if(differs) {
-      const w={x:0,y:0,z:0,b:false,...result.changes[0].witness};
-      assert.notEqual(f.test(w),g.test(w)); assert.equal(result.changes[0].before,f.test(w));
+const anyOp=()=>choose(["<","<=","=",">=",">"]);
+function generated({ranges,listed,atoms,trials,constants}) {
+  const names=Object.keys(listed), exact=names.every(n=>ranges[n]);
+  const facts=names.map(n=>`fact ${n} in u${ranges[n]?` range ${ranges[n][0]}..${ranges[n][1]}`:""} from s.${n} owner o`).join("\n")+"\nfact b from s.b owner o\n";
+  const span=n=>Array.from({length:listed[n][1]-listed[n][0]+1},(_,i)=>listed[n][0]+i);
+  let everyValue=[{}];
+  for(const n of names) everyValue=everyValue.flatMap(v=>span(n).map(x=>({...v,[n]:x})));
+  everyValue=everyValue.flatMap(v=>[{...v,b:false},{...v,b:true}]);
+  const two=list=>{ const p=choose(list); return [p,choose(list.filter(n=>n!==p))]; };
+  function atomOf() {
+    const kind=choose(atoms), op=anyOp(), k=choose(constants);
+    if(kind==="constant") { const p=choose(names); return {text:`${p} ${op} ${k} u`,test:v=>cmp(v[p],op,k)}; }
+    if(kind==="fact") { const [p,q]=two(atoms.pairOf??names); return {text:`${p} ${op} ${q}`,test:v=>cmp(v[p],op,v[q])}; }
+    if(kind==="sum") { const [p,q]=atoms.sumOf??two(names); return {text:`${p} + ${q} ${op} ${k} u`,test:v=>cmp(v[p]+v[q],op,k)}; }
+    if(kind==="sumfact") { const [p,q]=atoms.sumOf??two(names), r=choose((atoms.pairOf??names).filter(n=>n!==p && n!==q)); return {text:`${p} + ${q} ${op} ${r}`,test:v=>cmp(v[p]+v[q],op,v[r])}; }
+    return {text:"b",test:v=>v.b};
+  }
+  function conditionOf(depth) {
+    if(depth===0 || next()<0.3) return atomOf();
+    const l=conditionOf(depth-1), r=conditionOf(depth-1), kind=choose(["and","or","andnot"]);
+    if(kind==="and") return {text:`(${l.text} and ${r.text})`,test:v=>l.test(v) && r.test(v)};
+    if(kind==="or") return {text:`(${l.text} or ${r.text})`,test:v=>l.test(v) || r.test(v)};
+    return {text:`(${l.text} and not ${r.text})`,test:v=>l.test(v) && !r.test(v)};
+  }
+  const tally={pairs:0,differing:0,decisions:0,holds:0};
+  for(let trial=0;trial<trials;trial++) {
+    // One pair in four is the same rule in other words, which must be reported as unchanged.
+    const f=conditionOf(2), g=next()<0.25?{text:`not (not ${f.text}) and (b or not b)`,test:f.test}:conditionOf(2);
+    const differs=everyValue.some(v=>f.test(v)!==g.test(v));
+    for(const engine of engines) {
+      const {result}=compareContracts(facts+"guarantee g when "+f.text,facts+"guarantee g when "+g.text,engine);
+      if(exact || differs) assert.equal(result.changes.length===1,differs,f.text+" | "+g.text);
+      if(result.changes.length) {
+        const w={...Object.fromEntries(names.map(n=>[n,ranges[n]?.[0]??0])),b:false,...result.changes[0].witness};
+        assert.notEqual(f.test(w),g.test(w),f.text+" | "+g.text); assert.equal(result.changes[0].before,f.test(w));
+      }
     }
+    tally.pairs++; tally.differing+=differs;
+    const known={}, records=[];
+    for(const name of [...names,"b"]) if(next()<0.5) {
+      known[name]=name==="b"?next()<0.5:choose(span(name));
+      records.push({subject:"s",at:1,recorded:1,source:"s."+name,by:"o",value:known[name]});
+    }
+    const fits=everyValue.filter(v=>Object.keys(known).every(k=>v[k]===known[k])), truths=new Set(fits.map(f.test));
+    const answer=decide(facts+"guarantee g when "+f.text,{subject:"s",at:1,asOf:1,records}).g, where=f.text+" "+JSON.stringify(known);
+    if(exact || truths.size===2) assert.equal(answer.status,truths.size===2?"hold":truths.has(true)?"release":"withhold",where);
+    else assert.ok(answer.status==="hold" || answer.status===(truths.has(true)?"release":"withhold"),where);
+    if(answer.status==="hold") {
+      // A fact matters when two listed cases that differ only in it get different answers.
+      const matters=[...names,"b"].filter(name=>{
+        if(name in known) return false;
+        const seen=new Map();
+        return fits.some(v=>{ const key=JSON.stringify({...v,[name]:0}), t=f.test(v); if(seen.has(key) && seen.get(key)!==t) return true; seen.set(key,t); return false; });
+      }).sort();
+      const named=answer.needs.map(n=>n.fact).sort();
+      if(exact) assert.deepEqual(named,matters,where);
+      else assert.ok(matters.every(name=>named.includes(name)) && named.every(name=>!(name in known)),where);
+      tally.holds++;
+    }
+    tally.decisions++;
   }
-  pairs++; differing+=differs;
-  const known={}, records=[];
-  for(const name of [...amounts,"b"]) if(next()<0.5) {
-    known[name]=name==="b"?next()<0.5:choose([0,1,2,3,4]);
-    records.push({subject:"s",at:1,recorded:1,source:"s."+name,by:"o",value:known[name]});
-  }
-  const fits=everyValue.filter(v=>Object.keys(known).every(k=>v[k]===known[k])), truths=new Set(fits.map(f.test));
-  const answer=decide(smallFacts+"guarantee g when "+f.text,{subject:"s",at:1,asOf:1,records}).g;
-  assert.equal(answer.status,truths.size===2?"hold":truths.has(true)?"release":"withhold",f.text+" "+JSON.stringify(known));
-  if(truths.size===2) {
-    const matters=name=>fits.some(v=>fits.some(w=>Object.keys(v).every(k=>k===name || v[k]===w[k]) && f.test(v)!==f.test(w)));
-    assert.deepEqual(answer.needs.map(n=>n.fact).sort(),["b",...amounts].filter(n=>!(n in known) && matters(n)).sort(),f.text+" "+JSON.stringify(known));
-    holds++;
-  }
-  decisions++;
+  return tally;
 }
-assert.ok(differing>100 && pairs-differing>60 && holds>60,[pairs,differing,holds].join(" "));
+function enough({pairs,differing,holds}) { assert.ok(differing>pairs/3 && pairs-differing>pairs/6 && holds>pairs/6,[pairs,differing,holds].join(" ")); }
+// Amounts compared with each other and with whole numbers; every range declared.
+enough(generated({ranges:{x:[0,4],y:[2,7],z:[-2,3]},listed:{x:[0,4],y:[2,7],z:[-2,3]},atoms:["fact","fact","constant","b"],constants:[-1,0,1,2,3,4,5,6],trials:300}));
+// The same with no declared range (any whole number from 0 up), listed up to 9.
+enough(generated({ranges:{},listed:{x:[0,9],y:[0,9],z:[0,9]},atoms:["fact","fact","constant","b"],constants:[0,1,2,3,4,5],trials:200}));
+
+// 3. The sum of two whole-number facts of the same unit, compared with a whole number or a fact.
+// Steam refunds, from the head-to-head of 24 December 2026: before, only play after release
+// counted against the two hours; now play before release counts as well.
+const refundFacts=["fact days_since in days from purchase.days_since_start owner steam_store",
+  "fact post_minutes in minutes from playtime.after_release owner playtime_log",
+  "fact vac_banned from vac.banned owner vac"].join("\n");
+const refundBefore=refundFacts+"\nguarantee refund when (days_since <= 14 days and post_minutes < 120 minutes) unless vac_banned";
+const refundAfter=refundFacts+"\nfact pre_minutes in minutes from playtime.before_release owner playtime_log"+
+  "\nguarantee refund when (days_since <= 14 days and pre_minutes + post_minutes < 120 minutes) unless vac_banned";
+// By hand: refund becomes no refund when play after release is under 120 minutes and the two
+// together reach 120. The smallest such input: no play after release, 120 minutes before.
+for(const engine of handEngines())
+  assert.deepEqual(changeOf(refundBefore,refundAfter,engine),
+    [["refund",{days_since:0,post_minutes:0,pre_minutes:120,vac_banned:false},true,false]]);
+// The other direction never happens: nothing refused before is refunded now.
+for(const engine of handEngines())
+  assert.deepEqual(changeOf(refundBefore.replace("when (","when pre_minutes >= 0 minutes and ("),refundAfter.replace("when (","when post_minutes < 120 minutes and ("),engine).length,0);
+const minutes=(source,value,more={})=>({subject:"p1",at:10,recorded:10,source,by:"playtime_log",value,...more});
+const refundCase=(...records)=>({subject:"p1",at:10,asOf:12,records:[
+  {subject:"p1",at:10,recorded:10,source:"purchase.days_since_start",by:"steam_store",value:5},
+  {subject:"p1",at:10,recorded:10,source:"vac.banned",by:"vac",value:false},...records]});
+const needPre={fact:"pre_minutes",source:"playtime.before_release",owner:"playtime_log",unit:"minutes"};
+// The probe of the head-to-head: 60 minutes after release, play before release not recorded.
+assert.deepEqual(decide(refundAfter,refundCase(minutes("playtime.after_release",60))).refund,{status:"hold",needs:[needPre]});
+assert.deepEqual(decide(refundAfter,refundCase(minutes("playtime.after_release",60),minutes("playtime.before_release",59))).refund,{status:"release"});
+assert.deepEqual(decide(refundAfter,refundCase(minutes("playtime.after_release",60),minutes("playtime.before_release",60))).refund,{status:"withhold"});
+// 130 minutes after release is already over the limit whatever was played before.
+assert.deepEqual(decide(refundAfter,refundCase(minutes("playtime.after_release",130))).refund,{status:"withhold"});
+assert.deepEqual(decide(refundAfter,refundCase()).refund.needs.map(n=>n.fact),["post_minutes","pre_minutes"]);
+// Two readings that disagree, and a reading about an earlier session, hold with the fact named.
+const twoReadings=decide(refundAfter,refundCase(minutes("playtime.after_release",60),minutes("playtime.before_release",30),minutes("playtime.before_release",70))).refund;
+assert.deepEqual([twoReadings.status,twoReadings.needs.map(n=>[n.fact,n.reason])],["hold",[["pre_minutes","conflicting_evidence"]]]);
+assert.deepEqual(decide(refundAfter,refundCase(minutes("playtime.after_release",60),minutes("playtime.before_release",30,{at:3,recorded:3}))).refund,{status:"hold",needs:[needPre]});
+
+// A sum against another amount: two parcels must fit the remaining allowance.
+const parcels=["fact first in grams from parcels.first owner packer","fact second in grams from parcels.second owner packer",
+  "fact allowance in grams from carrier.allowance owner carrier"].join("\n")+"\nguarantee accept when ";
+for(const engine of handEngines()) {
+  assert.deepEqual(changeOf(parcels+"first + second < allowance",parcels+"first + second <= allowance",engine),
+    [["accept",{allowance:0,first:0,second:0},false,true]]);
+  assert.deepEqual(changeOf(parcels+"first + second <= allowance",parcels+"first <= allowance and second <= allowance",engine),
+    [["accept",{allowance:1,first:1,second:1},false,true]]);
+  assert.deepEqual(changeOf(parcels+"first + second <= allowance",parcels+"not (second + first > allowance)",engine),[]);
+  assert.deepEqual(changeOf(parcels+"first + second = 500 grams",parcels+"first + second >= 500 grams and first + second <= 500 grams",engine),[]);
+}
+const parcelCase=(...values)=>({subject:"box",at:1,asOf:1,records:values.map(([source,by,value])=>({subject:"box",at:1,recorded:1,source,by,value}))});
+assert.deepEqual(decide(parcels+"first + second <= allowance",parcelCase(["parcels.first","packer",300],["carrier.allowance","carrier",500])).accept.needs.map(n=>n.fact),["second"]);
+assert.deepEqual(decide(parcels+"first + second <= allowance",parcelCase(["parcels.first","packer",600],["carrier.allowance","carrier",500])).accept,{status:"withhold"});
+assert.deepEqual(decide(parcels+"first + second <= allowance",parcelCase(["parcels.first","packer",300],["parcels.second","packer",200])).accept.needs.map(n=>n.fact),["allowance"]);
+assert.deepEqual(decide(parcels+"first + second <= allowance",parcelCase(["parcels.first","packer",300],["parcels.second","packer",200],["carrier.allowance","carrier",500])).accept,{status:"release"});
+// Amounts near the largest whole number the checker reads stay exact.
+const top=Number.MAX_SAFE_INTEGER;
+assert.deepEqual(decide(parcels+"first + second > allowance",parcelCase(["parcels.first","packer",top],["parcels.second","packer",1],["carrier.allowance","carrier",top])).accept,{status:"release"});
+assert.deepEqual(decide(parcels+"first + second = allowance",parcelCase(["parcels.first","packer",top-1],["parcels.second","packer",1],["carrier.allowance","carrier",top])).accept,{status:"release"});
+// Refused: units that differ, a yes/no fact, three amounts, a fact added to itself, a sum on the right.
+const sums=parcels.replace("guarantee accept when ","fact ready from parcels.ready owner packer\nfact days in days from carrier.days owner carrier\nguarantee accept when ");
+assert.throws(()=>compare(sums+"first + days <= allowance",sums+"true"),/same unit/);
+assert.throws(()=>compare(sums+"first + second <= 5 days",sums+"true"),/same unit/);
+assert.throws(()=>compare(sums+"first + ready <= allowance",sums+"true"),/same unit/);
+assert.throws(()=>compare(sums+"first + second + allowance <= 5 grams",sums+"true"),/two facts/);
+assert.throws(()=>compare(sums+"first + first <= 5 grams",sums+"true"),/two different facts/);
+assert.throws(()=>compare(sums+"allowance >= first + second",sums+"true"),/Unexpected token \+/);
+assert.throws(()=>compare(sums+"first + 5 <= allowance",sums+"true"),/second whole-number fact/);
+// A fact that is added to another and also compared with a fact needs small declared ranges,
+// because the checker then lists every value.
+assert.throws(()=>compare(sums+"first + second <= allowance and first <= second",sums+"true"),/Declare a range/);
+const small=sums.replaceAll(" in grams from"," in grams range 0..20 from");
+assert.deepEqual(changeOf(small+"first + second <= allowance and first <= second",small+"first + second <= allowance and first < second").map(c=>c[1]),
+  [{allowance:0,first:0,second:0}]);
+
+// Generated rules with one sum, x + y, compared with whole numbers and with z or w, which are
+// also compared with each other; every range declared.
+enough(generated({ranges:{x:[0,5],y:[2,8],z:[-2,12],w:[0,9]},listed:{x:[0,5],y:[2,8],z:[-2,12],w:[0,9]},
+  atoms:Object.assign(["sum","sumfact","sumfact","fact","constant","b"],{sumOf:["x","y"],pairOf:["z","w"]}),constants:[-1,0,2,3,5,7,8,11,13],trials:250}));
+// Wider ranges, so that intervals between thresholds are long.
+enough(generated({ranges:{x:[0,30],y:[0,30],z:[0,45]},listed:{x:[0,30],y:[0,30],z:[0,45]},
+  atoms:Object.assign(["sum","sumfact","constant","b"],{sumOf:["x","y"],pairOf:["z"]}),constants:[0,3,10,11,29,31,40],trials:150}));
+// No declared range, listed up to a limit.
+enough(generated({ranges:{},listed:{x:[0,14],y:[0,14],z:[0,30]},
+  atoms:Object.assign(["sum","sumfact","constant","b"],{sumOf:["x","y"],pairOf:["z"]}),constants:[0,1,4,5,9,12],trials:150}));
+// Any mixture of sums and comparisons over small declared ranges, where every value is listed.
+enough(generated({ranges:{x:[0,4],y:[1,5],z:[-1,6]},listed:{x:[0,4],y:[1,5],z:[-1,6]},atoms:["sum","sumfact","fact","constant","b"],constants:[0,2,3,5,7],trials:200}));
 console.log("value relations checks passed");
