@@ -1,0 +1,164 @@
+// Relations between values: a declared constraint between facts, a fact compared with
+// another fact, and the sum of two facts. Each block states the case, then the answer
+// worked out by hand.
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {writeFileSync,mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {fileURLToPath} from "node:url";
+import {compareContracts,decide,diagramDifference,enumeratedDifference} from "./evidence-source.mjs";
+import {compare} from "./index.mjs";
+
+// 1. A declared constraint between facts.
+// TinyTodo's location rule (cedar-examples, tinytodo/policies.cedar, policy 6), written as
+// facts exactly as in the head-to-head of 24 December 2026. An owner is always at the
+// owner's own location. Without that sentence the checker reported delete_list and
+// edit_share as changed, on an owner who is somewhere other than the owner.
+const listFacts=[
+  "fact is_owner from lists.owner owner list_service missing hold_dependents",
+  "fact is_reader from lists.readers owner list_service missing hold_dependents",
+  "fact is_editor from lists.editors owner list_service missing hold_dependents"];
+const tinyBefore=[...listFacts,
+  "guarantee create_list when true",
+  "guarantee get_lists when true",
+  "guarantee get_list when is_owner or is_reader or is_editor",
+  "guarantee update_list when is_owner or is_editor",
+  "guarantee create_task when is_owner or is_editor",
+  "guarantee update_task when is_owner or is_editor",
+  "guarantee delete_task when is_owner or is_editor",
+  "guarantee delete_list when is_owner",
+  "guarantee edit_share when is_owner"].join("\n");
+const tinyAfterLiteral=[...listFacts,
+  "fact joblevel in levels from directory.joblevel owner hr missing hold_dependents",
+  "fact location_def from directory.location_def owner hr missing hold_dependents",
+  "fact same_location from directory.same_location_as_owner owner hr missing hold_dependents",
+  "guarantee located when (joblevel > 6 levels and location_def) or same_location",
+  "guarantee create_list when true",
+  "guarantee get_lists when true",
+  "guarantee get_list when (is_owner or is_reader or is_editor) and located",
+  "guarantee update_list when (is_owner or is_editor) and located",
+  "guarantee create_task when (is_owner or is_editor) and located",
+  "guarantee update_task when (is_owner or is_editor) and located",
+  "guarantee delete_task when (is_owner or is_editor) and located",
+  "guarantee delete_list when is_owner and located",
+  "guarantee edit_share when is_owner and located"].join("\n");
+const ownerIsLocal="constraint owner_is_local requires is_owner implies same_location";
+const tinyAfter=tinyAfterLiteral+"\n"+ownerIsLocal;
+
+// As measured on 24 December: the literal encoding alone still raises the two false alarms.
+const literal=compare(tinyBefore,tinyAfterLiteral);
+assert.deepEqual(literal.changes.map(c=>c.id).filter(id=>["delete_list","edit_share"].includes(id)),["delete_list","edit_share"]);
+for(const c of literal.changes.filter(c=>["delete_list","edit_share"].includes(c.id)))
+  assert.deepEqual([c.witness.is_owner,c.witness.same_location],[true,false]);
+
+// By hand: a reader's get_list and an editor's get_list, update_list, create_task, update_task
+// and delete_task change from allowed to refused when the person is neither at the owner's
+// location nor a senior DEF employee. The owner's actions never change. located is new.
+const listChanges=["get_list","update_list","create_task","update_task","delete_task"];
+for(const engine of [undefined,enumeratedDifference,diagramDifference]) {
+  const {result}=compareContracts(tinyBefore,tinyAfter,engine);
+  assert.deepEqual(result.changes.map(c=>c.id).sort(),[...listChanges,"located"].sort());
+  for(const change of result.changes) {
+    // No reported input is one the author declared impossible.
+    assert.ok(!(change.witness.is_owner && change.witness.same_location===false),change.id);
+    if(change.id==="located") { assert.equal(change.kind,"added"); continue; }
+    assert.deepEqual([change.kind,change.before,change.after],["changed",true,false]);
+    assert.equal(change.witness.is_owner,false);
+    assert.equal(change.witness.same_location,false);
+  }
+}
+const tiny=compare(tinyBefore,tinyAfter);
+assert.equal(tiny.status,"review");
+// The new constraint is listed, so a change cannot be hidden by declaring its inputs impossible.
+assert.deepEqual(tiny.constraints,[{id:"owner_is_local",before:null,after:"is_owner implies same_location"}]);
+
+// Two facts that cannot both hold. Both editions say so; the edit differs only where both hold.
+const plans=["fact subscriber from account.subscriber owner billing",
+  "fact free_member from account.free_member owner billing",
+  "fact free_title from catalog.free owner catalog",
+  "constraint one_plan requires not (subscriber and free_member)"].join("\n");
+const watchOld=plans+"\nguarantee watch when subscriber or (free_member and free_title)";
+const watchNew=plans+"\nguarantee watch when (subscriber and not free_member) or (free_member and free_title)";
+assert.deepEqual(compare(watchOld,watchNew),{status:"preserved",changes:[],bindings:[]});
+// Without the constraint the same edit is a change, on a subscriber who is also a free member.
+const unconstrained=text=>text.split("\n").filter(line=>!line.startsWith("constraint ")).join("\n");
+assert.deepEqual(compare(unconstrained(watchOld),unconstrained(watchNew)).changes.map(c=>c.witness),
+  [{free_member:true,free_title:false,subscriber:true}]);
+// Removing a constraint is itself reported, and the comparison then uses what both editions allow.
+const dropped=compare(watchOld,unconstrained(watchNew));
+assert.equal(dropped.status,"review");
+assert.deepEqual(dropped.constraints,[{id:"one_plan",before:"not (subscriber and free_member)",after:null}]);
+assert.deepEqual(dropped.changes,[]);
+// Rewording a constraint with the same meaning in other words is reported as changed.
+assert.equal(compare(watchOld,watchNew.replace("not (subscriber and free_member)","not subscriber or not free_member")).constraints.length,1);
+// A constraint reaches a guarantee through shared facts, however many steps away.
+const chain=["fact a from s.a owner o","fact b from s.b owner o","fact c from s.c owner o",
+  "constraint ab requires a implies b","constraint bc requires b implies c"].join("\n");
+assert.equal(compare(chain+"\nguarantee g when a",chain+"\nguarantee g when a and c").status,"preserved");
+assert.equal(compare(chain+"\nguarantee g when c",chain+"\nguarantee g when a and c").changes[0].witness.c,true);
+
+// Constraints that leave no possible input are refused rather than reported as "preserved".
+assert.throws(()=>compare(chain+"\nconstraint never_a requires not a\nconstraint always_a requires a\nguarantee g when a",
+  chain+"\nconstraint never_a requires not a\nconstraint always_a requires a\nguarantee g when b"),/no possible input/);
+// A constraint names declared facts only.
+assert.throws(()=>compare(chain+"\nconstraint x requires a implies d\nguarantee g when a",chain+"\nguarantee g when a"),/Line 6: Declare fact d/);
+assert.throws(()=>compare(chain+"\nguarantee g when a\nconstraint x requires g implies b",chain+"\nguarantee g when a"),/facts only/);
+assert.throws(()=>compare(chain+"\nconstraint ab requires a\nguarantee g when a",chain+"\nguarantee g when a"),/Repeated constraint/);
+assert.throws(()=>compare(chain+"\nconstraint a requires b\nguarantee g when a",chain+"\nguarantee g when a"),/share the name a/);
+assert.throws(()=>compare(chain+"\nconstraint x when a\nguarantee g when a",chain+"\nguarantee g when a"),/constraint name requires condition/);
+// implies binds more loosely than or; one per condition, so a chain needs parentheses.
+const implied="fact a from s.a owner o\nfact b from s.b owner o\nfact c from s.c owner o\nguarantee g when ";
+assert.equal(compare(implied+"a and b implies c",implied+"not (a and b) or c").status,"preserved");
+assert.throws(()=>compare(implied+"a implies b implies c",implied+"a"),/Unexpected token implies/);
+
+// The new words are not reserved: a file that already used them as names reads as before.
+const oldNames="fact implies from s.implies owner o\nfact constraint from s.constraint owner o\nfact requires from s.requires owner o\n"+
+  "guarantee g when implies and not constraint or requires";
+assert.deepEqual(compare(oldNames,oldNames),{status:"preserved",changes:[],bindings:[]});
+
+// decide never uses a constraint in place of a record.
+const record=(source,by,value)=>({subject:"aaron",at:10,recorded:10,source,by,value});
+const listCase=(...records)=>({subject:"aaron",at:10,asOf:12,records});
+const ownerOnly=decide(tinyAfter,listCase(record("lists.owner","list_service",true)));
+assert.equal(ownerOnly.delete_list.status,"hold");
+assert.deepEqual(ownerOnly.delete_list.needs.map(n=>n.fact),["joblevel","location_def","same_location"]);
+// With the record, the owner is released.
+assert.equal(decide(tinyAfter,listCase(record("lists.owner","list_service",true),
+  record("directory.same_location_as_owner","hr",true))).delete_list.status,"release");
+// Records that contradict a constraint settle nothing: every guarantee that reads them holds
+// and names the constraint. Without the constraint line the same records give withhold.
+const contradiction=listCase(record("lists.owner","list_service",true),record("lists.readers","list_service",false),
+  record("lists.editors","list_service",false),record("directory.joblevel","hr",3),
+  record("directory.location_def","hr",false),record("directory.same_location_as_owner","hr",false));
+assert.equal(decide(tinyAfterLiteral,contradiction).delete_list.status,"withhold");
+const held=decide(tinyAfter,contradiction);
+assert.equal(held.delete_list.status,"hold");
+assert.deepEqual(held.delete_list.needs.map(n=>[n.fact,n.owner,n.reason,n.constraint]),
+  [["is_owner","list_service","contradicts_constraint","owner_is_local"],["same_location","hr","contradicts_constraint","owner_is_local"]]);
+assert.deepEqual(held.create_list,{status:"release"});
+// A guarantee settled by other records is not disturbed by the contradiction.
+const settled=["fact a from s.a owner o","fact b from s.b owner o","fact c from s.c owner o",
+  "constraint ab requires a implies b","guarantee g when a or c","guarantee h when a and c"].join("\n");
+const abCase=c=>({subject:"s",at:1,asOf:1,records:[["s.a",true],["s.b",false],["s.c",c]].map(([source,value])=>({subject:"s",at:1,recorded:1,source,by:"o",value}))});
+assert.deepEqual(decide(settled,abCase(true)).g,{status:"release"});
+assert.equal(decide(settled,abCase(true)).h.status,"hold");
+assert.deepEqual(decide(settled,abCase(false)).h,{status:"withhold"});
+
+// The command line prints the same answer and exits 2 for review.
+const cli=fileURLToPath(new URL("phase.mjs",import.meta.url));
+const root=mkdtempSync(join(tmpdir(),"phaseline-relations-"));
+try {
+  const a=join(root,"before.phase"), b=join(root,"after.phase");
+  writeFileSync(a,tinyBefore); writeFileSync(b,tinyAfter);
+  const run=spawnSync(process.execPath,[cli,"check",a,b],{encoding:"utf8"});
+  assert.equal(run.status,2);
+  const printed=JSON.parse(run.stdout);
+  assert.deepEqual(printed.changes.map(c=>c.id).sort(),[...listChanges,"located"].sort());
+  assert.deepEqual(printed.constraints,tiny.constraints);
+  if(spawnSync("z3",["-version"]).status===0) {
+    const solved=spawnSync(process.execPath,[cli,"compare","--solver","z3",a,b],{encoding:"utf8"});
+    assert.deepEqual(JSON.parse(solved.stdout),printed);
+  }
+} finally { rmSync(root,{recursive:true,force:true}); }
+console.log("value relations checks passed");
