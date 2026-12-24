@@ -270,14 +270,20 @@ function generated({ranges,listed,atoms,trials,constants}) {
     if(kind==="or") return {text:`(${l.text} or ${r.text})`,test:v=>l.test(v) || r.test(v)};
     return {text:`(${l.text} and not ${r.text})`,test:v=>l.test(v) && !r.test(v)};
   }
-  const tally={pairs:0,differing:0,decisions:0,holds:0};
+  const tally={pairs:0,differing:0,decisions:0,holds:0,constrained:0,spared:0};
   for(let trial=0;trial<trials;trial++) {
     // One pair in four is the same rule in other words, which must be reported as unchanged.
     const f=conditionOf(2), g=next()<0.25?{text:`not (not ${f.text}) and (b or not b)`,test:f.test}:conditionOf(2);
-    const differs=everyValue.some(v=>f.test(v)!==g.test(v));
+    // Two pairs in five are compared under a constraint that both files declare. Then only an
+    // input the constraint allows counts, and the reported input must be one.
+    const limit=next()<0.4?conditionOf(1):null, allows=v=>!limit || limit.test(v);
+    if(limit && !everyValue.some(allows)) continue;
+    const differs=everyValue.some(v=>allows(v) && f.test(v)!==g.test(v));
+    if(limit) { tally.constrained++; tally.spared+=!differs && everyValue.some(v=>f.test(v)!==g.test(v)); }
+    const declared=facts+(limit?"constraint possible requires "+limit.text+"\n":"");
     for(const engine of engines) {
       let result;
-      try { ({result}=compareContracts(facts+"guarantee g when "+f.text,facts+"guarantee g when "+g.text,engine)); }
+      try { ({result}=compareContracts(declared+"guarantee g when "+f.text,declared+"guarantee g when "+g.text,engine)); }
       catch(error) {
         // Listing can exceed its stated budget on wide ranges; the default engine then uses a diagram.
         if(engine===enumeratedDifference && /budget exceeded/.test(error.message)) continue;
@@ -287,6 +293,9 @@ function generated({ranges,listed,atoms,trials,constants}) {
       if(result.changes.length) {
         const w={...Object.fromEntries(names.map(n=>[n,ranges[n]?.[0]??0])),b:false,...result.changes[0].witness};
         assert.notEqual(f.test(w),g.test(w),f.text+" | "+g.text); assert.equal(result.changes[0].before,f.test(w));
+        // A constraint on other facts only does not bear on this guarantee and adds nothing to the input.
+        const given=result.changes[0].witness, bears=limit && limit.text.split(/[^a-z]+/).some(word=>word in given);
+        assert.ok(!bears || allows(w),f.text+" | "+g.text+" | "+limit?.text);
       }
     }
     tally.pairs++; tally.differing+=differs;
@@ -315,7 +324,11 @@ function generated({ranges,listed,atoms,trials,constants}) {
   }
   return tally;
 }
-function enough({pairs,differing,holds}) { assert.ok(differing>pairs/3 && pairs-differing>pairs/6 && holds>pairs/6,[pairs,differing,holds].join(" ")); }
+// Enough of each kind: rules that differ, rules that agree, holds, comparisons under a
+// constraint, and differences that exist only on inputs the constraint rules out.
+function enough({pairs,differing,holds,constrained,spared}) {
+  assert.ok(differing>pairs/3 && pairs-differing>pairs/6 && holds>pairs/6 && constrained>pairs/4 && spared>0,[pairs,differing,holds,constrained,spared].join(" "));
+}
 // Amounts compared with each other and with whole numbers; every range declared.
 enough(generated({ranges:{x:[0,4],y:[2,7],z:[-2,3]},listed:{x:[0,4],y:[2,7],z:[-2,3]},atoms:["fact","fact","constant","b"],constants:[-1,0,1,2,3,4,5,6],trials:300}));
 // The same with no declared range (any whole number from 0 up), listed up to 9.
